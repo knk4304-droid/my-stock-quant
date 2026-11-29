@@ -3,7 +3,7 @@ on:
   push:
     branches: [flow-discovery]
   pull_request:
-    paths: ['investor_flow_discovery.py', 'test_investor_flow_discovery.py', '.github/workflows/flow-discovery.yml']
+    paths: ['investor_flow*.py', 'test_investor_flow*.py', '.github/workflows/flow-discovery.yml']
 permissions:
   contents: read
 jobs:
@@ -14,4 +14,4 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m unittest -v test_investor_flow_discovery
+      - run: python -m unittest discover -v -p 'test_investor_flow*.py'
