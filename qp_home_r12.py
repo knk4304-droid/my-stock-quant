@@ -255,7 +255,7 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
     expired=(previous is None or previous[0]!=refresh_key or previous[4:] != (sessions,) or
              now-previous[3]>pd.Timedelta(minutes=5))
     # Initial load, browser reload, explicit search and expired results all trigger a new fetch.
-    if submitted or expired:
+    if submitted or expired or refresh_market:
         st.session_state.pop('qp_live_candidates',None)
         try:
             catalog = pd.read_csv(DATA/'catalog.csv', dtype=str)
@@ -270,6 +270,8 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
         cached=st.session_state.get('qp_reusable_daily',pd.DataFrame())
         reuse=reusable_candidates(pd.concat([stored,cached],ignore_index=True),now)
         reuse=filtered_candidates(reuse,market,theme)
+        if submitted or refresh_market:
+            reuse=reuse.iloc[0:0].copy()
         # Prioritize saved leaders, then rotate across catalog markets.
         missing=stored.loc[~stored.ticker.isin(reuse.get('ticker',[]))] if not stored.empty else stored
         if not missing.empty:
