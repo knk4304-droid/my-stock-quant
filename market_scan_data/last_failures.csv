@@ -1,11 +1,11 @@
 ﻿ticker,reason
 043220.KQ,insufficient price history
-AACIW,insufficient price history
 002785.KS,latest completed session missing
+AACIW,insufficient price history
 AAAB,insufficient price history
 066410.KQ,insufficient price history
-AACOW,insufficient price history
 002787.KS,latest completed session missing
+AACOW,insufficient price history
 145210.KS,latest completed session missing
 068940.KQ,insufficient price history
 AAC.U,insufficient price history
@@ -13,8 +13,8 @@ AACPW,insufficient price history
 348950.KS,latest completed session missing
 AAC.W,insufficient price history
 121800.KQ,insufficient price history
-179880.KQ,insufficient price history
 AAUD,insufficient price history
+179880.KQ,insufficient price history
 417310.KS,latest completed session missing
 ABLVW,insufficient price history
 ABR-D,insufficient price history
@@ -22,30 +22,30 @@ ABR-E,insufficient price history
 ACAAW,insufficient price history
 008600.KS,latest completed session missing
 266690.KQ,insufficient price history
-217480.KQ,insufficient price history
 015020.KS,latest completed session missing
 ABR-F,insufficient price history
+217480.KQ,insufficient price history
+ACIG,insufficient price history
 ACBE,insufficient price history
 271160.KQ,insufficient price history
-ACIG,insufficient price history
-ACBH,insufficient price history
 002410.KS,latest completed session missing
+ACBH,insufficient price history
 ACIN,insufficient price history
+345290.KQ,insufficient price history
 ACCV,insufficient price history
 006490.KS,latest completed session missing
-345290.KQ,insufficient price history
 ACIV,insufficient price history
 359410.KQ,insufficient price history
 020760.KS,latest completed session missing
 ACJL,insufficient price history
 ACEM,insufficient price history
-011000.KS,latest completed session missing
 ACHP,insufficient price history
+011000.KS,latest completed session missing
 377460.KQ,insufficient price history
 ACP-A,insufficient price history
-074610.KS,latest completed session missing
-ACONW,insufficient price history
 386380.KQ,insufficient price history
+ACONW,insufficient price history
+074610.KS,latest completed session missing
 420610.KQ,insufficient price history
 143210.KS,latest completed session missing
 ACR-C,insufficient price history
@@ -55,327 +55,393 @@ ADRX,insufficient price history
 009440.KS,latest completed session missing
 ACSM,insufficient price history
 ACR-D,insufficient price history
-468670.KQ,insufficient price history
 ADSEW,insufficient price history
 119650.KS,latest completed session missing
+468670.KQ,insufficient price history
 ACYB,insufficient price history
-011810.KS,latest completed session missing
 471800.KQ,insufficient price history
+011810.KS,latest completed session missing
 486510.KQ,insufficient price history
 AEAQW,insufficient price history
 900140.KS,latest completed session missing
 AENTW,insufficient price history
-AFLR,insufficient price history
+AGGB,insufficient price history
 ADC-A,insufficient price history
 487400.KQ,insufficient price history
-001527.KS,latest completed session missing
 AERTW,insufficient price history
-AGGB,insufficient price history
+001527.KS,latest completed session missing
 493260.KQ,insufficient price history
 095570.KS,latest completed session missing
-AESPR,insufficient price history
+AGM-D,insufficient price history
 493410.KQ,insufficient price history
+AESPR,insufficient price history
 AESPW,insufficient price history
 000480.KS,latest completed session missing
-AGM-D,insufficient price history
 AGM-E,insufficient price history
+AGM-F,insufficient price history
 AFJKR,insufficient price history
 495910.KQ,insufficient price history
 003555.KS,latest completed session missing
 498150.KQ,insufficient price history
 432320.KS,latest completed session missing
-AGM-F,insufficient price history
-097780.KQ,latest completed session missing
-AFRIW,insufficient price history
-053210.KS,latest completed session missing
-AGLTW,insufficient price history
 AGM-G,insufficient price history
+AFRIW,insufficient price history
+097780.KQ,latest completed session missing
+AGLTW,insufficient price history
+053210.KS,latest completed session missing
 AGM-H,insufficient price history
+AGM-I,insufficient price history
 474660.KQ,latest completed session missing
 AHIC,insufficient price history
 007160.KS,latest completed session missing
-214610.KQ,latest completed session missing
 001630.KS,latest completed session missing
-AGM-I,insufficient price history
-AHYM,insufficient price history
-073640.KQ,latest completed session missing
-001080.KS,latest completed session missing
-AICH,insufficient price history
 AGM.A,insufficient price history
+214610.KQ,insufficient price history
+073640.KQ,latest completed session missing
+AHYM,insufficient price history
+AICH,insufficient price history
+001080.KS,latest completed session missing
 AHL-D,insufficient price history
+AHL-E,insufficient price history
 AIFR,insufficient price history
 289010.KQ,latest completed session missing
 008490.KS,latest completed session missing
 052770.KQ,latest completed session missing
 011500.KS,latest completed session missing
-AHL-E,insufficient price history
+AHL-F,insufficient price history
 AIIOW,insufficient price history
 309710.KQ,latest completed session missing
-AIMDW,insufficient price history
 003220.KS,latest completed session missing
-AHL-F,insufficient price history
+AIMDW,insufficient price history
 AHRT-A,insufficient price history
-065420.KQ,latest completed session missing
+AHT-D,insufficient price history
 AIMG,insufficient price history
+065420.KQ,latest completed session missing
 000140.KS,latest completed session missing
 203400.KQ,latest completed session missing
 102460.KS,latest completed session missing
-AHT-D,insufficient price history
-AIOK,insufficient price history
-312610.KQ,latest completed session missing
-001130.KS,latest completed session missing
-AIRJW,insufficient price history
 AHT-F,insufficient price history
+312610.KQ,latest completed session missing
+AIOK,insufficient price history
+AIRJW,insufficient price history
+001130.KS,latest completed session missing
 AHT-G,insufficient price history
-AISPW,insufficient price history
+AHT-H,insufficient price history
 182400.KQ,latest completed session missing
+AISPW,insufficient price history
 000490.KS,latest completed session missing
 418250.KQ,latest completed session missing
 002100.KS,latest completed session missing
-AHT-H,insufficient price history
+AHT-I,insufficient price history
+AIBE,insufficient price history
 229000.KQ,latest completed session missing
 ALFUW,insufficient price history
-ALISR,insufficient price history
 102260.KS,latest completed session missing
-AIBE,insufficient price history
-AHT-I,insufficient price history
-023440.KQ,latest completed session missing
-105840.KS,latest completed session missing
-ALOVW,insufficient price history
+ALISR,insufficient price history
 AIBF,insufficient price history
+023440.KQ,latest completed session missing
+ALOVW,insufficient price history
+105840.KS,latest completed session missing
+AIBN,insufficient price history
 064090.KQ,latest completed session missing
 234080.KS,latest completed session missing
-AIBN,insufficient price history
-ALPXR,insufficient price history
 284620.KQ,latest completed session missing
+ALPXR,insufficient price history
 487570.KS,latest completed session missing
 ALPXW,insufficient price history
 AIIA.R,insufficient price history
-ALVOW,insufficient price history
-004980.KS,latest completed session missing
+AIIA.U,insufficient price history
 263050.KQ,latest completed session missing
+004980.KS,latest completed session missing
+ALVOW,insufficient price history
 065500.KQ,latest completed session missing
 000700.KS,latest completed session missing
-AIIA.U,insufficient price history
+AKO.A,insufficient price history
 246250.KQ,latest completed session missing
 AMAC,insufficient price history
 AMACW,insufficient price history
 053690.KS,latest completed session missing
-AKO.A,insufficient price history
 AKO.B,insufficient price history
-089150.KQ,latest completed session missing
-002150.KS,latest completed session missing
+ALB-A,insufficient price history
 AMODW,insufficient price history
+002150.KS,latest completed session missing
+089150.KQ,latest completed session missing
 049120.KQ,latest completed session missing
 016450.KS,latest completed session missing
-ALB-A,insufficient price history
+ALL-B,insufficient price history
 AMPGZ,insufficient price history
 038950.KQ,latest completed session missing
-000860.KS,latest completed session missing
 AMRO,insufficient price history
-ALL-B,insufficient price history
+000860.KS,latest completed session missing
 ALL-H,insufficient price history
+ALL-I,insufficient price history
 ANGHW,insufficient price history
 106240.KQ,latest completed session missing
 000390.KS,latest completed session missing
 065690.KQ,latest completed session missing
 000157.KS,latest completed session missing
-ALL-I,insufficient price history
-ANNAW,insufficient price history
-091700.KQ,latest completed session missing
-ANT,insufficient price history
-128820.KS,latest completed session missing
-ALLZ,insufficient price history
 ALL-J,insufficient price history
-003547.KS,latest completed session missing
-ANTU,insufficient price history
-318010.KQ,latest completed session missing
-032800.KQ,latest completed session missing
-003460.KS,latest completed session missing
+ALLZ,insufficient price history
+091700.KQ,latest completed session missing
+ANNAW,insufficient price history
+128820.KS,latest completed session missing
+ANT,insufficient price history
 ALTG-A,insufficient price history
-APACR,insufficient price history
-054300.KQ,latest completed session missing
-089860.KS,latest completed session missing
-APLMW,insufficient price history
+032800.KQ,latest completed session missing
+ANTU,insufficient price history
+003547.KS,latest completed session missing
+318010.KQ,latest completed session missing
+003460.KS,latest completed session missing
 ALUB.U,insufficient price history
+054300.KQ,latest completed session missing
+APACR,insufficient price history
+APLMW,insufficient price history
+089860.KS,latest completed session missing
 ALUB.W,insufficient price history
-APMCR,insufficient price history
+AMH-G,insufficient price history
 068050.KQ,latest completed session missing
+APMCR,insufficient price history
 013580.KS,latest completed session missing
 271830.KQ,latest completed session missing
 016590.KS,latest completed session missing
-AMH-G,insufficient price history
-APURR,insufficient price history
-222110.KQ,latest completed session missing
-029530.KS,latest completed session missing
-APXC,insufficient price history
 AMH-H,insufficient price history
+222110.KQ,latest completed session missing
+APURR,insufficient price history
+APXC,insufficient price history
+029530.KS,latest completed session missing
+ANG,insufficient price history
 AMPX.W,insufficient price history
 168360.KQ,latest completed session missing
 APXTW,insufficient price history
 004970.KS,latest completed session missing
-ANG,insufficient price history
 087010.KQ,latest completed session missing
 011930.KS,latest completed session missing
+ANG-D,insufficient price history
+ANSS,insufficient price history
 119500.KQ,latest completed session missing
 ARCIW,insufficient price history
 ARCLW,insufficient price history
+APFS,insufficient price history
 004170.KS,latest completed session missing
-ANSS,insufficient price history
-ANG-D,insufficient price history
-035510.KS,latest completed session missing
 ARTCW,insufficient price history
 064800.KQ,latest completed session missing
-APFS,insufficient price history
+035510.KS,latest completed session missing
+APNX,insufficient price history
 389140.KQ,latest completed session missing
 006880.KS,latest completed session missing
-APNX,insufficient price history
-105760.KQ,latest completed session missing
 ASBPW,insufficient price history
+105760.KQ,latest completed session missing
 031430.KS,latest completed session missing
 ASPCR,insufficient price history
 ARES-B,insufficient price history
+ARR-C,insufficient price history
 ASPE,insufficient price history
 189690.KQ,latest completed session missing
 005800.KS,latest completed session missing
 256630.KQ,latest completed session missing
 001720.KS,latest completed session missing
-ARR-C,insufficient price history
+ASB-E,insufficient price history
 318020.KQ,latest completed session missing
 ASPSW,insufficient price history
 ASPSZ,insufficient price history
 002700.KS,latest completed session missing
-ASB-E,insufficient price history
+ASBH,insufficient price history
 ASB-F,insufficient price history
 ASTM,insufficient price history
-002870.KS,latest completed session missing
 472850.KQ,latest completed session missing
-ASBH,insufficient price history
+002870.KS,latest completed session missing
+AT,insufficient price history
 331380.KQ,latest completed session missing
 015260.KS,latest completed session missing
-AT,insufficient price history
-208710.KQ,latest completed session missing
 ATLQR,insufficient price history
-019490.KS,latest completed session missing
+208710.KQ,latest completed session missing
 ATLQW,insufficient price history
+019490.KS,latest completed session missing
 ATH-A,insufficient price history
+ATH-B,insufficient price history
 AVZO,insufficient price history
 039980.KQ,latest completed session missing
 001770.KS,latest completed session missing
 041910.KQ,latest completed session missing
 017040.KS,latest completed session missing
-ATH-B,insufficient price history
+ATH-D,insufficient price history
 AXINR,insufficient price history
 220180.KQ,latest completed session missing
-001570.KS,latest completed session missing
 BACCR,insufficient price history
-ATH-D,insufficient price history
+001570.KS,latest completed session missing
 ATH-E,insufficient price history
-BAERW,insufficient price history
+AUB-A,insufficient price history
 234100.KQ,latest completed session missing
 001470.KS,latest completed session missing
-114630.KQ,latest completed session missing
-000300.KS,latest completed session missing
-AUB-A,insufficient price history
-487580.KQ,latest completed session missing
+BAERW,insufficient price history
 AUXX,insufficient price history
+000300.KS,latest completed session missing
+114630.KQ,latest completed session missing
 BBCI,insufficient price history
-BBCIW,insufficient price history
+487580.KQ,latest completed session missing
 AVNC,insufficient price history
+BBCIW,insufficient price history
 019170.KS,latest completed session missing
-290720.KQ,latest completed session missing
-BBTX,insufficient price history
-019175.KS,latest completed session missing
 AVUC,insufficient price history
+BBTX,insufficient price history
+290720.KQ,latest completed session missing
+019175.KS,latest completed session missing
 481850.KS,latest completed session missing
 005670.KQ,latest completed session missing
-094940.KQ,latest completed session missing
+AXS-E,insufficient price history
 BCCQW,insufficient price history
+094940.KQ,latest completed session missing
 404990.KS,latest completed session missing
 BCGWW,insufficient price history
-AXS-E,insufficient price history
 BA-A,insufficient price history
+BAC-B,insufficient price history
 BCTXL,insufficient price history
 293940.KS,latest completed session missing
 007330.KQ,latest completed session missing
 093380.KQ,latest completed session missing
 004080.KS,latest completed session missing
-BAC-B,insufficient price history
-BCTXZ,insufficient price history
-371950.KQ,latest completed session missing
-BDCIW,insufficient price history
-004770.KS,latest completed session missing
 BAC-E,insufficient price history
+371950.KQ,latest completed session missing
+BCTXZ,insufficient price history
+004770.KS,latest completed session missing
+BDCIW,insufficient price history
 BAC-K,insufficient price history
-BDMDW,insufficient price history
+BAC-L,insufficient price history
 298060.KQ,latest completed session missing
+BDMDW,insufficient price history
 403550.KS,latest completed session missing
 370090.KQ,latest completed session missing
 004920.KS,latest completed session missing
-BAC-L,insufficient price history
+BAC-M,insufficient price history
 BEAGR,insufficient price history
 220100.KQ,latest completed session missing
-112610.KS,latest completed session missing
 BEATW,insufficient price history
-BAC-M,insufficient price history
+112610.KS,latest completed session missing
 BAC-N,insufficient price history
-035200.KQ,latest completed session missing
-BENFW,insufficient price history
+BAC-O,insufficient price history
 308170.KS,latest completed session missing
+BENFW,insufficient price history
+035200.KQ,latest completed session missing
 334970.KQ,latest completed session missing
 090430.KS,latest completed session missing
-BAC-O,insufficient price history
-468530.KQ,latest completed session missing
+BAC-P,insufficient price history
 BETRW,insufficient price history
+468530.KQ,latest completed session missing
 BFRGW,insufficient price history
 090435.KS,latest completed session missing
-BAC-P,insufficient price history
 BAC-Q,insufficient price history
+BAC-S,insufficient price history
 BGLWW,insufficient price history
-321260.KQ,latest completed session missing
 002790.KS,latest completed session missing
+321260.KQ,latest completed session missing
 053610.KQ,latest completed session missing
 002795.KS,latest completed session missing
-BAC-S,insufficient price history
-303360.KQ,latest completed session missing
+BANC-F,insufficient price history
 BHAIU,insufficient price history
+303360.KQ,latest completed session missing
 002030.KS,latest completed session missing
 BHAVR,insufficient price history
-BANC-F,insufficient price history
-BBAI.W,insufficient price history
-335810.KQ,latest completed session missing
-BIAFW,insufficient price history
-183190.KS,latest completed session missing
 BBBB,insufficient price history
-053160.KQ,latest completed session missing
-002310.KS,latest completed session missing
-367000.KQ,latest completed session missing
-BIDWR,insufficient price history
+BBAI.W,insufficient price history
+BIAFW,insufficient price history
+335810.KQ,latest completed session missing
+183190.KS,latest completed session missing
 BBLX,insufficient price history
-012170.KS,latest completed session missing
+002310.KS,latest completed session missing
+053160.KQ,latest completed session missing
+BIDWR,insufficient price history
+367000.KQ,latest completed session missing
 BIOTW,insufficient price history
+012170.KS,latest completed session missing
+BCOM,insufficient price history
 BC-C,insufficient price history
 405000.KQ,latest completed session missing
 BIVIW,insufficient price history
 267850.KS,latest completed session missing
-BCOM,insufficient price history
 075130.KQ,latest completed session missing
 020560.KS,latest completed session missing
-237820.KQ,latest completed session missing
-BKHAR,insufficient price history
-122900.KS,latest completed session missing
-BLRKW,insufficient price history
 BCSS.U,insufficient price history
+BKHAR,insufficient price history
+237820.KQ,latest completed session missing
+BLRKW,insufficient price history
+122900.KS,latest completed session missing
 BCSS.W,insufficient price history
+BCV-A,insufficient price history
+BLUWW,insufficient price history
 051380.KQ,latest completed session missing
 010780.KS,latest completed session missing
-BLUWW,insufficient price history
 452450.KQ,latest completed session missing
 031820.KS,latest completed session missing
-BCV-A,insufficient price history
+BEBE.U,insufficient price history
 200230.KQ,latest completed session missing
 BLZRW,insufficient price history
-BEBE.U,YFRateLimitError: Too Many Requests. Rate limited. Try after a while.
-139990.KS,YFRateLimitError: Too Many Requests. Rate limited. Try after a while.
-BMMX,YFRateLimitError: Too Many Requests. Rate limited. Try after a while.
-BEBE.W,YFRateLimitError: Too Many Requests. Rate limited. Try after a while.
+139990.KS,latest completed session missing
+BMMX,insufficient price history
+BEBE.W,insufficient price history
+BEP-A,insufficient price history
+BNAIW,insufficient price history
+009320.KS,latest completed session missing
+013810.KQ,latest completed session missing
+306040.KQ,latest completed session missing
+001780.KS,latest completed session missing
+BESS.W,insufficient price history
+BNCWW,insufficient price history
+079950.KQ,latest completed session missing
+BNCWZ,insufficient price history
+018250.KS,latest completed session missing
+BF.A,insufficient price history
+BF.B,insufficient price history
+BPACR,insufficient price history
+161000.KS,latest completed session missing
+403490.KQ,latest completed session missing
+023770.KQ,latest completed session missing
+105560.KS,latest completed session missing
+BFH-A,insufficient price history
+BREZR,insufficient price history
+048830.KQ,latest completed session missing
+BRKHW,insufficient price history
+005930.KS,latest completed session missing
+BFH-B,insufficient price history
+BFH-C,insufficient price history
+BRLSW,insufficient price history
+096870.KQ,latest completed session missing
+000270.KS,latest completed session missing
+431190.KQ,latest completed session missing
+000660.KS,latest completed session missing
+BFS-D,insufficient price history
+BRRK,insufficient price history
+477380.KQ,latest completed session missing
+035420.KS,latest completed session missing
+BRRKU,insufficient price history
+BGRD,insufficient price history
+BFS-E,insufficient price history
+BRRKW,insufficient price history
+095910.KQ,latest completed session missing
+005380.KS,latest completed session missing
+227610.KQ,latest completed session missing
+055550.KS,latest completed session missing
+BH.A,insufficient price history
+BRTM,insufficient price history
+088290.KQ,latest completed session missing
+207940.KS,latest completed session missing
+BRTMW,insufficient price history
+BHR-B,insufficient price history
+BHR-D,insufficient price history
+BSAAR,insufficient price history
+068270.KS,latest completed session missing
+115610.KQ,latest completed session missing
+429270.KQ,latest completed session missing
+051910.KS,latest completed session missing
+BIII.U,insufficient price history
+BSMA,insufficient price history
+477340.KQ,latest completed session missing
+086790.KS,latest completed session missing
+BTBDW,insufficient price history
+BIII.W,insufficient price history
+BIO.B,insufficient price history
+BWMN,insufficient price history
+006400.KS,latest completed session missing
+215790.KQ,latest completed session missing
+065650.KQ,latest completed session missing
+035720.KS,latest completed session missing
+BIP-A,insufficient price history
