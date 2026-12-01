@@ -105,12 +105,9 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
             try:
                 price,change,asof,status=index_quote(ticker, lambda **kw: yf.Ticker(ticker).history(**kw,auto_adjust=False,timeout=12))
                 result.append((name,price,change,f'{asof} · {status}',datetime.now(timezone(timedelta(hours=9))).strftime('%Y-%m-%d %H:%M:%S')))
-            except Exception:
+            except Exception as exc:
                 previous = st.session_state.get('qp_last_index_quotes', {}).get(ticker)
-                if previous:
-                    result.append((name,previous[1],previous[2],previous[3]+' · 갱신 실패 (마지막 정상값)',previous[4]))
-                else:
-                    result.append((name,None,None,'조회 실패',None))
+                result.append((name,None,None,'조회 실패 · '+str(exc),previous[4] if previous else None))
             else:
                 st.session_state.setdefault('qp_last_index_quotes', {})[ticker] = result[-1]
         return result
