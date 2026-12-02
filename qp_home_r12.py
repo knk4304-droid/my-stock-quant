@@ -268,7 +268,13 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
         from qp_universe_r18 import eligible
         stored=filtered_candidates(eligible(stored),market,theme)
         cached=st.session_state.get('qp_reusable_daily',pd.DataFrame())
+        # Explicit refresh must recheck previously accepted candidates, not silently reuse them.
+        if submitted or refresh_market:
+            stored=filtered_candidates(eligible(pd.concat([stored,cached],ignore_index=True).drop_duplicates('ticker',keep='last')),market,theme)
+            cached=pd.DataFrame()
         reuse=reusable_candidates(pd.concat([stored,cached],ignore_index=True),now)
+        if submitted or refresh_market:
+            reuse=reuse.iloc[0:0].copy()
         reuse=filtered_candidates(reuse,market,theme)
         # Prioritize saved leaders, then rotate across catalog markets.
         missing=stored.loc[~stored.ticker.isin(reuse.get('ticker',[]))] if not stored.empty else stored
