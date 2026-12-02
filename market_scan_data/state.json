@@ -14,13 +14,15 @@
     "KR ETF": 4
   },
   "scanned_by_market": {
+    "KOSPI": 102,
+    "KOSDAQ": 78,
     "KR ETF": 4
   },
   "catalog_size": 15269,
-  "attempted": 450,
+  "attempted": 426,
   "planned": 450,
-  "deferred": 0,
-  "rate_limited": false,
+  "deferred": 24,
+  "rate_limited": true,
   "rotation_count": 450,
   "revisit_count": 0,
   "selection_groups": {
@@ -28,8 +30,8 @@
     "신규 순환 발굴": 450,
     "기존 우수 후보": 0
   },
-  "succeeded": 4,
-  "failed": 446,
-  "updated_utc": "2026-12-01T16:50:50.012126+00:00",
+  "succeeded": 184,
+  "failed": 242,
+  "updated_utc": "2026-12-02T01:56:54.995293+00:00",
   "freshness_policy": "oldest-first-balanced-r63"
 }
