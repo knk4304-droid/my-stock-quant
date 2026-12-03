@@ -13,7 +13,8 @@ class V55DisplayTests(unittest.TestCase):
         self.assertIn('QUANTPILOT Classic',dashboard)
         self.assertIn('show_unified_home(st, fresh',dashboard)
         self.assertIn('추천종목 TOP10',home)
-        self.assertIn('스마트폰용 TOP10 간편 보기',home)
+        self.assertIn('qp-rank-grid',home)
+        self.assertIn('repeat(auto-fit,minmax(90px,1fr))',home)
 
     def test_batch_and_live_universe_are_not_conflated(self):
         self.assertIn('배치 저장', self.source)
