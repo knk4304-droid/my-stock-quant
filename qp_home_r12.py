@@ -268,7 +268,13 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
         from qp_universe_r18 import eligible
         stored=filtered_candidates(eligible(stored),market,theme)
         cached=st.session_state.get('qp_reusable_daily',pd.DataFrame())
+        # Explicit refresh must recheck previously accepted candidates, not silently reuse them.
+        if submitted or refresh_market:
+            stored=filtered_candidates(eligible(pd.concat([stored,cached],ignore_index=True).drop_duplicates('ticker',keep='last')),market,theme)
+            cached=pd.DataFrame()
         reuse=reusable_candidates(pd.concat([stored,cached],ignore_index=True),now)
+        if submitted or refresh_market:
+            reuse=reuse.iloc[0:0].copy()
         reuse=filtered_candidates(reuse,market,theme)
         # Prioritize saved leaders, then rotate across catalog markets.
         missing=stored.loc[~stored.ticker.isin(reuse.get('ticker',[]))] if not stored.empty else stored
@@ -366,24 +372,27 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
     table['매수판단']=judgments.map(lambda v:v if isinstance(v,str) and v in allowed else '재검증 필요')
     st.caption('매수판단은 최신 완료 일봉 기반 조건부 기술 판단이며 실시간 매수 지시가 아닙니다. 신규 지표 미확보 시 재검증 필요로 표시합니다.')
     st.caption('종목명을 누르면 차트가 새 탭에서 열립니다. 가격은 검증 일봉 기준입니다.')
-    headers=['순위','종목','추천','기술','가격','오늘%','전일%','5일%','20일%','매수판단','분석']
-    widths=[.5,2.5,.8,.8,1.2,.8,.8,.8,.8,1.3,1]
-    for col,label in zip(st.columns(widths),headers): col.markdown(f'**{label}**')
+    # Compact labelled cards remain readable when Streamlit stacks columns on phones.
+    from html import escape
+    st.markdown("""<style>
+    .qp-rank-card{border:1px solid #cbd5e1;border-radius:12px;padding:12px;margin:8px 0;color:#172033;background:#fff}
+    .qp-rank-card a{color:#1755a6;font-weight:700}
+    .qp-rank-meta{font-size:12px;color:#475569;overflow-wrap:anywhere}
+    .qp-rank-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin-top:8px}
+    .qp-rank-grid small{display:block;color:#475569;font-size:12px}
+    .qp-rank-grid strong{font-size:15px}
+    </style>""",unsafe_allow_html=True)
     for i,r in table.iterrows():
-        cols=st.columns(widths)
-        cols[0].write(int(r['순위']))
-        cols[1].markdown(stock_link(r['종목'],top.loc[i,'ticker']),unsafe_allow_html=True)
-        cols[1].caption(f"{r['시장구분']} · {r['가격 기준일']} · {r['분석 완료(KST)']}")
-        for col,k in zip(cols[2:9],['추천점수','기술점수','검증 일봉 가격','오늘수익률','전일수익률','5일수익률','20일수익률']):
-            v=r.get(k); col.write(f'{v:,.2f}' if pd.notna(v) else '—')
-        cols[9].write(r['매수판단'])
-        cols[4].caption(r['통화'])
-        if cols[10].button('상세',key='top_detail_'+str(top.loc[i,'ticker'])):
+        metrics=[]
+        for label,k in [('추천점수','추천점수'),('기술점수','기술점수'),('일봉 가격','검증 일봉 가격'),('오늘 %','오늘수익률'),('전일 %','전일수익률'),('5일 %','5일수익률'),('20일 %','20일수익률')]:
+            v=r.get(k)
+            value=f'{v:,.2f}' if pd.notna(v) else '—'
+            if k=='검증 일봉 가격': value+=' '+str(r['통화'])
+            metrics.append(f'<div><small>{label}</small><strong>{escape(value)}</strong></div>')
+        meta=escape(f"{r['시장구분']} · 가격 {r['가격 기준일']} · 분석 {r['분석 완료(KST)']} KST")
+        st.markdown(f'<div class="qp-rank-card"><strong>{int(r["순위"])}위 · {stock_link(r["종목"],top.loc[i,"ticker"])}</strong><div class="qp-rank-meta">{meta}</div><div class="qp-rank-grid">{"".join(metrics)}<div><small>매수판단</small><strong>{escape(str(r["매수판단"]))}</strong></div></div></div>',unsafe_allow_html=True)
+        if st.button('상세 분석',key='top_detail_'+str(top.loc[i,'ticker'])):
             st.session_state['qp_selected_ticker']=str(top.loc[i,'ticker'])
-    with st.expander('📱 스마트폰용 TOP10 간편 보기'):
-        for i,r in table.iterrows():
-            st.markdown(stock_link(r['종목'],top.loc[i,'ticker']),unsafe_allow_html=True)
-            st.write(f"{r['순위']}위 · 추천 {r['추천점수']} · 5일 {r['5일수익률']}% · {r['매수판단']}")
     # Details are shown directly below the recommendation table, not in a duplicate menu.
     selected=st.session_state.get('qp_selected_ticker')
     if selected and selected in set(top.ticker.astype(str)):
