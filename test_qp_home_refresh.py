@@ -38,6 +38,10 @@ def test_empty_saved_scores_refresh_catalog_and_never_reuse_failed_ranking(monke
     assert not app.exception
     assert any('최신 가격 기준 재평가 1개' in message.value for message in app.success)
     assert calls == ['AAPL']
+    cards = [m.value for m in app.markdown if '<div class="qp-rank-card">' in m.value]
+    assert len(cards) == 1
+    assert all(label in cards[0] for label in ('Apple', '추천점수', '기술점수', '일봉 가격', '매수판단', 'target="_blank"'))
+    assert any(b.label == '상세 분석' for b in app.button)
 
     fail = True
     app.button(key='qp_refresh_market').click().run()
