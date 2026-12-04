@@ -6,13 +6,13 @@ AAAB,insufficient price history
 066410.KQ,insufficient price history
 AACOW,insufficient price history
 002787.KS,latest completed session missing
-AAC.U,insufficient price history
 068940.KQ,insufficient price history
+AAC.U,insufficient price history
 AACPW,insufficient price history
-121800.KQ,insufficient price history
 AAC.W,insufficient price history
-AAUD,insufficient price history
+121800.KQ,insufficient price history
 179880.KQ,insufficient price history
+AAUD,insufficient price history
 ABLVW,insufficient price history
 ABR-D,insufficient price history
 ABR-E,insufficient price history
@@ -20,15 +20,15 @@ ACAAW,insufficient price history
 266690.KQ,insufficient price history
 217480.KQ,insufficient price history
 ABR-F,insufficient price history
-ACIG,insufficient price history
-271160.KQ,insufficient price history
 ACBE,insufficient price history
-ACIN,insufficient price history
+271160.KQ,insufficient price history
+ACIG,insufficient price history
 ACBH,insufficient price history
-ACCV,insufficient price history
+ACIN,insufficient price history
 345290.KQ,insufficient price history
-359410.KQ,insufficient price history
+ACCV,insufficient price history
 ACIV,insufficient price history
+359410.KQ,insufficient price history
 ACJL,insufficient price history
 ACEM,insufficient price history
 ACHP,insufficient price history
@@ -38,22 +38,22 @@ ACP-A,insufficient price history
 ACONW,insufficient price history
 420610.KQ,insufficient price history
 ACR-C,insufficient price history
-439270.KQ,insufficient price history
 ADACW,insufficient price history
+439270.KQ,insufficient price history
 ADRX,insufficient price history
 ACSM,insufficient price history
 ACR-D,insufficient price history
-ADSEW,insufficient price history
 468670.KQ,insufficient price history
+ADSEW,insufficient price history
 ACYB,insufficient price history
 471800.KQ,insufficient price history
-486510.KQ,insufficient price history
 AEAQW,insufficient price history
+486510.KQ,insufficient price history
 AENTW,insufficient price history
 AECO,insufficient price history
 ADC-A,insufficient price history
-AERTW,insufficient price history
 487400.KQ,insufficient price history
+AERTW,insufficient price history
 AGGB,insufficient price history
 493260.KQ,insufficient price history
 493410.KQ,insufficient price history
@@ -61,25 +61,27 @@ AESPR,insufficient price history
 AESPW,insufficient price history
 AGM-D,insufficient price history
 AGM-E,insufficient price history
-AFJKR,insufficient price history
 495910.KQ,insufficient price history
+AFJKR,insufficient price history
 498150.KQ,insufficient price history
 AGM-F,insufficient price history
-AFRIW,insufficient price history
 097780.KQ,latest completed session missing
+AFRIW,insufficient price history
 AGII,insufficient price history
 AGM-G,insufficient price history
 AGM-H,insufficient price history
-474660.KQ,latest completed session missing
 AGLTW,insufficient price history
+474660.KQ,latest completed session missing
 474930.KQ,latest completed session missing
 AGM-I,insufficient price history
-AHIC,insufficient price history
 475250.KQ,latest completed session missing
+AHIC,insufficient price history
 AHYM,insufficient price history
 AGM.A,insufficient price history
 AHL-D,insufficient price history
+288980.KQ,latest completed session missing
 AICH,insufficient price history
+142760.KQ,latest completed session missing
 AHL-E,insufficient price history
 AIFR,insufficient price history
 AIIOW,insufficient price history
@@ -88,19 +90,19 @@ AHRT-A,insufficient price history
 AIMDW,insufficient price history
 AHT-D,insufficient price history
 AIMG,insufficient price history
-AHT-F,insufficient price history
 AIOK,insufficient price history
+AHT-F,insufficient price history
 AHT-G,insufficient price history
 AIRJW,insufficient price history
 AHT-H,insufficient price history
 AISPW,insufficient price history
 ALFUW,insufficient price history
-AIBE,insufficient price history
 AHT-I,insufficient price history
+AIBE,insufficient price history
 ALISR,insufficient price history
 AIBF,insufficient price history
-AIBN,insufficient price history
 ALOVW,insufficient price history
+AIBN,insufficient price history
 ALPXR,insufficient price history
 AIIA.R,insufficient price history
 ALPXW,insufficient price history
@@ -130,19 +132,19 @@ ALUB.W,insufficient price history
 APLMW,insufficient price history
 AMH-G,insufficient price history
 APMCR,insufficient price history
-AMH-H,insufficient price history
 APURR,insufficient price history
+AMH-H,insufficient price history
 AMPX.W,insufficient price history
 APXC,insufficient price history
 ANG,insufficient price history
 APXTW,insufficient price history
 ARCIW,insufficient price history
-ANG-D,insufficient price history
 ANSS,insufficient price history
+ANG-D,insufficient price history
 ARCLW,insufficient price history
 APFS,insufficient price history
-ARTCW,insufficient price history
 APNX,insufficient price history
+ARTCW,insufficient price history
 ASBPW,insufficient price history
 ARES-B,insufficient price history
 ASPCR,insufficient price history
@@ -153,8 +155,8 @@ ASB-E,insufficient price history
 ASB-F,insufficient price history
 ASPSZ,insufficient price history
 ASBH,insufficient price history
-AT,insufficient price history
 ASTM,insufficient price history
+AT,insufficient price history
 ATLQR,insufficient price history
 ATH-A,insufficient price history
 ATLQW,insufficient price history
@@ -215,17 +217,37 @@ BLUWW,insufficient price history
 BCV-A,insufficient price history
 BLZRW,insufficient price history
 BMMX,insufficient price history
-BEBE.W,insufficient price history
 BEBE.U,insufficient price history
+BEBE.W,insufficient price history
 BNAIW,insufficient price history
 BEP-A,insufficient price history
 BNCWW,insufficient price history
 BNCWZ,insufficient price history
 BESS.W,insufficient price history
 BF.A,insufficient price history
-084990.KQ,YFRateLimitError: Too Many Requests. Rate limited. Try after a while.
-BF.B,YFRateLimitError: Too Many Requests. Rate limited. Try after a while.
 BPACR,insufficient price history
-340450.KQ,YFRateLimitError: Too Many Requests. Rate limited. Try after a while.
-004370.KS,YFRateLimitError: Too Many Requests. Rate limited. Try after a while.
-003690.KS,YFRateLimitError: Too Many Requests. Rate limited. Try after a while.
+BF.B,insufficient price history
+BREZR,insufficient price history
+BRKHW,insufficient price history
+BFH-A,insufficient price history
+BFH-B,insufficient price history
+BRLSW,insufficient price history
+BFH-C,insufficient price history
+BRRK,insufficient price history
+BRRKU,insufficient price history
+BFS-D,insufficient price history
+BFS-E,insufficient price history
+BRRKW,insufficient price history
+BGRD,insufficient price history
+BRTM,insufficient price history
+BRTMW,insufficient price history
+BH.A,insufficient price history
+BHR-B,insufficient price history
+BSAAR,insufficient price history
+BHR-D,insufficient price history
+BSMA,insufficient price history
+BTBDW,insufficient price history
+BIII.U,insufficient price history
+BIII.W,insufficient price history
+BWMN,insufficient price history
+BIO.B,insufficient price history
