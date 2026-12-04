@@ -106,10 +106,17 @@ GRABW,Grab Holdings Limited - Warrant,NASDAQ,STOCK
 PSNL,"Personalis, Inc. - Common Stock",NASDAQ,STOCK
 AES,The AES Corporation Common Stock,NYSE/OTHER,STOCK
 IBMO,iShares iBonds Dec 2026 Term Muni Bond ETF,NYSE/OTHER,ETF
-NG,Novagold Resources Inc.,NYSE/OTHER,STOCK
 NMZ.R,"Nuveen Municipal High Income Opportunity Fund Rights (expiring December 2, 2026) Rights",NYSE/OTHER,STOCK
-PBT,Permian Basin Royalty Trust Common Stock,NYSE/OTHER,STOCK
 SST,"System1, Inc. Class A Common Stock",NYSE/OTHER,STOCK
+BZFDW,"BuzzFeed, Inc. - Warrant",NASDAQ,STOCK
+CINGW,Cingulate Inc. - Warrants,NASDAQ,STOCK
+IPXG,Inection Point Acquisition Corp. VII  - Class A Ordinary Shares,NASDAQ,STOCK
+IPXGU,Inection Point Acquisition Corp. VII  - Unit,NASDAQ,STOCK
+IPXGW,Inection Point Acquisition Corp. VII  - Warrant,NASDAQ,STOCK
+PIIIW,P3 Health Partners Inc. - Warrant,NASDAQ,STOCK
+SLE,"Super League Enterprise, Inc. - Common Stock",NASDAQ,STOCK
+TECH,Bio-Techne Corp - Common Stock,NASDAQ,STOCK
+BNT,Brookfield Wealth Solutions Ltd. Class A Exchangeable Limited Voting Shares,NYSE/OTHER,STOCK
 AAAP,Pacer Barings CLO Market Flex ETF,NASDAQ,ETF
 AACG,"ATA Creativity Global - American Depositary Shares, each representing two common shares",NASDAQ,STOCK
 AACI,Armada Acquisition Corp. III - Class A Ordinary Share,NASDAQ,STOCK
@@ -975,7 +982,6 @@ BZ,KANZHUN LIMITED - American Depository Shares,NASDAQ,STOCK
 BZAI,"Blaize Holdings, Inc. - Common Stock",NASDAQ,STOCK
 BZAIW,"Blaize Holdings, Inc. - Warrant",NASDAQ,STOCK
 BZFD,"BuzzFeed, Inc. - Class A Common Stock",NASDAQ,STOCK
-BZFDW,"BuzzFeed, Inc. - Warrant",NASDAQ,STOCK
 BZUN,Baozun Inc. - American Depositary Shares,NASDAQ,STOCK
 CAAS,"China Automotive Systems, Inc. - Ordinary Share",NASDAQ,STOCK
 CABA,"Cabaletta Bio, Inc. - Common Stock",NASDAQ,STOCK
@@ -1179,7 +1185,6 @@ CIGL,Concorde International Group Ltd - Class A Ordinary Shares,NASDAQ,STOCK
 CIIT,"Tianci International, Inc. - Common Stock",NASDAQ,STOCK
 CINF,Cincinnati Financial Corporation - Common Stock,NASDAQ,STOCK
 CING,Cingulate Inc. - Common Stock,NASDAQ,STOCK
-CINGW,Cingulate Inc. - Warrants,NASDAQ,STOCK
 CIRC,"Circle8 Group, Inc. - Common Stock",NASDAQ,STOCK
 CISO,"CISO Global, Inc. - Common Stock",NASDAQ,STOCK
 CISS,C3is Inc. - Common Stock,NASDAQ,STOCK
@@ -1644,6 +1649,8 @@ ELOG,Eastern International Ltd. - Ordinary Shares,NASDAQ,STOCK
 ELOL,Leverage Shares 100% TSLA AND 100% SPCX Daily ETF,NASDAQ,ETF
 ELOX,"Eloxx Pharmaceuticals, Inc. - Common Stock",NASDAQ,STOCK
 ELPW,Elong Power Holding Limited - Class A Ordinary Shares,NASDAQ,STOCK
+ELRY,"Elroy Air, Inc. - Common Stock",NASDAQ,STOCK
+ELRYW,"Elroy Air, Inc. - Warrant",NASDAQ,STOCK
 ELTK,Eltek Ltd. - Ordinary Shares,NASDAQ,STOCK
 ELTX,"Elicio Therapeutics, Inc. - Common Stock",NASDAQ,STOCK
 ELUT,"Elutia, Inc. - Class A Common Stock",NASDAQ,STOCK
@@ -2658,9 +2665,6 @@ IPVVW,"InterPrivate Investment Partners V, Inc. - Warrants",NASDAQ,STOCK
 IPW,iPower Inc. - Common Stock,NASDAQ,STOCK
 IPWR,Ideal Power Inc. - Common Stock,NASDAQ,STOCK
 IPX,IperionX Limited - American Depositary Share,NASDAQ,STOCK
-IPXG,Inection Point Acquisition Corp. VII  - Class A Ordinary Shares,NASDAQ,STOCK
-IPXGU,Inection Point Acquisition Corp. VII  - Unit,NASDAQ,STOCK
-IPXGW,Inection Point Acquisition Corp. VII  - Warrant,NASDAQ,STOCK
 IQ,"iQIYI, Inc. - American Depositary Shares",NASDAQ,STOCK
 IQGR,Astoria International Quality Growth Kings ETF,NASDAQ,ETF
 IQMX,IQM Quantum Computers Oyj - American Depositary Shares,NASDAQ,STOCK
@@ -3849,6 +3853,7 @@ PEZ,Invesco Dorsey Wright Consumer Cyclicals Momentum ETF,NASDAQ,ETF
 PFAI,Pinnacle Food Group Limited - Class A Common Shares,NASDAQ,STOCK
 PFBC,Preferred Bank - Common Stock,NASDAQ,STOCK
 PFDE,Pathfinder Disciplined US Equity ETF,NASDAQ,ETF
+PFDM,Pathfinder Disciplined Midcap Equity ETF,NASDAQ,ETF
 PFF,iShares Preferred and Income Securities ETF,NASDAQ,ETF
 PFG,Principal Financial Group Inc - Common Stock,NASDAQ,STOCK
 PFI,Invesco Dorsey Wright Financial Momentum ETF,NASDAQ,ETF
@@ -3880,7 +3885,6 @@ PICS,PicS N.V. - Class A Common Shares,NASDAQ,STOCK
 PID,Invesco International Dividend Achievers ETF,NASDAQ,ETF
 PIE,Invesco Dorsey Wright Emerging Markets Momentum ETF,NASDAQ,ETF
 PIII,P3 Health Partners Inc. - Class A Common Stock,NASDAQ,STOCK
-PIIIW,P3 Health Partners Inc. - Warrant,NASDAQ,STOCK
 PIO,Invesco Global Water ETF,NASDAQ,ETF
 PIVT,VanEck Pivotal Trends ETF,NASDAQ,ETF
 PIZ,Invesco Dorsey Wright Developed Markets Momentum ETF,NASDAQ,ETF
@@ -4528,7 +4532,6 @@ SLDB,Solid Biosciences Inc. - Common Stock,NASDAQ,STOCK
 SLDE,"Slide Insurance Holdings, Inc. - Common Stock",NASDAQ,STOCK
 SLDP,"Solid Power, Inc. - Class A Common Stock",NASDAQ,STOCK
 SLDPW,"Solid Power, Inc. - Warrant",NASDAQ,STOCK
-SLE,"Super League Enterprise, Inc. - Common Stock",NASDAQ,STOCK
 SLGB,Smart Logistics Global Limited - Class A Ordinary Shares,NASDAQ,STOCK
 SLGL,Sol-Gel Technologies Ltd. - Ordinary Shares,NASDAQ,STOCK
 SLM,SLM Corporation - Common Stock,NASDAQ,STOCK
@@ -4705,6 +4708,7 @@ SUMAR,SUMA Acquisition Corporation - Rights,NASDAQ,STOCK
 SUMAU,SUMA Acquisition Corporation - Units,NASDAQ,STOCK
 SUNE,"SUNation Energy, Inc. - Common Stock",NASDAQ,STOCK
 SUNS,"Sunrise Realty Trust, Inc. - Common Stock",NASDAQ,STOCK
+SUPA,"Superplanet, Inc. - Common Stock",NASDAQ,STOCK
 SUPN,"Supernus, Inc. - Common Stock",NASDAQ,STOCK
 SUPP,TCW Transform Supply Chain ETF,NASDAQ,ETF
 SUPX,SuperX AI Technology Limited - Ordinary Shares,NASDAQ,STOCK
@@ -4816,7 +4820,6 @@ TDWDR,Tailwind 2.0 Acquisition Corp. - Rights,NASDAQ,STOCK
 TDWDU,Tailwind 2.0 Acquisition Corp. - Unit,NASDAQ,STOCK
 TEAD,Teads Holding Co. - Common Stock,NASDAQ,STOCK
 TEAM,Atlassian Corporation  - Class A Common Stock,NASDAQ,STOCK
-TECH,Bio-Techne Corp - Common Stock,NASDAQ,STOCK
 TECX,"Tectonic Therapeutic, Inc. - Common Stock",NASDAQ,STOCK
 TECY,GraniteShares YieldBOOST Technology ETF,NASDAQ,ETF
 TEKX,State Street Galaxy Transformative Tech Accelerators ETF,NASDAQ,ETF
@@ -5427,6 +5430,7 @@ XOVR,ERShares Private-Public Crossover ETF,NASDAQ,ETF
 XP,XP Inc. - Class A Common Stock,NASDAQ,STOCK
 XPEL,"XPEL, Inc. - Common Stock",NASDAQ,STOCK
 XPON,"Expion Energy, Inc. - Common Stock",NASDAQ,STOCK
+XPU,KICK CPU Index ETF,NASDAQ,ETF
 XQQI,NEOS Boosted Nasdaq-100 High Income ETF,NASDAQ,ETF
 XRAY,DENTSPLY SIRONA Inc. - Common Stock,NASDAQ,STOCK
 XRPC,Canary XRP ETF,NASDAQ,ETF
@@ -5627,6 +5631,7 @@ ADPV,Adaptiv Select ETF,NYSE/OTHER,ETF
 ADT,ADT Inc. Common Stock,NYSE/OTHER,STOCK
 ADVE,Matthews Asia Dividend Active ETF,NYSE/OTHER,ETF
 ADX,Adams Diversified Equity Fund Inc.,NYSE/OTHER,STOCK
+AECO,Wedbush Analog Economy ETF,NYSE/OTHER,ETF
 AEE,Ameren Corporation Common Stock,NYSE/OTHER,STOCK
 AEF,"abrdn Emerging Markets ex-China Fund, Inc. Common Stock",NYSE/OTHER,STOCK
 AEFC,Aegon Funding Company LLC 5.10% Subordinated Notes due 2049,NYSE/OTHER,STOCK
@@ -6338,7 +6343,7 @@ BMO,Bank Of Montreal Common Stock,NYSE/OTHER,STOCK
 BMSI,BNY Mellon Muti-Sector Income ETF,NYSE/OTHER,ETF
 BMVP,Invesco Bloomberg MVP Multi-factor ETF,NYSE/OTHER,ETF
 BMY,Bristol-Myers Squibb Company Common Stock,NYSE/OTHER,STOCK
-BN,Brookfield Corporation Class A Limited Voting Shares,NYSE/OTHER,STOCK
+BN,Brookfield Corporation Ltd. Class A Limited Voting Shares,NYSE/OTHER,STOCK
 BNAV,Amplify Fairlead Tactical Bitcoin ETF,NYSE/OTHER,ETF
 BNDC,Northern Trust Core Bond ETF,NYSE/OTHER,ETF
 BNDD,Quadratic Deflation ETF,NYSE/OTHER,ETF
@@ -6353,7 +6358,6 @@ BNL,"Broadstone Net Lease, Inc. Common Stock",NYSE/OTHER,STOCK
 BNO,"United States Brent Oil Fund, LP ETV",NYSE/OTHER,ETF
 BNOV,Innovator U.S. Equity Buffer ETF - November,NYSE/OTHER,ETF
 BNS,Bank Nova Scotia Halifax Pfd 3 Ordinary Shares,NYSE/OTHER,STOCK
-BNT,Brookfield Wealth Solutions Ltd. Class A Exchangeable Limited Voting Shares,NYSE/OTHER,STOCK
 BNY,The Bank of New York Mellon Corporation Common Stock,NYSE/OTHER,STOCK
 BNY-K,"The Bank Of New York Mellon Corporation  Depositary Shares, each representing a 1/4,000th interest in a share of Series K Noncumulative Perpetual Preferred Stock",NYSE/OTHER,STOCK
 BOAT,SonicShares Global Shipping ETF,NYSE/OTHER,ETF
@@ -6832,6 +6836,7 @@ CPNJ,Calamos Nasdaq - 100 Structured Alt Protection ETF -June,NYSE/OTHER,ETF
 CPNM,Calamos Nasdaq-100 Structured Alt Protection ETF - March,NYSE/OTHER,ETF
 CPNQ,Calamos Nasdaq-100 Structured Alt Protection ETF December,NYSE/OTHER,ETF
 CPNS,Calamos Nasdaq-100 Structured Alt Protection ETF  September,NYSE/OTHER,ETF
+CPQI,Counterpoint Quantitative International Equity ETF,NYSE/OTHER,ETF
 CPQL,Counterpoint Quantitative Large Equity ETF,NYSE/OTHER,ETF
 CPRA,Calamos Russell 2000 Structured Alt Protection ETF - April,NYSE/OTHER,ETF
 CPRI,Capri Holdings Limited Ordinary Shares,NYSE/OTHER,STOCK
@@ -7036,6 +7041,7 @@ DDFZ,Innovator Equity Dual Directional 15 Buffer ETF - June,NYSE/OTHER,ETF
 DDL,Dingdong (Cayman) Limited American Depositary Shares (each two representing three Ordinary Shares),NYSE/OTHER,STOCK
 DDLS,WisdomTree Dynamic International SmallCap Equity Fund,NYSE/OTHER,ETF
 DDNQ,Innovator Growth-100 Dual Directional 5 Buffer ETF - Quarterly,NYSE/OTHER,ETF
+DDRX,Themes Memory ETF,NYSE/OTHER,ETF
 DDS,"Dillard's, Inc. Common Stock",NYSE/OTHER,STOCK
 DDSQ,Innovator Equity Dual Directional 5 Buffer ETF - Quarterly,NYSE/OTHER,ETF
 DDT,Dillard's Capital Trust I,NYSE/OTHER,STOCK
@@ -9037,6 +9043,7 @@ JHS,John Hancock Income Securities Trust Common Stock,NYSE/OTHER,STOCK
 JHSC,John Hancock Multifactor Small Cap ETF,NYSE/OTHER,ETF
 JHX,James Hardie Industries plc. Ordinary Shares,NYSE/OTHER,STOCK
 JIDE,JPMorgan International Dynamic ETF,NYSE/OTHER,ETF
+JIDG,John Hancock International Dynamic Growth Select ETF,NYSE/OTHER,ETF
 JIG,JPMorgan International Growth ETF,NYSE/OTHER,ETF
 JIII,Janus Henderson Income ETF,NYSE/OTHER,ETF
 JILL,"J. Jill, Inc. Common Stock",NYSE/OTHER,STOCK
@@ -9644,6 +9651,7 @@ MLPI,NEOS MLP & Energy Infrastructure High Income ETF,NYSE/OTHER,ETF
 MLPX,Global X MLP & Energy Infrastructure ETF,NYSE/OTHER,ETF
 MLR,"Miller Industries, Inc. Common Stock",NYSE/OTHER,STOCK
 MLRG,iShares MSCI USA ETF,NYSE/OTHER,ETF
+MLRX,iShares MSCI USA Select Screened ETF,NYSE/OTHER,ETF
 MLSS,"Milestone Scientific, Inc. Common Stock",NYSE/OTHER,STOCK
 MMA,Mixed Martial Arts Group Limited Ordinary Shares,NYSE/OTHER,STOCK
 MMAR,Pacer Swan SOS Moderate March ETF,NYSE/OTHER,ETF
@@ -9908,6 +9916,7 @@ NFLT,Virtus Newfleet Multi-Sector Bond ETF,NYSE/OTHER,ETF
 NFLW,Roundhill NFLX WeeklyPay ETF,NYSE/OTHER,ETF
 NFLY,YieldMax NFLX Option Income Strategy ETF,NYSE/OTHER,ETF
 NFRA,Northern Trust STOXX Global Broad Infrastructure ETF,NYSE/OTHER,ETF
+NG,NovaGold Corp Voting Common Stock,NYSE/OTHER,STOCK
 NGG,"National Grid Transco, PLC National Grid PLC (NEW) American Depositary Shares",NYSE/OTHER,STOCK
 NGIF,Nuveen Global Infrastructure Fund: ETF Class Shares,NYSE/OTHER,ETF
 NGL,NGL ENERGY PARTNERS LP Common Units representing Limited Partner Interests,NYSE/OTHER,STOCK
@@ -10062,7 +10071,7 @@ NVDB,ProShares Ultra NVDA,NYSE/OTHER,ETF
 NVDW,Roundhill NVDA WeeklyPay ETF,NYSE/OTHER,ETF
 NVDY,YieldMax NVDA Option Income Strategy ETF,NYSE/OTHER,ETF
 NVG,Nuveen AMT-Free Municipal Credit Income Fund ,NYSE/OTHER,STOCK
-NVGS,Navigator Holdings Ltd. Ordinary Shares (Marshall Islands),NYSE/OTHER,STOCK
+NVGS,Navigator Gas plc Ordinary Shares,NYSE/OTHER,STOCK
 NVIB,Direxion NVDA Defined Income Boost ETF,NYSE/OTHER,ETF
 NVII,REX NVDA Growth & Income ETF,NYSE/OTHER,ETF
 NVIR,Horizon Kinetics Energy and Remediation ETF,NYSE/OTHER,ETF
@@ -10104,6 +10113,7 @@ OAIM,OneAscent International Equity ETF,NYSE/OTHER,ETF
 OAIW,OpenAI Lab Ecosystem ETF,NYSE/OTHER,ETF
 OAK-A,"Brookfield Oaktree Holdings, LLC 6.625% Series A Preferred Units",NYSE/OTHER,STOCK
 OAK-B,"Brookfield Oaktree Holdings, LLC 6.550% Series B Preferred Units",NYSE/OTHER,STOCK
+OAKB,Oakmark Bond Fund: ETF Class Shares,NYSE/OTHER,ETF
 OAKG,Oakmark Global Large Cap ETF,NYSE/OTHER,ETF
 OAKI,Oakmark International Large Cap ETF,NYSE/OTHER,ETF
 OAKL,Oakmark U.S. Concentrated ETF,NYSE/OTHER,ETF
@@ -10193,6 +10203,7 @@ OPP-B,"RiverNorth/DoubleLine Strategic Opportunity Fund, Inc. 4.75% Series B Cum
 OPP-C,"RiverNorth/DoubleLine Strategic Opportunity Fund, Inc. 6.00% Series C Term Preferred Stock (Liquidation Preference $10.00 per share)",NYSE/OTHER,STOCK
 OPPE,WisdomTree European Opportunities Fund,NYSE/OTHER,ETF
 OPPG,WisdomTree GeoAlpha Opportunities Fund,NYSE/OTHER,ETF
+OPTC,Themes Optical ETF,NYSE/OTHER,ETF
 OPTO,Tuttle Capital Photonics Income Blast ETF,NYSE/OTHER,ETF
 OPTT,"Ocean Power Technologies, Inc. Common Stock",NYSE/OTHER,STOCK
 OPTU,"Optimum Communications, Inc. Class A common stock",NYSE/OTHER,STOCK
@@ -10299,6 +10310,7 @@ PBP,Invesco S&P 500 BuyWrite ETF,NYSE/OTHER,ETF
 PBR,Petroleo Brasileiro S.A. Petrobras ADS,NYSE/OTHER,STOCK
 PBR.A,Petroleo Brasileiro S.A. Petrobras American Depositary Shares representing Preferred Shares,NYSE/OTHER,STOCK
 PBSE,PGIM S&P 500 Buffer 20 ETF - September,NYSE/OTHER,ETF
+PBT,"PBT Land and Minerals, Inc. Class A Common Stock",NYSE/OTHER,STOCK
 PBTP,Invesco 0-5 Yr US TIPS ETF,NYSE/OTHER,ETF
 PBUS,Invesco MSCI USA ETF,NYSE/OTHER,ETF
 PBW,Invesco WilderHill Clean Energy ETF,NYSE/OTHER,ETF
@@ -12540,6 +12552,7 @@ XUDV,Franklin U.S. Dividend Booster Index ETF,NYSE/OTHER,ETF
 XUSP,Innovator Uncapped Accelerated U.S. Equity ETF,NYSE/OTHER,ETF
 XV,Simplify Target 15 Distribution ETF,NYSE/OTHER,ETF
 XVAD,FT Vest AMD & Target Income ETF,NYSE/OTHER,ETF
+XVAI,FT Vest ANT & Target Income ETF,NYSE/OTHER,ETF
 XVAP,FT Vest AAPL & Target Income ETF,NYSE/OTHER,ETF
 XVAZ,FT Vest AMZN & Target Income ETF,NYSE/OTHER,ETF
 XVGL,FT Vest GOOG & Target Income ETF,NYSE/OTHER,ETF
