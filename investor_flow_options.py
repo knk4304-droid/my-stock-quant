@@ -15,7 +15,8 @@ def percentile(rows,key):
 def rank(rows,sessions,expected_session,universe,option,period=5,limit=10):
     if option not in OPTIONS or not 1<=limit<=100: raise ValueError("invalid option")
     universe=set(universe)
-    if not sessions or sessions[-1]!=expected_session or not universe:
+    if period not in (1,3,5,10,20): raise ValueError('unsupported period')
+    if len(sessions)<max(10,2*period) or list(sessions)!=sorted(set(sessions)) or sessions[-1]!=expected_session or not universe:
         return {"status":"BLOCKED","rows":[],"reason":"stale_or_missing"}
     rows=[r for r in rows if r.get("symbol") in universe]
     base=discover(rows,sessions,period)
@@ -34,5 +35,6 @@ def rank(rows,sessions,expected_session,universe,option,period=5,limit=10):
         r["flow_score"]=.25*r["strength_score"]+.25*r["growth_score"]+.3*r["acceleration_score"]+.15*q("combined_strength")+.05*q("turnover_growth")
     key=("strength_score","growth_score","acceleration_score","flow_score")[OPTIONS.index(option)]
     data=[r for r in data if r["foreign_net_krw"]>0 and r["ratio_pct"]>0]
+    if option==OPTIONS[1]: data=[r for r in data if r['foreign_change_krw']>0 and r['improvement_pp']>0]
     if option==OPTIONS[2]: data=[r for r in data if r["mean_velocity_pp"]>0 and r["mean_acceleration_pp"]>0]
     return {"status":"RESEARCH_ONLY","coverage":coverage,"as_of":expected_session,"rows":sorted(data,key=lambda r:(-r[key],r["symbol"]))[:limit],"limitations":"Flow only; technical and risk validation pending"}
