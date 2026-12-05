@@ -228,9 +228,10 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
     period=c1.selectbox('투자 기간',period_options,index=1,key='qp_period_choice')
     market=c2.selectbox('시장',['전체','한국 주식','미국 주식','국내 ETF','미국 ETF'],key='qp_market_choice')
     theme=c3.selectbox('관심 테마',['전체','반도체','AI·기술','금융','헬스케어','배당'],key='qp_theme_choice')
-    modes=ordered_modes(period)
+    from investor_flow_options import OPTIONS, append_options
+    modes=list(append_options(ordered_modes(period)))
     previous_mode=st.session_state.get('qp_strategy_selected','종합점수순')
-    sort_mode=c4.selectbox('정렬 기준',modes,index=modes.index(previous_mode) if previous_mode in modes else 0,format_func=mode_label,key='qp_strategy_'+str(period))
+    sort_mode=c4.selectbox('정렬 기준',modes,index=modes.index(previous_mode) if previous_mode in modes else 0,format_func=lambda m: m+' (준비 중)' if m in OPTIONS else mode_label(m),key='qp_strategy_'+str(period))
     st.session_state['qp_strategy_selected']=sort_mode
     submitted=st.button('🔍 검색 · 추천종목 TOP10',type='primary',width='stretch')
     if submitted or 'qp_unified_filters' not in st.session_state:
@@ -238,6 +239,9 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
     active=st.session_state['qp_unified_filters']
     if tuple(active[:3])!=(period,market,theme):
         st.info('변경한 투자 조건을 적용하려면 검색을 눌러 주세요.')
+        return
+    if sort_mode in OPTIONS:
+        st.warning('외국인·기관 확정 수급 데이터 연결 및 검증 전입니다. 기존 기술점수로 대체 추천하지 않습니다. 국내 종목용 옵션입니다.')
         return
     st.caption('권장 기간은 전략 특성에 따른 안내이며 실제 수익률 우위는 검증 중입니다.')
     # R21.1: 전체 적격 후보를 먼저 평가하고 정렬한 후 TOP10으로 제한합니다.
@@ -255,7 +259,7 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
     expired=(previous is None or previous[0]!=refresh_key or previous[4:] != (sessions,) or
              now-previous[3]>pd.Timedelta(minutes=5))
     # Initial load, browser reload, explicit search and expired results all trigger a new fetch.
-    if submitted or expired:
+    if submitted or expired or refresh_market:
         st.session_state.pop('qp_live_candidates',None)
         try:
             catalog = pd.read_csv(DATA/'catalog.csv', dtype=str)
@@ -276,6 +280,8 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
         if submitted or refresh_market:
             reuse=reuse.iloc[0:0].copy()
         reuse=filtered_candidates(reuse,market,theme)
+        if submitted or refresh_market:
+            reuse=reuse.iloc[0:0].copy()
         # Prioritize saved leaders, then rotate across catalog markets.
         missing=stored.loc[~stored.ticker.isin(reuse.get('ticker',[]))] if not stored.empty else stored
         if not missing.empty:
