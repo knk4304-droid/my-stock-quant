@@ -8,21 +8,21 @@
   },
   "catalog_by_market": {
     "NYSE/OTHER": 7180,
-    "NASDAQ": 5489,
+    "NASDAQ": 5490,
     "KOSDAQ": 1720,
     "KOSPI": 911,
     "KR ETF": 4
   },
   "scanned_by_market": {
-    "KOSPI": 110,
-    "KOSDAQ": 84,
+    "KOSPI": 76,
+    "KOSDAQ": 61,
     "KR ETF": 4
   },
-  "catalog_size": 15304,
-  "attempted": 450,
+  "catalog_size": 15305,
+  "attempted": 432,
   "planned": 450,
-  "deferred": 0,
-  "rate_limited": false,
+  "deferred": 18,
+  "rate_limited": true,
   "rotation_count": 450,
   "revisit_count": 0,
   "selection_groups": {
@@ -30,8 +30,8 @@
     "신규 순환 발굴": 450,
     "기존 우수 후보": 0
   },
-  "succeeded": 198,
-  "failed": 252,
-  "updated_utc": "2026-12-04T14:42:12.819776+00:00",
+  "succeeded": 141,
+  "failed": 291,
+  "updated_utc": "2026-12-07T09:15:00.296749+00:00",
   "freshness_policy": "oldest-first-balanced-r63"
 }
