@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-07 11:43:45",
+  "updated_at": "2026-12-08 13:23:34",
   "requested": 919,
-  "saved": 863,
-  "coverage": 0.9391,
-  "failed": 56,
+  "saved": 862,
+  "coverage": 0.938,
+  "failed": 57,
   "failure_types": {
-    "no_data_or_scoring_error": 56
+    "no_data_or_scoring_error": 57
   },
   "missing_macro": []
 }
