@@ -31,4 +31,8 @@ def index_quote(ticker, fetch, now=None):
                     status = '장중 5분봉 · 지연 가능' if now-stamp <= pd.Timedelta(minutes=20) else '장중 5분봉 · 지연'
     except Exception:
         pass
+    if day != expected:
+        raise ValueError(f'최신 확정 거래일 미확보: {day} (필요: {expected})')
+    if status in ('장중 지수 미확보 · 이전 종가', '장중 5분봉 · 지연'):
+        raise ValueError(status)
     return price, change, asof, status
