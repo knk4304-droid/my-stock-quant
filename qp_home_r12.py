@@ -368,6 +368,9 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
     judgments=top.get('entry_judgment',pd.Series(index=top.index,dtype=object))
     table['매수판단']=judgments.map(lambda v:v if isinstance(v,str) and v in allowed else '재검증 필요')
     st.caption('매수판단은 최신 완료 일봉 기반 조건부 기술 판단이며 실시간 매수 지시가 아닙니다. 신규 지표 미확보 시 재검증 필요로 표시합니다.')
+    st.caption(f'실제 정렬 기준: {sort_mode} · 추천점수는 상대 순위 참고값이며 상승 확률이 아닙니다.')
+    table['진입 참고점수']=numeric('매수관찰점수')
+    table['연율 변동성(%)']=numeric('volatility_annual')*100
     st.caption('종목명을 누르면 차트가 새 탭에서 열립니다. 가격은 검증 일봉 기준입니다.')
     # Compact labelled cards remain readable when Streamlit stacks columns on phones.
     from html import escape
@@ -381,13 +384,15 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
     </style>""",unsafe_allow_html=True)
     for i,r in table.iterrows():
         metrics=[]
-        for label,k in [('추천점수','추천점수'),('기술점수','기술점수'),('일봉 가격','검증 일봉 가격'),('오늘 %','오늘수익률'),('전일 %','전일수익률'),('5일 %','5일수익률'),('20일 %','20일수익률')]:
+        for label,k in [('추천점수','추천점수'),('기술점수','기술점수'),('진입 참고점수','진입 참고점수'),('연율 변동성 %','연율 변동성(%)'),('일봉 가격','검증 일봉 가격'),('오늘 %','오늘수익률'),('전일 %','전일수익률'),('5일 %','5일수익률'),('20일 %','20일수익률')]:
             v=r.get(k)
             value=f'{v:,.2f}' if pd.notna(v) else '—'
             if k=='검증 일봉 가격': value+=' '+str(r['통화'])
             metrics.append(f'<div><small>{label}</small><strong>{escape(value)}</strong></div>')
         meta=escape(f"{r['시장구분']} · 가격 {r['가격 기준일']} · 분석 {r['분석 완료(KST)']} KST")
         st.markdown(f'<div class="qp-rank-card"><strong>{int(r["순위"])}위 · {stock_link(r["종목"],top.loc[i,"ticker"])}</strong><div class="qp-rank-meta">{meta}</div><div class="qp-rank-grid">{"".join(metrics)}<div><small>매수판단</small><strong>{escape(str(r["매수판단"]))}</strong></div></div></div>',unsafe_allow_html=True)
+        if r['매수판단'] in ('관망','매수보류','재검증 필요'):
+            st.caption('기존 판정의 상세 근거는 저장 자료에서 확인되지 않습니다. 상세 분석에서 최신 추세·진입·위험 점수와 조건부 가격을 확인하세요.')
         if st.button('상세 분석',key='top_detail_'+str(top.loc[i,'ticker'])):
             st.session_state['qp_selected_ticker']=str(top.loc[i,'ticker'])
     # Details are shown directly below the recommendation table, not in a duplicate menu.
@@ -417,6 +422,11 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
             def fmt(key):
                 try: return f"{float(report[key]):,.2f}"
                 except (ValueError,TypeError,KeyError): return '미확인'
+            c1,c2,c3=st.columns(3)
+            c1.metric('추세 점수 / 30',fmt('추세 점수(30)'))
+            c2.metric('진입 시점 / 25',fmt('진입 시점 점수(25)'))
+            c3.metric('위험 관리 / 25',fmt('위험 관리 점수(25)'))
+            st.caption('각 점수는 기존 기술 분석 배점이며 확률이나 검증된 수익률이 아닙니다.')
             c1,c2,c3=st.columns(3)
             c1.metric('매수 관찰가',fmt('1차 매수 관찰가'))
             c2.metric('목표 관찰가',fmt('1차 목표 관찰가'))
