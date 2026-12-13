@@ -1,0 +1,17 @@
+name: Investor flow research tests
+on:
+  push:
+    branches: [flow-discovery]
+  pull_request:
+    paths: ['investor_flow*.py', 'test_investor_flow*.py', '.github/workflows/flow-discovery.yml']
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -v -p 'test_investor_flow*.py'
