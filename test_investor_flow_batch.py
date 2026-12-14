@@ -10,7 +10,7 @@ class BatchTests(unittest.TestCase):
         self.client=Mock()
         self.rows=[dict(stck_bsop_date=d.replace("-",""),frgn_ntby_tr_pbmn="2",orgn_ntby_tr_pbmn="-1",acml_tr_pbmn="100") for d in self.sessions]
     def run_batch(self):
-        return collect_batch(["005930","000660"],self.sessions,net_unit_krw=1000,turnover_unit_krw=1000,client=self.client)
+        return collect_batch(["005930","000660"],self.sessions,net_unit_krw=1000,turnover_unit_krw=1000,client=self.client,required_sessions=len(self.sessions))
     def test_success(self):
         self.client.get.return_value={"rt_cd":"0","output2":self.rows}
         result=self.run_batch()
