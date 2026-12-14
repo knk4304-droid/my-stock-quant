@@ -1,0 +1,19 @@
+name: Collection diagnostics regression
+on:
+  push:
+    branches: [fix/collection-failure-diagnostics]
+  pull_request:
+    paths: ['market_batch_v90.py','test_collection_failure_diagnostics.py']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy pandas yfinance requests exchange-calendars
+      - run: python -m unittest test_collection_failure_diagnostics
+      - run: python -m py_compile market_batch_v90.py

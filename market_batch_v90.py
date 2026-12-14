@@ -151,6 +151,18 @@ def scan_one(ticker, *, completed_at=None):
         h = completed_bars(h, ticker, completed_at)
     return technical_score(h)
 
+def failure_category(reason):
+    reason=reason.lower()
+    if 'ratelimit' in reason or 'too many requests' in reason or '429' in reason:
+        return 'rate_limit'
+    if reason == 'latest completed session missing':
+        return 'stale_session'
+    if reason == 'insufficient price history':
+        return 'history_unavailable'
+    if any(x in reason for x in ('timeout','connection','http','403','401')):
+        return 'provider_error'
+    return 'unknown_error'
+
 def run(batch_size=250):
     catalog=load_catalog()
     DATA.mkdir(exist_ok=True)
@@ -197,8 +209,8 @@ def run(batch_size=250):
                         records.append({'ticker':r.ticker,'name':r.name,'market':r.market,'asset_type':r.asset_type,**result,'scanned_at_utc':datetime.now(timezone.utc).isoformat()})
                     else:
                         reason = 'latest completed session missing' if result else 'insufficient price history'
-                        failures.append({'ticker': r.ticker, 'reason': reason})
-                except Exception as exc: failures.append({'ticker':r.ticker,'reason':f'{type(exc).__name__}: {str(exc)[:90]}'})
+                        failures.append({'ticker': r.ticker, 'market':r.market, 'reason': reason})
+                except Exception as exc: failures.append({'ticker':r.ticker,'market':r.market,'reason':f'{type(exc).__name__}: {str(exc)[:90]}'})
             if any('ratelimit' in f['reason'].lower() or 'too many requests' in f['reason'].lower() or '429' in f['reason'] for f in failures):
                 rate_limited=True
                 break
@@ -226,8 +238,13 @@ def run(batch_size=250):
     elif not results_path.exists():
         pd.DataFrame(columns=['ticker','name','market','asset_type','close','score','return_5d_pct','return_20d_pct','volatility_annual','asof_price','scanned_at_utc']).to_csv(results_path,index=False,encoding='utf-8-sig')
     state={'market_cursors':next_cursors,'catalog_by_market':{str(k):int(v) for k,v in catalog.market.value_counts().items()},'scanned_by_market':{str(k):int(v) for k,v in new.market.value_counts().items()} if records else {},'catalog_size':len(catalog),'attempted':attempted,'planned':attempted_total,'deferred':attempted_total-attempted,'rate_limited':rate_limited,'rotation_count':n,'revisit_count':int(selection_counts.get('기존 우수 후보',0)),'selection_groups':selection_counts,'succeeded':len(records),'failed':len(failures),'updated_utc':datetime.now(timezone.utc).isoformat(), 'freshness_policy':'oldest-first-balanced-r63'}
+    from collections import Counter
+    for failure in failures:
+        failure['category']=failure_category(failure['reason'])
+    state['failure_categories']=dict(Counter(f['category'] for f in failures))
+    state['failures_by_market']={m:dict(Counter(f['category'] for f in failures if f['market']==m)) for m in sorted({f['market'] for f in failures})}
     state_path.write_text(json.dumps(state,ensure_ascii=False,indent=2))
-    pd.DataFrame(failures,columns=['ticker','reason']).to_csv(DATA/'last_failures.csv',index=False,encoding='utf-8-sig')
+    pd.DataFrame(failures,columns=['ticker','reason','market','category']).to_csv(DATA/'last_failures.csv',index=False,encoding='utf-8-sig')
     print(json.dumps(state,ensure_ascii=False))
     return state
 
