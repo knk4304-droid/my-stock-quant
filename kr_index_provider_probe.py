@@ -6,6 +6,8 @@ def fetch(code):
     response.raise_for_status()
     data=response.json()
     print(code,'required fields present:',all(k in data for k in ('localTradedAt','closePrice','fluctuationsRatio','marketStatus')))
+    market=data.get('stockExchangeType')
+    print(code,'market identifier:',repr(market)[:300], 'index code:',repr(data.get('itemCode'))[:80], 'market status:',repr(data.get('marketStatus'))[:80])
     return data
 
 if __name__=='__main__':
