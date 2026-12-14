@@ -344,6 +344,10 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
     elif sort_mode in ('최근 5일 수익률순','최근 20일 수익률순','낮은 변동성순') and not full.empty:
         col={'최근 5일 수익률순':'return_5d_pct','최근 20일 수익률순':'return_20d_pct','낮은 변동성순':'volatility_annual'}[sort_mode]
         full=full.sort_values(col,ascending=sort_mode=='낮은 변동성순',kind='stable')
+    if not full.empty and 'score' in full:
+        scores=pd.to_numeric(full['score'],errors='coerce').dropna()
+        if not scores.empty:
+            st.caption(f'전체 평가 {len(full)}개 · 기술점수 고유값 {scores.nunique()}개 · 범위 {scores.min():.2f}~{scores.max():.2f} · 동일 점수 비율 {(1-scores.nunique()/len(scores)):.1%}')
     top=full.head(10)
     if top.empty:
         st.warning('현재 검증된 추천 후보가 없습니다. 조회 상태를 확인하거나 잠시 후 다시 검색해 주세요.')
@@ -367,6 +371,8 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
     allowed={'적극매수','분할매수','관망','매수보류'}
     judgments=top.get('entry_judgment',pd.Series(index=top.index,dtype=object))
     table['매수판단']=judgments.map(lambda v:v if isinstance(v,str) and v in allowed else '재검증 필요')
+    if table['매수판단'].eq('매수보류').all():
+        st.warning('표시 후보 모두 매수보류입니다. 순위는 상대 평가이며 매수 조건 충족을 뜻하지 않습니다. 상세 분석에서 진입 조건과 데이터 기준일을 확인하세요.')
     st.caption('매수판단은 최신 완료 일봉 기반 조건부 기술 판단이며 실시간 매수 지시가 아닙니다. 신규 지표 미확보 시 재검증 필요로 표시합니다.')
     st.caption('종목명을 누르면 차트가 새 탭에서 열립니다. 가격은 검증 일봉 기준입니다.')
     # Compact labelled cards remain readable when Streamlit stacks columns on phones.
@@ -388,6 +394,11 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
             metrics.append(f'<div><small>{label}</small><strong>{escape(value)}</strong></div>')
         meta=escape(f"{r['시장구분']} · 가격 {r['가격 기준일']} · 분석 {r['분석 완료(KST)']} KST")
         st.markdown(f'<div class="qp-rank-card"><strong>{int(r["순위"])}위 · {stock_link(r["종목"],top.loc[i,"ticker"])}</strong><div class="qp-rank-meta">{meta}</div><div class="qp-rank-grid">{"".join(metrics)}<div><small>매수판단</small><strong>{escape(str(r["매수판단"]))}</strong></div></div></div>',unsafe_allow_html=True)
+        reason=top.loc[i].get('entry_reason')
+        if isinstance(reason,str) and reason.strip():
+            st.caption('판정 근거: '+reason)
+        else:
+            st.caption('판정 근거 미확보 · 최신 분석 재검증 필요')
         if st.button('상세 분석',key='top_detail_'+str(top.loc[i,'ticker'])):
             st.session_state['qp_selected_ticker']=str(top.loc[i,'ticker'])
     # Details are shown directly below the recommendation table, not in a duplicate menu.

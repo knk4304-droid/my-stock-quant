@@ -138,8 +138,11 @@ def technical_score(history):
     daily=close.pct_change().dropna(); vol=float(daily.tail(60).std()*np.sqrt(252))
     if not np.isfinite(vol): return None
     score=float(np.clip(50 + (12 if last>ma20 else -12) + (10 if ma20>ma60 else -10) + np.clip(ret20*100, -15,15) - max(0,vol-.5)*15,0,100))
+    # Keep the established production score; record a continuous challenger for offline comparison.
+    gap20=last/ma20-1; gap60=ma20/ma60-1
+    continuous=float(np.clip(50+12*np.tanh(gap20/.04)+10*np.tanh(gap60/.06)+15*np.tanh(ret20/.15)-max(0,vol-.5)*15,0,100))
     from qp_patterns import features
-    return {**features(history),'close':round(last,4),'score':round(score,2),'return_5d_pct':round(ret5*100,2),'return_20d_pct':round(ret20*100,2),'volatility_annual':round(vol,4),'asof_price':str(close.index[-1].date())}
+    return {**features(history),'continuous_score_challenger':round(continuous,4),'close':round(last,4),'score':round(score,2),'return_5d_pct':round(ret5*100,2),'return_20d_pct':round(ret20*100,2),'volatility_annual':round(vol,4),'asof_price':str(close.index[-1].date())}
 
 def scan_one(ticker, *, completed_at=None):
     h=yf.Ticker(ticker).history(period='6mo',interval='1d',timeout=10,auto_adjust=True)

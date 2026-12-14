@@ -1,0 +1,17 @@
+name: Ranking precision regression
+on:
+  push:
+    branches: [fix/ranking-precision-diagnostics]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy pandas yfinance requests
+      - run: python -m unittest test_ranking_precision_diagnostics
+      - run: python -m py_compile qp_home_r12.py market_batch_v90.py qp_rank_r26.py

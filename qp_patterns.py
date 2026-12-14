@@ -31,7 +31,12 @@ def features(h):
     target=resistance
     rr=(target-p)/(p-stop) if stop<p<target else 0
     r=float(rsi.iloc[-1]); risk_pct=(p-stop)/p
-    if r>=75 or p<support or (p<m60 and recovery<=0) or risk_pct>.10:
+    reasons=[]
+    if r>=75: reasons.append('RSI 75 이상: 과열 주의')
+    if p<support: reasons.append('최근 지지선 이탈')
+    if p<m60 and recovery<=0: reasons.append('60일선 아래·회복 신호 부족')
+    if risk_pct>.10: reasons.append('예상 손절 거리 10% 초과')
+    if reasons:
         judgment='매수보류'
     elif p>m20>m60 and 45<=r<=65 and recovery>=.4 and rr>=2 and risk_pct<=.05:
         judgment='적극매수'
@@ -39,7 +44,9 @@ def features(h):
         judgment='분할매수'
     else:
         judgment='관망'
-    return {**{k:round(out.get(k,float('nan')),2) for k in FIELDS},'entry_judgment':judgment}
+    if not reasons:
+        reasons.append('기존 진입 조건 충족' if judgment in ('적극매수','분할매수') else '추세·회복·손익비 조건 추가 확인 필요')
+    return {**{k:round(out.get(k,float('nan')),2) for k in FIELDS},'entry_judgment':judgment,'entry_reason':'; '.join(reasons),'entry_rsi':round(r,2),'entry_risk_pct':round(risk_pct*100,2),'entry_rr':round(rr,2)}
 
 def rank_pattern(d,mode):
     key=MODES[mode]
