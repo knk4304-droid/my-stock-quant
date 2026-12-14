@@ -36,3 +36,47 @@ def index_quote(ticker, fetch, now=None):
     if status in ('장중 지수 미확보 · 이전 종가', '장중 5분봉 · 지연'):
         raise ValueError(status)
     return price, change, asof, status
+
+
+def naver_index_quote(ticker, fetch_json, now=None):
+    import math
+    now = pd.Timestamp.now(tz='UTC') if now is None else pd.Timestamp(now).tz_convert('UTC')
+    code = {'^KS11':'KOSPI','^KQ11':'KOSDAQ'}[ticker]
+    data = fetch_json(code)
+    if data.get('stockExchangeType') not in (None,'KOSPI','KOSDAQ','KRX'):
+        raise ValueError('공급원 시장 불일치')
+    stamp = pd.Timestamp(data['localTradedAt'])
+    if stamp.tzinfo is None: stamp = stamp.tz_localize('Asia/Seoul')
+    stamp = stamp.tz_convert('UTC')
+    if stamp > now: raise ValueError('미래 시세')
+    from exchange_calendars import get_calendar
+    cal = get_calendar('XKRX')
+    today = now.tz_convert('Asia/Seoul').date()
+    active = False
+    if cal.is_session(today):
+        session = cal.date_to_session(today)
+        active = cal.session_open(session) <= now < cal.session_close(session)
+    day = stamp.tz_convert('Asia/Seoul').date()
+    if active:
+        if day != today or stamp < cal.session_open(session) or now-stamp > pd.Timedelta(minutes=20):
+            raise ValueError('네이버 장중 시세 지연')
+    else:
+        if day != latest_completed_session(ticker,now) or data.get('marketStatus') != 'CLOSE':
+            raise ValueError('네이버 확정 종가 미확보')
+        if stamp < cal.session_close(cal.date_to_session(day)):
+            raise ValueError('네이버 종가 기준시각 미확보')
+    price=float(str(data['closePrice']).replace(',',''))
+    change=float(str(data['fluctuationsRatio']).replace(',',''))
+    if not math.isfinite(price) or price<=0 or not math.isfinite(change):
+        raise ValueError('네이버 시세 오류')
+    return price,change,stamp.tz_convert('Asia/Seoul').strftime('%Y-%m-%d %H:%M KST'),'네이버 금융 · '+('장중 지연 가능' if active else '확정 종가')
+
+def quote_with_fallback(ticker, fetch, fetch_json, now=None):
+    try:
+        return index_quote(ticker,fetch,now)
+    except Exception as primary:
+        if ticker not in ('^KS11','^KQ11'): raise
+        try:
+            return naver_index_quote(ticker,fetch_json,now)
+        except Exception as secondary:
+            raise ValueError('Yahoo: '+type(primary).__name__+' / Naver: '+type(secondary).__name__) from None
