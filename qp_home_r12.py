@@ -394,6 +394,11 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
             metrics.append(f'<div><small>{label}</small><strong>{escape(value)}</strong></div>')
         meta=escape(f"{r['시장구분']} · 가격 {r['가격 기준일']} · 분석 {r['분석 완료(KST)']} KST")
         st.markdown(f'<div class="qp-rank-card"><strong>{int(r["순위"])}위 · {stock_link(r["종목"],top.loc[i,"ticker"])}</strong><div class="qp-rank-meta">{meta}</div><div class="qp-rank-grid">{"".join(metrics)}<div><small>매수판단</small><strong>{escape(str(r["매수판단"]))}</strong></div></div></div>',unsafe_allow_html=True)
+        reason=top.loc[i].get('entry_reason')
+        if isinstance(reason,str) and reason.strip():
+            st.caption('판정 근거: '+reason)
+        else:
+            st.caption('판정 근거 미확보 · 최신 분석 재검증 필요')
         if st.button('상세 분석',key='top_detail_'+str(top.loc[i,'ticker'])):
             st.session_state['qp_selected_ticker']=str(top.loc[i,'ticker'])
     # Details are shown directly below the recommendation table, not in a duplicate menu.
