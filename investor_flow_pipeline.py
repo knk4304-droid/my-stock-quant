@@ -1,5 +1,6 @@
 """Read-only flow collection and ranking; no orders, publication or implicit units."""
 from investor_flow_batch import collect_batch
+from investor_flow_transport import KISReadOnly
 from investor_flow_options import rank, OPTIONS, INSTITUTION_OPTIONS
 
 def collect_and_rank(symbols, sessions, expected_session, *, option, net_unit_krw, turnover_unit_krw, period=5, client=None):
@@ -9,10 +10,11 @@ def collect_and_rank(symbols, sessions, expected_session, *, option, net_unit_kr
     if not symbols or len(sessions)<max(20,2*period) or list(sessions)!=sorted(set(sessions)) or sessions[-1]!=expected_session:
         raise ValueError("invalid universe or calendar")
     required=set(sessions[-max(20,2*period):])
+    client=client or KISReadOnly()
     rows=[]; failures={}
     for offset in range(0,len(symbols),100):
         group=symbols[offset:offset+100]
-        batch=collect_batch(group,sessions,net_unit_krw=net_unit_krw,turnover_unit_krw=turnover_unit_krw,client=client)
+        batch=collect_batch(group,sessions,net_unit_krw=net_unit_krw,turnover_unit_krw=turnover_unit_krw,client=client,required_sessions=max(20,2*period))
         rows.extend(batch["rows"])
         failures.update(batch["failures"])
         if any(v in ("HTTPError","not_attempted_provider_block") for v in batch["failures"].values()):
