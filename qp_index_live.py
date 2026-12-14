@@ -43,7 +43,8 @@ def naver_index_quote(ticker, fetch_json, now=None):
     now = pd.Timestamp.now(tz='UTC') if now is None else pd.Timestamp(now).tz_convert('UTC')
     code = {'^KS11':'KOSPI','^KQ11':'KOSDAQ'}[ticker]
     data = fetch_json(code)
-    if data.get('stockExchangeType') not in (None,'KOSPI','KOSDAQ','KRX'):
+    market = data.get('stockExchangeType')
+    if not isinstance(market,dict) or market.get('code') != {'KOSPI':'KS','KOSDAQ':'KQ'}[code] or market.get('zoneId') != 'Asia/Seoul' or data.get('itemCode') != code:
         raise ValueError('공급원 시장 불일치')
     stamp = pd.Timestamp(data['localTradedAt'])
     if stamp.tzinfo is None: stamp = stamp.tz_localize('Asia/Seoul')
