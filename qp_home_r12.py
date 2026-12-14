@@ -99,11 +99,16 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
                                      latest_completed_session)
     from qp_rank_r26 import rank as shared_rank
     def indices():
-        from qp_index_live import index_quote
+        from qp_index_live import quote_with_fallback
+        import requests
+        def fetch_json(code):
+            response=requests.get(f'https://m.stock.naver.com/api/index/{code}/basic',timeout=5,headers={'User-Agent':'Mozilla/5.0'})
+            response.raise_for_status()
+            return response.json()
         result=[]
         for name,ticker in INDEXES.items():
             try:
-                price,change,asof,status=index_quote(ticker, lambda **kw: yf.Ticker(ticker).history(**kw,auto_adjust=False,timeout=12))
+                price,change,asof,status=quote_with_fallback(ticker, lambda **kw: yf.Ticker(ticker).history(**kw,auto_adjust=False,timeout=12), fetch_json)
                 result.append((name,price,change,f'{asof} · {status}',datetime.now(timezone(timedelta(hours=9))).strftime('%Y-%m-%d %H:%M:%S')))
             except Exception as exc:
                 previous = st.session_state.get('qp_last_index_quotes', {}).get(ticker)
