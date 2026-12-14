@@ -1,0 +1,18 @@
+name: Pattern RSI regression
+on:
+  push:
+    branches: [fix/pattern-rsi-boundaries]
+  pull_request:
+    paths: ['qp_patterns.py','test_pattern_rsi_boundaries.py']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy pandas
+      - run: python -m unittest test_pattern_rsi_boundaries
