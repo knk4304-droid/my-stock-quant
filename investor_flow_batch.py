@@ -6,11 +6,11 @@ from datetime import date
 import re
 from urllib.error import HTTPError
 
-def collect_batch(symbols, completed_sessions, *, net_unit_krw, turnover_unit_krw, client=None):
+def collect_batch(symbols, completed_sessions, *, net_unit_krw, turnover_unit_krw, client=None, required_sessions=20):
     sessions=list(completed_sessions)
     if sessions!=sorted(set(sessions)):
         raise ValueError("ordered unique session calendar required")
-    if len(sessions)<20 or any(date.fromisoformat(d).isoformat()!=d for d in sessions):
+    if not 20<=required_sessions<=40 or len(sessions)<required_sessions or any(date.fromisoformat(d).isoformat()!=d for d in sessions):
         raise ValueError("verified session calendar required")
     if net_unit_krw not in (1,1000,1000000) or turnover_unit_krw not in (1,1000,1000000):
         raise ValueError("documented units required")
@@ -25,7 +25,7 @@ def collect_batch(symbols, completed_sessions, *, net_unit_krw, turnover_unit_kr
             raw=fetch_daily(client.get,symbol,sessions[-1])
             normalized=normalize(symbol,raw,sessions,net_unit_krw=net_unit_krw,turnover_unit_krw=turnover_unit_krw)
             # Backfill missing comparison sessions using the same documented date parameter.
-            required=set(sessions[-40:])
+            required=set(sessions[-required_sessions:])
             for _ in range(3):
                 missing=required-{r["date"] for r in normalized}
                 if not missing: break
@@ -38,7 +38,7 @@ def collect_batch(symbols, completed_sessions, *, net_unit_krw, turnover_unit_kr
                 if not new: break
                 normalized.extend(new)
             days=[r["date"] for r in normalized]
-            if len(days)!=len(set(days)) or not set(sessions[-20:]).issubset(days):
+            if len(days)!=len(set(days)) or not required.issubset(days):
                 raise ValueError("incomplete or duplicate history")
             rows.extend(normalized)
         except HTTPError as exc:
