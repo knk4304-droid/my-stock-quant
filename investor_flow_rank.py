@@ -7,13 +7,17 @@ def rank(rows, sessions, expected_session, universe, period=5, option="accelerat
     if option not in SORT_KEYS or not 1<=limit<=100:
         raise ValueError("invalid ranking option")
     universe=set(universe)
-    if not sessions or sessions[-1]!=expected_session or not universe:
+    if period not in (1,3,5,10,20):
+        raise ValueError("unsupported period")
+    if len(sessions)<2*period or list(sessions)!=sorted(set(sessions)) or sessions[-1]!=expected_session or not universe:
         return {"status":"BLOCKED","reason":"missing_or_stale_sessions","rows":[]}
     candidates=discover([r for r in rows if r.get("symbol") in universe],sessions,period)
     coverage=len(candidates)/len(universe)
     if coverage<.8:
         return {"status":"BLOCKED","reason":"insufficient_coverage","coverage":coverage,"rows":[]}
     key=SORT_KEYS[option]
+    if option=="institution":
+        candidates=[r for r in candidates if r["institution_net_krw"]>0]
     if option=="combined":
         candidates=[r for r in candidates if r["foreign_net_krw"]>0 and r["institution_net_krw"]>0]
     candidates.sort(key=lambda r:(-r[key],r["symbol"]))
