@@ -33,3 +33,6 @@ PR16 head a439b4a311a7f63d87d3a3e636b1caffce62fccd 신규 CI 2건 성공. 병합
 
 ### 2026-12-15 수급 순위 공통 검증
 PR #18, head 0194f4bf8811d9477c95eadfd250b481cbbe982e: 거래일 중복/역순 및 지원하지 않는 기간 차단, 기관 순매도 제외, 회귀 테스트 2개 작성. CI 조회: [["test","completed","success"]]. 실데이터 및 화면 검증은 미완료. 병합/배포/주문 없음.
+
+### 2026-12-15 수급 연결 후속
+직전 수급 순위 PR의 기존 CI 성공 확인. 기존 flow-discovery PR에서 main에 없는 읽기전용 endpoint/kis/transport 및 테스트 2개를 기존 신규 PR에 선별 복원. 기존 UI 덮어쓰기 없음. 구 PR은 나머지 변경 검토 전 유지. PR #18 head d4759bdaca0c5b863b540b601fcf8af442f2fe6e, 현재 checks [["test","in_progress",null]]. 실제 인증/수신/화면 미검증. 병합/운영 배포/주문 없음.
