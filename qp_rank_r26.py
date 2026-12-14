@@ -17,12 +17,12 @@ def rank(frame,period,entry=False,challenger=False):
         accel=(r5-r20/4).clip(-10,10)
         w=1 if period.startswith('단기') else .6 if period.startswith('스윙') else .25 if period.startswith('중기') else 0
         s=t+w*accel-8*v-1.5*(r5-8).clip(lower=0)-(-r5-7).clip(lower=0)
-    d['추천 참고점수']=s.round(1); d['ranking_score']=d['추천 참고점수']; d['점수 입력 완전성']='4/4'
+    d['추천 참고점수']=s.round(1); d['ranking_score']=s; d['점수 입력 완전성']='4/4'
     if entry:
         r=d.return_5d_pct.clip(-20,20)
         d['매수관찰점수']=(.45*t+.6*r+.2*d.return_20d_pct.clip(-30,30)-12*v-1.5*(r-5).clip(lower=0)).round(2)
         d['진입조건충족']=d.return_5d_pct.between(-7,8,inclusive='left')
-    keys=['진입조건충족','매수관찰점수','추천 참고점수'] if entry else ['추천 참고점수']
+    keys=['진입조건충족','매수관찰점수','ranking_score'] if entry else ['ranking_score']
     if 'ticker' in d: keys.append('ticker')
     return d.sort_values(keys,ascending=[k=='ticker' for k in keys],kind='mergesort')
 
