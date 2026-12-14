@@ -36,3 +36,6 @@ PR #18, head 0194f4bf8811d9477c95eadfd250b481cbbe982e: 거래일 중복/역순 �
 
 ### 2026-12-15 수급 연결 후속
 직전 수급 순위 PR의 기존 CI 성공 확인. 기존 flow-discovery PR에서 main에 없는 읽기전용 endpoint/kis/transport 및 테스트 2개를 기존 신규 PR에 선별 복원. 기존 UI 덮어쓰기 없음. 구 PR은 나머지 변경 검토 전 유지. PR #18 head d4759bdaca0c5b863b540b601fcf8af442f2fe6e, 현재 checks [["test","in_progress",null]]. 실제 인증/수신/화면 미검증. 병합/운영 배포/주문 없음.
+
+### 2026-12-15 수급 일괄 수집 통합
+기존 Master batch 및 테스트 구조를 독립 PR에 선별 반영. 최대 100종목, 인증 선검증, 401/403/429 중단, 최근 20거래일 누락/중복 차단, 달력 중복/역순 차단. 단위는 명시 인자로 유지. 모의 테스트 5개 작성. 직전 adapter test 성공 확인. PR #18 head e27191feb25844d88ce94ed55f1a9f1a1a4cbb0b, checks [["test","completed","success"]]. 실제 인증/수신/UI 미검증. 병합/배포/주문 없음.
