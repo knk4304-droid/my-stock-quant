@@ -15,6 +15,6 @@ if __name__=='__main__':
             naver_index_quote(ticker,fetch)
             print(ticker,'freshness validation passed')
         except Exception as exc:
-            print(ticker,'validation failed:',type(exc).__name__)
+            print(ticker,'validation failed:',type(exc).__name__, str(exc) if str(exc) in ('공급원 시장 불일치','미래 시세','네이버 장중 시세 지연','네이버 확정 종가 미확보','네이버 종가 기준시각 미확보','네이버 시세 오류') else 'unexpected schema or calendar error')
             failed=True
     raise SystemExit(int(failed))
