@@ -18,3 +18,12 @@ class RankingPrecisionTests(unittest.TestCase):
         self.assertEqual(a['score'],87)
         self.assertEqual(b['score'],87)
         self.assertNotEqual(a['continuous_score_challenger'],b['continuous_score_challenger'])
+
+    def test_overheated_entry_reason(self):
+        from qp_patterns import features
+        c=100+np.arange(90)*2.+np.sin(np.arange(90)*2)*2
+        h=pd.DataFrame(dict(Close=c,High=c*1.01,Low=c*.99,Volume=10000))
+        out=features(h)
+        self.assertEqual(out['entry_judgment'],'매수보류')
+        self.assertIn('RSI 75 이상',out['entry_reason'])
+        self.assertGreaterEqual(out['entry_rsi'],75)
