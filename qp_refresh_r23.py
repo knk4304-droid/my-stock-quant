@@ -30,7 +30,9 @@ def refresh_candidates(frame, fetch, limit=20, now=None):
             day=pd.Timestamp(result['asof_price']).date()
             local=now.tz_convert('Asia/Seoul' if str(row['ticker']).endswith(('.KS','.KQ')) else 'America/New_York').date()
             if day>local or (local-day).days>7: return None
-            return {**row,**result,'scanned_at_utc':now}
+            # Never inherit a previous pattern or entry assessment from the catalog row.
+            pattern_fields=('rebound','pullback','breakout','entry_judgment','entry_reason','entry_rsi','entry_risk_pct','entry_rr')
+            return {**row,**dict.fromkeys(pattern_fields,float('nan')),**result,'scanned_at_utc':now}
         except Exception: return None
     with ThreadPoolExecutor(max_workers=4) as pool:
         for row,result in zip(candidates.to_dict('records'),pool.map(one,candidates.to_dict('records'))):
