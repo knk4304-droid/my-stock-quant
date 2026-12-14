@@ -8,6 +8,7 @@ def collect_and_rank(symbols, sessions, expected_session, *, option, net_unit_kr
         raise ValueError("invalid ranking configuration")
     if not symbols or len(sessions)<max(20,2*period) or list(sessions)!=sorted(set(sessions)) or sessions[-1]!=expected_session:
         raise ValueError("invalid universe or calendar")
+    required=set(sessions[-max(20,2*period):])
     rows=[]; failures={}
     for offset in range(0,len(symbols),100):
         group=symbols[offset:offset+100]
@@ -17,10 +18,14 @@ def collect_and_rank(symbols, sessions, expected_session, *, option, net_unit_kr
         if any(v in ("HTTPError","not_attempted_provider_block") for v in batch["failures"].values()):
             failures.update({s:"not_attempted_provider_block" for s in symbols[offset+100:]})
             break
-    current={r["symbol"] for r in rows if r["date"]==expected_session and r.get("verified") is True and r.get("final") is True}
+    histories={s:[] for s in symbols}
+    for r in rows:
+        if r["symbol"] in histories and r.get("verified") is True and r.get("final") is True:
+            histories[r["symbol"]].append(r["date"])
+    current={s for s,days in histories.items() if required.issubset(days) and len(days)==len(set(days))}
     for symbol in symbols:
         if symbol not in current:
-            failures.setdefault(symbol,"missing_current_session")
+            failures.setdefault(symbol,"incomplete_or_duplicate_history")
     rows=[r for r in rows if r["symbol"] in current and r["symbol"] in symbols and r["symbol"] not in failures]
     coverage=sum(s not in failures for s in symbols)/len(symbols)
     result=rank(rows,sessions,expected_session,symbols,option,period=period) if coverage>=.8 else {"status":"BLOCKED","rows":[],"reason":"coverage"}
