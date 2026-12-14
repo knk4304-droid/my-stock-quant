@@ -34,4 +34,13 @@ class BatchTests(unittest.TestCase):
     def test_missing_sessions(self):
         self.client.get.return_value={"rt_cd":"0","output2":self.rows[:-1]}
         self.assertEqual(self.run_batch()["coverage"],0)
+    def test_backfill(self):
+        def get(path,tr_id,params):
+            day=params["FID_INPUT_DATE_1"]
+            return {"rt_cd":"0","output2":[r for r in self.rows if r["stck_bsop_date"]<=day][-20:]}
+        self.client.get.side_effect=get
+        result=self.run_batch()
+        self.assertEqual(result["coverage"],1)
+        self.assertEqual(len(result["rows"]),2*len(self.sessions))
+        self.assertEqual(self.client.get.call_count,4)
 if __name__=="__main__":unittest.main()
