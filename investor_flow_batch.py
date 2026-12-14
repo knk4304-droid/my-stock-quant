@@ -24,6 +24,19 @@ def collect_batch(symbols, completed_sessions, *, net_unit_krw, turnover_unit_kr
         try:
             raw=fetch_daily(client.get,symbol,sessions[-1])
             normalized=normalize(symbol,raw,sessions,net_unit_krw=net_unit_krw,turnover_unit_krw=turnover_unit_krw)
+            # Backfill missing comparison sessions using the same documented date parameter.
+            required=set(sessions[-40:])
+            for _ in range(3):
+                missing=required-{r["date"] for r in normalized}
+                if not missing: break
+                older=normalize(symbol,fetch_daily(client.get,symbol,max(missing)),sessions,net_unit_krw=net_unit_krw,turnover_unit_krw=turnover_unit_krw)
+                if len({r["date"] for r in older})!=len(older): raise ValueError("duplicate backfill history")
+                known={r["date"]:r for r in normalized}
+                for r in older:
+                    if r["date"] in known and known[r["date"]]!=r: raise ValueError("conflicting backfill history")
+                new=[r for r in older if r["date"] not in known]
+                if not new: break
+                normalized.extend(new)
             days=[r["date"] for r in normalized]
             if len(days)!=len(set(days)) or not set(sessions[-20:]).issubset(days):
                 raise ValueError("incomplete or duplicate history")
