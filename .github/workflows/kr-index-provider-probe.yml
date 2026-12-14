@@ -1,6 +1,9 @@
 name: Korean index provider probe
 on:
   workflow_dispatch:
+  push:
+    branches: [fix/kr-index-fallback]
+    paths: ['.github/workflows/kr-index-provider-probe.yml']
 permissions:
   contents: read
 jobs:
