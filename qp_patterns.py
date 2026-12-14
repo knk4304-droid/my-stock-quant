@@ -14,7 +14,7 @@ def features(h):
     support=d.Low.iloc[-21:-1].min(); resistance=d.High.iloc[-21:-1].max()
     dd=1-p/d.High.max(); adjust=1-p/d.High.tail(10).max()
     delta=c.diff(); gain=delta.clip(lower=0).ewm(alpha=1/14,adjust=False).mean(); loss=-delta.clip(upper=0).ewm(alpha=1/14,adjust=False).mean()
-    rsi=100-100/(1+gain/loss.replace(0,np.nan)); macd=c.ewm(span=12,adjust=False).mean()-c.ewm(span=26,adjust=False).mean(); hist=macd-macd.ewm(span=9,adjust=False).mean()
+    rsi=100-100/(1+gain/loss.replace(0,np.nan)); rsi=rsi.mask((loss==0)&(gain>0),100).mask((loss==0)&(gain==0),50); macd=c.ewm(span=12,adjust=False).mean()-c.ewm(span=26,adjust=False).mean(); hist=macd-macd.ewm(span=9,adjust=False).mean()
     if not np.isfinite(rsi.iloc[-4:]).all(): return {}
     clip=lambda x:float(np.clip(x,0,1))
     recovery=clip((rsi.iloc[-1]-rsi.iloc[-4])/10)*.5+clip((hist.iloc[-1]-hist.iloc[-4])/atr)*.5
