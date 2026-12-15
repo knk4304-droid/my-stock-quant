@@ -63,3 +63,6 @@ PR13 지수 fallback 소스 및 기존 CI 3건 성공 확인. 휴일/개장 전 
 
 ### 2026-12-15 시장별 정규 마감 기준
 기존 CI 성공 확인, 이번 코드 변경 없음. PR #13 head 05ed9e72aee2fb41f18af4a91480c06642a87579, CI [["test","completed","success"],["test","completed","success"],["test","completed","success"]]. main 병합/운영 배포/주문 없음.
+
+### 2026-12-15 장중 지수 지연 차단
+기존 수급 PR CI 성공 확인, 이번 소스 변경 없음. PR #18 head 1b31374345e1dff1c47f0cc029281ab960c6c605, CI [["test","completed","success"]]. main 병합/운영 배포/주문 없음.
