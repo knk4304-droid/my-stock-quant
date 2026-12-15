@@ -78,3 +78,6 @@ PR13 지수 fallback 소스 및 기존 CI 3건 성공 확인. 휴일/개장 전 
 
 ### 2026-12-15 순위 입력 검증
 PR 수급 pipeline 순위 입력에서 미검증/미확정/달력 외 행 명시 제외. 기존 CI 성공 확인, 신규 CI 대기. PR #18 head 8bc5d5c621a07e1900b976ad38a1f5e6e4b40ca6, CI [["test","queued",null]]. 실수신/UI 미검증. main 병합/운영 배포/주문 없음.
+
+### 2026-12-15 12:05 순위 입력 교차 반영
+직전 순위 입력 검증 CI 성공 확인, 이번 코드 변경 없음. PR #18 head 8bc5d5c621a07e1900b976ad38a1f5e6e4b40ca6, CI [["test","completed","success"]]. main 병합/운영 배포/주문 없음.
