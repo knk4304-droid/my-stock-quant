@@ -2,390 +2,226 @@
 043220.KQ,insufficient price history,KOSDAQ,history_unavailable
 002785.KS,latest completed session missing,KOSPI,stale_session
 AACIW,insufficient price history,NASDAQ,history_unavailable
-360750.KS,latest completed session missing,KR ETF,stale_session
 AAAB,insufficient price history,NYSE/OTHER,history_unavailable
 066410.KQ,insufficient price history,KOSDAQ,history_unavailable
-AACOW,insufficient price history,NASDAQ,history_unavailable
-102110.KS,latest completed session missing,KR ETF,stale_session
 002787.KS,latest completed session missing,KOSPI,stale_session
+AACOW,insufficient price history,NASDAQ,history_unavailable
 001527.KS,latest completed session missing,KOSPI,stale_session
-068940.KQ,insufficient price history,KOSDAQ,history_unavailable
 AAC.U,insufficient price history,NYSE/OTHER,history_unavailable
+068940.KQ,insufficient price history,KOSDAQ,history_unavailable
 AACPW,insufficient price history,NASDAQ,history_unavailable
-069500.KS,latest completed session missing,KR ETF,stale_session
-044820.KS,latest completed session missing,KOSPI,stale_session
 AAC.W,insufficient price history,NYSE/OTHER,history_unavailable
-133690.KS,latest completed session missing,KR ETF,stale_session
 121800.KQ,insufficient price history,KOSDAQ,history_unavailable
 179880.KQ,insufficient price history,KOSDAQ,history_unavailable
-AASE,insufficient price history,NASDAQ,history_unavailable
-055490.KS,latest completed session missing,KOSPI,stale_session
 AAUD,insufficient price history,NASDAQ,history_unavailable
+ABLVW,insufficient price history,NASDAQ,history_unavailable
 ABR-D,insufficient price history,NYSE/OTHER,history_unavailable
 ABR-E,insufficient price history,NYSE/OTHER,history_unavailable
-071840.KS,latest completed session missing,KOSPI,stale_session
-ABLVW,insufficient price history,NASDAQ,history_unavailable
-266690.KQ,insufficient price history,KOSDAQ,history_unavailable
-071950.KS,latest completed session missing,KOSPI,stale_session
+ACAAW,insufficient price history,NASDAQ,history_unavailable
 217480.KQ,insufficient price history,KOSDAQ,history_unavailable
+266690.KQ,insufficient price history,KOSDAQ,history_unavailable
 ABR-F,insufficient price history,NYSE/OTHER,history_unavailable
 ACIG,insufficient price history,NYSE/OTHER,history_unavailable
-ACAAW,insufficient price history,NASDAQ,history_unavailable
 271160.KQ,insufficient price history,KOSDAQ,history_unavailable
-084010.KS,latest completed session missing,KOSPI,stale_session
 ACBE,insufficient price history,NASDAQ,history_unavailable
-ACIN,insufficient price history,NYSE/OTHER,history_unavailable
 ACBH,insufficient price history,NASDAQ,history_unavailable
+ACIN,insufficient price history,NYSE/OTHER,history_unavailable
 345290.KQ,insufficient price history,KOSDAQ,history_unavailable
-084670.KS,latest completed session missing,KOSPI,stale_session
+ACCV,insufficient price history,NASDAQ,history_unavailable
 ACIV,insufficient price history,NYSE/OTHER,history_unavailable
 359410.KQ,insufficient price history,KOSDAQ,history_unavailable
-084690.KS,latest completed session missing,KOSPI,stale_session
-ACCV,insufficient price history,NASDAQ,history_unavailable
-ACJL,insufficient price history,NYSE/OTHER,history_unavailable
 ACEM,insufficient price history,NASDAQ,history_unavailable
-084695.KS,latest completed session missing,KOSPI,stale_session
+ACJL,insufficient price history,NYSE/OTHER,history_unavailable
+ACHP,insufficient price history,NASDAQ,history_unavailable
 377460.KQ,insufficient price history,KOSDAQ,history_unavailable
 ACP-A,insufficient price history,NYSE/OTHER,history_unavailable
-ACHP,insufficient price history,NASDAQ,history_unavailable
-084870.KS,latest completed session missing,KOSPI,stale_session
-439270.KQ,insufficient price history,KOSDAQ,history_unavailable
-088790.KS,latest completed session missing,KOSPI,stale_session
 420610.KQ,insufficient price history,KOSDAQ,history_unavailable
-ACR-C,insufficient price history,NYSE/OTHER,history_unavailable
 ACONW,insufficient price history,NASDAQ,history_unavailable
+439270.KQ,insufficient price history,KOSDAQ,history_unavailable
+ACR-C,insufficient price history,NYSE/OTHER,history_unavailable
 468670.KQ,insufficient price history,KOSDAQ,history_unavailable
-090350.KS,latest completed session missing,KOSPI,stale_session
 ACOR,insufficient price history,NASDAQ,history_unavailable
+ADACW,insufficient price history,NASDAQ,history_unavailable
 ACSM,insufficient price history,NYSE/OTHER,history_unavailable
 ACR-D,insufficient price history,NYSE/OTHER,history_unavailable
 471800.KQ,insufficient price history,KOSDAQ,history_unavailable
-091810.KS,latest completed session missing,KOSPI,stale_session
-ADACW,insufficient price history,NASDAQ,history_unavailable
+ADRX,insufficient price history,NASDAQ,history_unavailable
 ACYB,insufficient price history,NYSE/OTHER,history_unavailable
 486510.KQ,insufficient price history,KOSDAQ,history_unavailable
-092200.KS,latest completed session missing,KOSPI,stale_session
-ADRX,insufficient price history,NASDAQ,history_unavailable
 487400.KQ,insufficient price history,KOSDAQ,history_unavailable
 ADSEW,insufficient price history,NASDAQ,history_unavailable
-092790.KS,latest completed session missing,KOSPI,stale_session
+AEAQW,insufficient price history,NASDAQ,history_unavailable
 AECO,insufficient price history,NYSE/OTHER,history_unavailable
 ADC-A,insufficient price history,NYSE/OTHER,history_unavailable
-AEAQW,insufficient price history,NASDAQ,history_unavailable
-120030.KS,latest completed session missing,KOSPI,stale_session
-AGGB,insufficient price history,NYSE/OTHER,history_unavailable
-145270.KS,latest completed session missing,KOSPI,stale_session
 493260.KQ,insufficient price history,KOSDAQ,history_unavailable
-493410.KQ,insufficient price history,KOSDAQ,history_unavailable
 AENTW,insufficient price history,NASDAQ,history_unavailable
+493410.KQ,insufficient price history,KOSDAQ,history_unavailable
+AGGB,insufficient price history,NYSE/OTHER,history_unavailable
 495910.KQ,insufficient price history,KOSDAQ,history_unavailable
 AERTW,insufficient price history,NASDAQ,history_unavailable
-217590.KS,latest completed session missing,KOSPI,stale_session
+AESPR,insufficient price history,NASDAQ,history_unavailable
 AGM-D,insufficient price history,NYSE/OTHER,history_unavailable
 AGM-E,insufficient price history,NYSE/OTHER,history_unavailable
 498150.KQ,insufficient price history,KOSDAQ,history_unavailable
-AESPR,insufficient price history,NASDAQ,history_unavailable
-226320.KS,latest completed session missing,KOSPI,stale_session
-097780.KQ,latest completed session missing,KOSDAQ,stale_session
-264900.KS,latest completed session missing,KOSPI,stale_session
-AGM-F,insufficient price history,NYSE/OTHER,history_unavailable
 AESPW,insufficient price history,NASDAQ,history_unavailable
+097780.KQ,latest completed session missing,KOSDAQ,stale_session
+AGM-F,insufficient price history,NYSE/OTHER,history_unavailable
 474660.KQ,latest completed session missing,KOSDAQ,stale_session
-267290.KS,latest completed session missing,KOSPI,stale_session
 AFJKR,insufficient price history,NASDAQ,history_unavailable
+AFRIW,insufficient price history,NASDAQ,history_unavailable
 AGM-G,insufficient price history,NYSE/OTHER,history_unavailable
 AGM-H,insufficient price history,NYSE/OTHER,history_unavailable
-AFRIW,insufficient price history,NASDAQ,history_unavailable
-271980.KS,latest completed session missing,KOSPI,stale_session
 474930.KQ,latest completed session missing,KOSDAQ,stale_session
+AGII,insufficient price history,NASDAQ,history_unavailable
 475250.KQ,latest completed session missing,KOSDAQ,stale_session
-286940.KS,latest completed session missing,KOSPI,stale_session
 AGM-I,insufficient price history,NYSE/OTHER,history_unavailable
 474490.KQ,latest completed session missing,KOSDAQ,stale_session
-AGII,insufficient price history,NASDAQ,history_unavailable
-317400.KS,latest completed session missing,KOSPI,stale_session
 AGLTW,insufficient price history,NASDAQ,history_unavailable
+AHIC,insufficient price history,NASDAQ,history_unavailable
 AGM.A,insufficient price history,NYSE/OTHER,history_unavailable
 AHL-D,insufficient price history,NYSE/OTHER,history_unavailable
-363280.KS,latest completed session missing,KOSPI,stale_session
-099440.KQ,latest completed session missing,KOSDAQ,stale_session
-AHIC,insufficient price history,NASDAQ,history_unavailable
-085910.KQ,latest completed session missing,KOSDAQ,stale_session
-357430.KS,latest completed session missing,KOSPI,stale_session
-AHL-E,insufficient price history,NYSE/OTHER,history_unavailable
-036030.KQ,latest completed session missing,KOSDAQ,stale_session
 AHYM,insufficient price history,NASDAQ,history_unavailable
+AHL-E,insufficient price history,NYSE/OTHER,history_unavailable
 AICH,insufficient price history,NASDAQ,history_unavailable
-377190.KS,latest completed session missing,KOSPI,stale_session
-AHRT-A,insufficient price history,NYSE/OTHER,history_unavailable
-AHL-F,insufficient price history,NYSE/OTHER,history_unavailable
 AIIOW,insufficient price history,NASDAQ,history_unavailable
-424870.KQ,latest completed session missing,KOSDAQ,stale_session
-460850.KS,latest completed session missing,KOSPI,stale_session
-234340.KQ,latest completed session missing,KOSDAQ,stale_session
-465770.KS,latest completed session missing,KOSPI,stale_session
-AHT-D,insufficient price history,NYSE/OTHER,history_unavailable
-228760.KQ,latest completed session missing,KOSDAQ,stale_session
+AHL-F,insufficient price history,NYSE/OTHER,history_unavailable
+AHRT-A,insufficient price history,NYSE/OTHER,history_unavailable
 AIMDW,insufficient price history,NASDAQ,history_unavailable
-096770.KS,latest completed session missing,KOSPI,stale_session
+AHT-D,insufficient price history,NYSE/OTHER,history_unavailable
 AIOK,insufficient price history,NASDAQ,history_unavailable
+AIRJW,insufficient price history,NASDAQ,history_unavailable
 AHT-F,insufficient price history,NYSE/OTHER,history_unavailable
 AHT-G,insufficient price history,NYSE/OTHER,history_unavailable
-AIRJW,insufficient price history,NASDAQ,history_unavailable
-042520.KQ,latest completed session missing,KOSDAQ,stale_session
-024110.KS,latest completed session missing,KOSPI,stale_session
-049070.KQ,latest completed session missing,KOSDAQ,stale_session
-010950.KS,latest completed session missing,KOSPI,stale_session
-AHT-H,insufficient price history,NYSE/OTHER,history_unavailable
-036200.KQ,latest completed session missing,KOSDAQ,stale_session
 AISPW,insufficient price history,NASDAQ,history_unavailable
-003490.KS,latest completed session missing,KOSPI,stale_session
+AHT-H,insufficient price history,NYSE/OTHER,history_unavailable
 ALFUW,insufficient price history,NASDAQ,history_unavailable
 AIBE,insufficient price history,NYSE/OTHER,history_unavailable
 AHT-I,insufficient price history,NYSE/OTHER,history_unavailable
 ALISR,insufficient price history,NASDAQ,history_unavailable
-215000.KQ,latest completed session missing,KOSDAQ,stale_session
-323410.KS,latest completed session missing,KOSPI,stale_session
-AIBF,insufficient price history,NYSE/OTHER,history_unavailable
-092460.KQ,latest completed session missing,KOSDAQ,stale_session
-000150.KS,latest completed session missing,KOSPI,stale_session
 ALOVW,insufficient price history,NASDAQ,history_unavailable
-AIBN,insufficient price history,NYSE/OTHER,history_unavailable
-216080.KQ,latest completed session missing,KOSDAQ,stale_session
+AIBF,insufficient price history,NYSE/OTHER,history_unavailable
 ALPXR,insufficient price history,NASDAQ,history_unavailable
-021240.KS,latest completed session missing,KOSPI,stale_session
-AIIA.R,insufficient price history,NYSE/OTHER,history_unavailable
-452280.KQ,latest completed session missing,KOSDAQ,stale_session
+AIBN,insufficient price history,NYSE/OTHER,history_unavailable
 ALPXW,insufficient price history,NASDAQ,history_unavailable
-000500.KS,latest completed session missing,KOSPI,stale_session
-114190.KQ,latest completed session missing,KOSDAQ,stale_session
-241560.KS,latest completed session missing,KOSPI,stale_session
-AIIA.U,insufficient price history,NYSE/OTHER,history_unavailable
-448900.KQ,latest completed session missing,KOSDAQ,stale_session
+AIIA.R,insufficient price history,NYSE/OTHER,history_unavailable
 ALVOW,insufficient price history,NASDAQ,history_unavailable
-039490.KS,latest completed session missing,KOSPI,stale_session
+AIIA.U,insufficient price history,NYSE/OTHER,history_unavailable
 AMODW,insufficient price history,NASDAQ,history_unavailable
+AMPGZ,insufficient price history,NASDAQ,history_unavailable
 AKO.A,insufficient price history,NYSE/OTHER,history_unavailable
 AKO.B,insufficient price history,NYSE/OTHER,history_unavailable
-AMPGZ,insufficient price history,NASDAQ,history_unavailable
-023760.KQ,latest completed session missing,KOSDAQ,stale_session
-005090.KS,latest completed session missing,KOSPI,stale_session
-294570.KQ,latest completed session missing,KOSDAQ,stale_session
-357120.KS,latest completed session missing,KOSPI,stale_session
-ALB-A,insufficient price history,NYSE/OTHER,history_unavailable
 AMRO,insufficient price history,NASDAQ,history_unavailable
-086390.KQ,latest completed session missing,KOSDAQ,stale_session
-194370.KS,latest completed session missing,KOSPI,stale_session
+ALB-A,insufficient price history,NYSE/OTHER,history_unavailable
 ANGHW,insufficient price history,NASDAQ,history_unavailable
+ANNAW,insufficient price history,NASDAQ,history_unavailable
 ALL-B,insufficient price history,NYSE/OTHER,history_unavailable
 ALL-H,insufficient price history,NYSE/OTHER,history_unavailable
-380540.KQ,latest completed session missing,KOSDAQ,stale_session
-ANNAW,insufficient price history,NASDAQ,history_unavailable
-090370.KS,latest completed session missing,KOSPI,stale_session
-287840.KQ,latest completed session missing,KOSDAQ,stale_session
-118000.KS,latest completed session missing,KOSPI,stale_session
-ALL-I,insufficient price history,NYSE/OTHER,history_unavailable
 ANT,insufficient price history,NASDAQ,history_unavailable
-036890.KQ,latest completed session missing,KOSDAQ,stale_session
-017180.KS,latest completed session missing,KOSPI,stale_session
+ALL-I,insufficient price history,NYSE/OTHER,history_unavailable
 ANTU,insufficient price history,NASDAQ,history_unavailable
-ALLZ,insufficient price history,NYSE/OTHER,history_unavailable
-ALL-J,insufficient price history,NYSE/OTHER,history_unavailable
-053300.KQ,latest completed session missing,KOSDAQ,stale_session
 APACR,insufficient price history,NASDAQ,history_unavailable
-070960.KS,latest completed session missing,KOSPI,stale_session
-416180.KQ,latest completed session missing,KOSDAQ,stale_session
-005360.KS,latest completed session missing,KOSPI,stale_session
-ALTG-A,insufficient price history,NYSE/OTHER,history_unavailable
+ALL-J,insufficient price history,NYSE/OTHER,history_unavailable
+ALLZ,insufficient price history,NYSE/OTHER,history_unavailable
 APLG,insufficient price history,NASDAQ,history_unavailable
-190510.KQ,latest completed session missing,KOSDAQ,stale_session
+ALTG-A,insufficient price history,NYSE/OTHER,history_unavailable
 APLMW,insufficient price history,NASDAQ,history_unavailable
-009580.KS,latest completed session missing,KOSPI,stale_session
 ALUB.U,insufficient price history,NYSE/OTHER,history_unavailable
-ALUB.W,insufficient price history,NYSE/OTHER,history_unavailable
 APMCR,insufficient price history,NASDAQ,history_unavailable
-378340.KQ,latest completed session missing,KOSDAQ,stale_session
-009680.KS,latest completed session missing,KOSPI,stale_session
-243840.KQ,latest completed session missing,KOSDAQ,stale_session
-025560.KS,latest completed session missing,KOSPI,stale_session
-AMH-G,insufficient price history,NYSE/OTHER,history_unavailable
+ALUB.W,insufficient price history,NYSE/OTHER,history_unavailable
 APURR,insufficient price history,NASDAQ,history_unavailable
-237880.KQ,latest completed session missing,KOSDAQ,stale_session
+AMH-G,insufficient price history,NYSE/OTHER,history_unavailable
 APXC,insufficient price history,NASDAQ,history_unavailable
-008420.KS,latest completed session missing,KOSPI,stale_session
-AMPX.W,insufficient price history,NYSE/OTHER,history_unavailable
-AMH-H,insufficient price history,NYSE/OTHER,history_unavailable
 APXTW,insufficient price history,NASDAQ,history_unavailable
-396690.KS,latest completed session missing,KOSPI,stale_session
-080720.KQ,latest completed session missing,KOSDAQ,stale_session
-ANG,insufficient price history,NYSE/OTHER,history_unavailable
-016790.KQ,latest completed session missing,KOSDAQ,stale_session
-357250.KS,latest completed session missing,KOSPI,stale_session
+AMH-H,insufficient price history,NYSE/OTHER,history_unavailable
+AMPX.W,insufficient price history,NYSE/OTHER,history_unavailable
 ARCIW,insufficient price history,NASDAQ,history_unavailable
-462350.KQ,latest completed session missing,KOSDAQ,stale_session
+ANG,insufficient price history,NYSE/OTHER,history_unavailable
 ARCLW,insufficient price history,NASDAQ,history_unavailable
-006800.KS,latest completed session missing,KOSPI,stale_session
+ARTCW,insufficient price history,NASDAQ,history_unavailable
 ANSS,insufficient price history,NYSE/OTHER,history_unavailable
 ANG-D,insufficient price history,NYSE/OTHER,history_unavailable
-ARTCW,insufficient price history,NASDAQ,history_unavailable
-365270.KQ,latest completed session missing,KOSDAQ,stale_session
-107590.KS,latest completed session missing,KOSPI,stale_session
-APFS,insufficient price history,NYSE/OTHER,history_unavailable
-007210.KS,latest completed session missing,KOSPI,stale_session
-475400.KQ,latest completed session missing,KOSDAQ,stale_session
 ASBPW,insufficient price history,NASDAQ,history_unavailable
-APNX,insufficient price history,NYSE/OTHER,history_unavailable
-064820.KQ,latest completed session missing,KOSDAQ,stale_session
-000890.KS,latest completed session missing,KOSPI,stale_session
+APFS,insufficient price history,NYSE/OTHER,history_unavailable
 ASPCR,insufficient price history,NASDAQ,history_unavailable
-ARES-B,insufficient price history,NYSE/OTHER,history_unavailable
-001275.KS,latest completed session missing,KOSPI,stale_session
+APNX,insufficient price history,NYSE/OTHER,history_unavailable
 ASPE,insufficient price history,NASDAQ,history_unavailable
-494120.KQ,latest completed session missing,KOSDAQ,stale_session
-160980.KQ,latest completed session missing,KOSDAQ,stale_session
-026940.KS,latest completed session missing,KOSPI,stale_session
-ARR-C,insufficient price history,NYSE/OTHER,history_unavailable
-314130.KQ,latest completed session missing,KOSDAQ,stale_session
+ARES-B,insufficient price history,NYSE/OTHER,history_unavailable
 ASPSW,insufficient price history,NASDAQ,history_unavailable
+473000.KQ,latest completed session missing,KOSDAQ,stale_session
+ARR-C,insufficient price history,NYSE/OTHER,history_unavailable
 ASPSZ,insufficient price history,NASDAQ,history_unavailable
-011390.KS,latest completed session missing,KOSPI,stale_session
+ASTM,insufficient price history,NASDAQ,history_unavailable
 ASB-E,insufficient price history,NYSE/OTHER,history_unavailable
 ASB-F,insufficient price history,NYSE/OTHER,history_unavailable
-ASTM,insufficient price history,NASDAQ,history_unavailable
-036190.KQ,latest completed session missing,KOSDAQ,stale_session
-006740.KS,latest completed session missing,KOSPI,stale_session
-ASBH,insufficient price history,NYSE/OTHER,history_unavailable
-049430.KQ,latest completed session missing,KOSDAQ,stale_session
-002070.KS,latest completed session missing,KOSPI,stale_session
 ATLQR,insufficient price history,NASDAQ,history_unavailable
-AT,insufficient price history,NYSE/OTHER,history_unavailable
-034810.KQ,latest completed session missing,KOSDAQ,stale_session
+ASBH,insufficient price history,NYSE/OTHER,history_unavailable
 ATLQW,insufficient price history,NASDAQ,history_unavailable
-011230.KS,latest completed session missing,KOSPI,stale_session
-ATH-A,insufficient price history,NYSE/OTHER,history_unavailable
-AVRX,insufficient price history,NASDAQ,history_unavailable
-098070.KQ,latest completed session missing,KOSDAQ,stale_session
-001290.KS,latest completed session missing,KOSPI,stale_session
-199430.KQ,latest completed session missing,KOSDAQ,stale_session
-041650.KS,latest completed session missing,KOSPI,stale_session
-ATH-B,insufficient price history,NYSE/OTHER,history_unavailable
+AT,insufficient price history,NYSE/OTHER,history_unavailable
 AVZO,insufficient price history,NASDAQ,history_unavailable
-217730.KQ,latest completed session missing,KOSDAQ,stale_session
-248170.KS,latest completed session missing,KOSPI,stale_session
+ATH-A,insufficient price history,NYSE/OTHER,history_unavailable
 AXINR,insufficient price history,NASDAQ,history_unavailable
+ATH-B,insufficient price history,NYSE/OTHER,history_unavailable
+BACCR,insufficient price history,NASDAQ,history_unavailable
+BAERW,insufficient price history,NASDAQ,history_unavailable
 ATH-D,insufficient price history,NYSE/OTHER,history_unavailable
 ATH-E,insufficient price history,NYSE/OTHER,history_unavailable
-BACCR,insufficient price history,NASDAQ,history_unavailable
-102940.KQ,latest completed session missing,KOSDAQ,stale_session
-007540.KS,latest completed session missing,KOSPI,stale_session
-066620.KQ,latest completed session missing,KOSDAQ,stale_session
-007860.KS,latest completed session missing,KOSPI,stale_session
-AUB-A,insufficient price history,NYSE/OTHER,history_unavailable
-092130.KQ,latest completed session missing,KOSDAQ,stale_session
-AVNC,insufficient price history,NYSE/OTHER,history_unavailable
-BAERW,insufficient price history,NASDAQ,history_unavailable
-AVUC,insufficient price history,NYSE/OTHER,history_unavailable
 BBCI,insufficient price history,NASDAQ,history_unavailable
-200880.KS,latest completed session missing,KOSPI,stale_session
+AUB-A,insufficient price history,NYSE/OTHER,history_unavailable
 BBCIW,insufficient price history,NASDAQ,history_unavailable
-017390.KS,latest completed session missing,KOSPI,stale_session
-192440.KQ,latest completed session missing,KOSDAQ,stale_session
-094480.KQ,latest completed session missing,KOSDAQ,stale_session
-021050.KS,latest completed session missing,KOSPI,stale_session
-AXS-E,insufficient price history,NYSE/OTHER,history_unavailable
-405100.KQ,latest completed session missing,KOSDAQ,stale_session
+AVNC,insufficient price history,NYSE/OTHER,history_unavailable
 BBTX,insufficient price history,NASDAQ,history_unavailable
-136490.KS,latest completed session missing,KOSPI,stale_session
+AVUC,insufficient price history,NYSE/OTHER,history_unavailable
 BCGWW,insufficient price history,NASDAQ,history_unavailable
+AXS-E,insufficient price history,NYSE/OTHER,history_unavailable
+BCTXL,insufficient price history,NASDAQ,history_unavailable
+BCTXZ,insufficient price history,NASDAQ,history_unavailable
 BA-A,insufficient price history,NYSE/OTHER,history_unavailable
 BAC-B,insufficient price history,NYSE/OTHER,history_unavailable
-144510.KQ,latest completed session missing,KOSDAQ,stale_session
-BCTXL,insufficient price history,NASDAQ,history_unavailable
-014910.KS,latest completed session missing,KOSPI,stale_session
-353810.KQ,latest completed session missing,KOSDAQ,stale_session
-004365.KS,latest completed session missing,KOSPI,stale_session
-BAC-E,insufficient price history,NYSE/OTHER,history_unavailable
-084990.KQ,latest completed session missing,KOSDAQ,stale_session
-BCTXZ,insufficient price history,NASDAQ,history_unavailable
 BDCIW,insufficient price history,NASDAQ,history_unavailable
-004360.KS,latest completed session missing,KOSPI,stale_session
+BAC-E,insufficient price history,NYSE/OTHER,history_unavailable
+BDMDW,insufficient price history,NASDAQ,history_unavailable
+BEAGR,insufficient price history,NASDAQ,history_unavailable
 BAC-K,insufficient price history,NYSE/OTHER,history_unavailable
 BAC-L,insufficient price history,NYSE/OTHER,history_unavailable
-013000.KS,latest completed session missing,KOSPI,stale_session
-BDMDW,insufficient price history,NASDAQ,history_unavailable
-340450.KQ,latest completed session missing,KOSDAQ,stale_session
-021820.KS,latest completed session missing,KOSPI,stale_session
-214180.KQ,latest completed session missing,KOSDAQ,stale_session
-BAC-M,insufficient price history,NYSE/OTHER,history_unavailable
-BEAGR,insufficient price history,NASDAQ,history_unavailable
-072870.KQ,latest completed session missing,KOSDAQ,stale_session
-067830.KS,latest completed session missing,KOSPI,stale_session
 BEATW,insufficient price history,NASDAQ,history_unavailable
+BAC-M,insufficient price history,NYSE/OTHER,history_unavailable
+BENFW,insufficient price history,NASDAQ,history_unavailable
+BETRW,insufficient price history,NASDAQ,history_unavailable
 BAC-N,insufficient price history,NYSE/OTHER,history_unavailable
 BAC-O,insufficient price history,NYSE/OTHER,history_unavailable
-446540.KQ,latest completed session missing,KOSDAQ,stale_session
-BENFW,insufficient price history,NASDAQ,history_unavailable
-004430.KS,latest completed session missing,KOSPI,stale_session
-017550.KS,latest completed session missing,KOSPI,stale_session
-014100.KQ,latest completed session missing,KOSDAQ,stale_session
-BAC-P,insufficient price history,NYSE/OTHER,history_unavailable
-BETRW,insufficient price history,NASDAQ,history_unavailable
-408920.KQ,latest completed session missing,KOSDAQ,stale_session
-126720.KS,latest completed session missing,KOSPI,stale_session
 BFRGW,insufficient price history,NASDAQ,history_unavailable
+BAC-P,insufficient price history,NYSE/OTHER,history_unavailable
+BGLWW,insufficient price history,NASDAQ,history_unavailable
+BHAI,insufficient price history,NASDAQ,history_unavailable
 BAC-Q,insufficient price history,NYSE/OTHER,history_unavailable
 BAC-S,insufficient price history,NYSE/OTHER,history_unavailable
-BGLWW,insufficient price history,NASDAQ,history_unavailable
-134790.KS,latest completed session missing,KOSPI,stale_session
-059210.KQ,latest completed session missing,KOSDAQ,stale_session
-417970.KQ,latest completed session missing,KOSDAQ,stale_session
-011090.KS,latest completed session missing,KOSPI,stale_session
-BANC-F,insufficient price history,NYSE/OTHER,history_unavailable
-140410.KQ,latest completed session missing,KOSDAQ,stale_session
-BHAI,insufficient price history,NASDAQ,history_unavailable
 BHAIR,insufficient price history,NASDAQ,history_unavailable
-010580.KS,latest completed session missing,KOSPI,stale_session
-BBBB,insufficient price history,NYSE/OTHER,history_unavailable
-BBAI.W,insufficient price history,NYSE/OTHER,history_unavailable
-002420.KS,latest completed session missing,KOSPI,stale_session
-363260.KQ,latest completed session missing,KOSDAQ,stale_session
+BANC-F,insufficient price history,NYSE/OTHER,history_unavailable
 BHAIU,insufficient price history,NASDAQ,history_unavailable
-033200.KQ,latest completed session missing,KOSDAQ,stale_session
-BBLX,insufficient price history,NYSE/OTHER,history_unavailable
-033270.KS,latest completed session missing,KOSPI,stale_session
-095500.KQ,latest completed session missing,KOSDAQ,stale_session
 BHAVR,insufficient price history,NASDAQ,history_unavailable
+BBAI.W,insufficient price history,NYSE/OTHER,history_unavailable
+BBBB,insufficient price history,NYSE/OTHER,history_unavailable
 BIAFW,insufficient price history,NASDAQ,history_unavailable
-008250.KS,latest completed session missing,KOSPI,stale_session
+BBLX,insufficient price history,NYSE/OTHER,history_unavailable
+BIDWR,insufficient price history,NASDAQ,history_unavailable
+BIOTW,insufficient price history,NASDAQ,history_unavailable
 BCOM,insufficient price history,NYSE/OTHER,history_unavailable
 BC-C,insufficient price history,NYSE/OTHER,history_unavailable
-BIDWR,insufficient price history,NASDAQ,history_unavailable
-254490.KQ,latest completed session missing,KOSDAQ,stale_session
-000180.KS,latest completed session missing,KOSPI,stale_session
-100790.KQ,latest completed session missing,KOSDAQ,stale_session
-007980.KS,latest completed session missing,KOSPI,stale_session
-BCSS.U,insufficient price history,NYSE/OTHER,history_unavailable
-059090.KQ,latest completed session missing,KOSDAQ,stale_session
-BIOTW,insufficient price history,NASDAQ,history_unavailable
 BIVIW,insufficient price history,NASDAQ,history_unavailable
-002760.KS,latest completed session missing,KOSPI,stale_session
+BCSS.U,insufficient price history,NYSE/OTHER,history_unavailable
+BKHAR,insufficient price history,NASDAQ,history_unavailable
+BLRKW,insufficient price history,NASDAQ,history_unavailable
 BCSS.W,insufficient price history,NYSE/OTHER,history_unavailable
 BCV-A,insufficient price history,NYSE/OTHER,history_unavailable
-BKHAR,insufficient price history,NASDAQ,history_unavailable
-053030.KQ,latest completed session missing,KOSDAQ,stale_session
-007610.KS,latest completed session missing,KOSPI,stale_session
-206640.KQ,latest completed session missing,KOSDAQ,stale_session
-049800.KS,latest completed session missing,KOSPI,stale_session
-BEBE.U,insufficient price history,NYSE/OTHER,history_unavailable
-BLRKW,insufficient price history,NASDAQ,history_unavailable
-064550.KQ,latest completed session missing,KOSDAQ,stale_session
 BLUWW,insufficient price history,NASDAQ,history_unavailable
-002920.KS,latest completed session missing,KOSPI,stale_session
+BEBE.U,insufficient price history,NYSE/OTHER,history_unavailable
+BLZRW,insufficient price history,NASDAQ,history_unavailable
+BMMX,insufficient price history,NASDAQ,history_unavailable
 BEBE.W,insufficient price history,NYSE/OTHER,history_unavailable
 BEP-A,insufficient price history,NYSE/OTHER,history_unavailable
-314930.KQ,latest completed session missing,KOSDAQ,stale_session
-000225.KS,latest completed session missing,KOSPI,stale_session
-BLZRW,insufficient price history,NASDAQ,history_unavailable
-BESS.W,YFRateLimitError: Too Many Requests. Rate limited. Try after a while.,NYSE/OTHER,rate_limit
-007660.KS,YFRateLimitError: Too Many Requests. Rate limited. Try after a while.,KOSPI,rate_limit
-038460.KQ,latest completed session missing,KOSDAQ,stale_session
+BNAIW,insufficient price history,NASDAQ,history_unavailable
+BESS.W,insufficient price history,NYSE/OTHER,history_unavailable
+BNCWW,insufficient price history,NASDAQ,history_unavailable
+BNCWZ,insufficient price history,NASDAQ,history_unavailable
+BF.A,insufficient price history,NYSE/OTHER,history_unavailable
+BF.B,YFRateLimitError: Too Many Requests. Rate limited. Try after a while.,NYSE/OTHER,rate_limit
