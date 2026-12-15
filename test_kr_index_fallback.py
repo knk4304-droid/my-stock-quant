@@ -17,3 +17,12 @@ class FallbackTests(unittest.TestCase):
     def test_us_unchanged(self):
         with self.assertRaises(RuntimeError):
             quote_with_fallback('^GSPC',fail,lambda code:self.fail('unexpected fallback'),now='2026-12-14T15:05:00+09:00')
+
+    def test_completed_session_and_holiday(self):
+        def quote(code, stamp='2026-12-11T15:30:00+09:00', status='CLOSE'):
+            return dict(itemCode=code, stockExchangeType={'code':'KS','zoneId':'Asia/Seoul'}, localTradedAt=stamp, closePrice='3000', fluctuationsRatio='1', marketStatus=status)
+        for now in ('2026-12-13T12:00:00+09:00','2026-12-14T08:00:00+09:00'):
+            self.assertIn('확정 종가', quote_with_fallback('^KS11',fail,quote,now=now)[3])
+        for stamp,status in [('2026-12-10T15:30:00+09:00','CLOSE'),('2026-12-11T15:29:00+09:00','CLOSE'),('2026-12-11T15:30:00+09:00','OPEN')]:
+            with self.assertRaises(ValueError):
+                quote_with_fallback('^KS11',fail,lambda code:quote(code,stamp,status),now='2026-12-13T12:00:00+09:00')
