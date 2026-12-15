@@ -28,7 +28,7 @@ def collect_and_rank(symbols, sessions, expected_session, *, option, net_unit_kr
     for symbol in symbols:
         if symbol not in current:
             failures.setdefault(symbol,"incomplete_or_duplicate_history")
-    rows=[r for r in rows if r["symbol"] in current and r["symbol"] in symbols and r["symbol"] not in failures]
+    rows=[r for r in rows if r["symbol"] in current and r["symbol"] in symbols and r["symbol"] not in failures and r.get("verified") is True and r.get("final") is True and r["date"] in sessions]
     coverage=sum(s not in failures for s in symbols)/len(symbols)
     result=rank(rows,sessions,expected_session,symbols,option,period=period) if coverage>=.8 else {"status":"BLOCKED","rows":[],"reason":"coverage"}
     return {**result,"collection_coverage":coverage,"failures":failures,"asof":expected_session}
