@@ -57,3 +57,6 @@ PR #18, head 0194f4bf8811d9477c95eadfd250b481cbbe982e: 거래일 중복/역순 �
 
 ### 2026-12-15 지수 대체 공급원 검증
 PR13 지수 fallback 소스 및 기존 CI 3건 성공 확인. 휴일/개장 전 확정 종가 및 오래된/마감 전/OPEN 응답 거절 테스트 추가. 실공급원 검증 별도 필요. PR #13 head 05ed9e72aee2fb41f18af4a91480c06642a87579, CI [["test","queued",null]]. main 병합/운영 배포/주문 없음.
+
+### 2026-12-15 회귀 실행 누락 보완
+기존 수정안 CI 성공 확인. 이번 코드 변경 없음. PR #13 head 05ed9e72aee2fb41f18af4a91480c06642a87579, CI [["test","completed","success"],["test","completed","success"],["test","completed","success"]]. 실환경 검증 및 main 병합 보류.
