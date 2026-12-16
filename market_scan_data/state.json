@@ -14,8 +14,8 @@
     "KR ETF": 4
   },
   "scanned_by_market": {
-    "KOSPI": 109,
-    "KOSDAQ": 85,
+    "KOSPI": 83,
+    "KOSDAQ": 82,
     "KR ETF": 4
   },
   "catalog_size": 15377,
@@ -30,21 +30,21 @@
     "신규 순환 발굴": 450,
     "기존 우수 후보": 0
   },
-  "succeeded": 198,
-  "failed": 252,
-  "updated_utc": "2026-12-16T02:12:13.018465+00:00",
+  "succeeded": 169,
+  "failed": 281,
+  "updated_utc": "2026-12-16T12:01:29.322629+00:00",
   "freshness_policy": "oldest-first-balanced-r63",
   "failure_categories": {
     "history_unavailable": 243,
-    "stale_session": 9
+    "stale_session": 38
   },
   "failures_by_market": {
     "KOSDAQ": {
       "history_unavailable": 21,
-      "stale_session": 6
+      "stale_session": 9
     },
     "KOSPI": {
-      "stale_session": 3
+      "stale_session": 29
     },
     "NASDAQ": {
       "history_unavailable": 111
