@@ -52,7 +52,8 @@ def fetch_realtime_macro():
             res = requests.get(url, headers=headers, timeout=3).json()
             macro[key] = {
                 'val': float(res['closePrice'].replace(',', '')),
-                'change': float(res['fluctuationsRatio'])
+                'change': float(res['fluctuationsRatio']),
+                'source': 'Naver Finance', 'asof': res.get('localTradedAt') or res.get('date'), 'basis': '공급자 최근 시세'
             }
             if macro[key]['val'] > 0:
                 success = True
@@ -65,7 +66,7 @@ def fetch_realtime_macro():
                 if not h.empty and len(h) >= 2:
                     curr = float(h['Close'].iloc[-1])
                     prev = float(h['Close'].iloc[-2])
-                    macro[key] = {'val': curr, 'change': (curr - prev) / prev * 100.0}
+                    macro[key] = {'val': curr, 'change': (curr - prev) / prev * 100.0, 'source': 'Yahoo Finance', 'asof': str(h.index[-1]), 'basis': '일봉 (장중 잠정 가능)'}
                 else:
                     macro[key] = {'val': None, 'change': None}
             except Exception:
@@ -79,7 +80,7 @@ def fetch_realtime_macro():
             if not h.empty and len(h) >= 2:
                 curr = float(h['Close'].iloc[-1])
                 prev = float(h['Close'].iloc[-2])
-                macro[key] = {'val': curr, 'change': (curr - prev) / prev * 100.0}
+                macro[key] = {'val': curr, 'change': (curr - prev) / prev * 100.0, 'source': 'Yahoo Finance', 'asof': str(h.index[-1]), 'basis': '일봉 (장중 잠정 가능)'}
             else:
                 macro[key] = {'val': None, 'change': None}
         except Exception:
@@ -505,6 +506,8 @@ if admin_mode=='기존 고급 도구':
         else:
             change = d.get("change")
             col.metric(lbl, f"{d['val']:,.2f}", f"{change:+.2f}%" if change is not None else None)
+            col.caption(f"{d.get('source') or '출처 미확인'} · {d.get('basis') or '최근 수집값'}")
+            col.caption(f"기준: {d.get('asof') or '시각 미확인'} · 실시간 보장 없음")
 
     # 배치 데이터와 화면 실시간 조회는 별도 경로임을 명시합니다.
     status = read_batch_status()
