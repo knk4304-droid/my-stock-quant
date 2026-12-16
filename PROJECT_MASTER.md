@@ -93,3 +93,9 @@ PR 병합 가능 상태 [[13,true,"clean",true],[16,true,"clean",true],[18,true,
 
 ### 2026-12-16 지수 카드 출처 및 기준 표시
 PR #13 commit 5219bcbf2299ee58ff257c4ab1dee0f0c48eab3b: app.py 국내 Naver 및 Yahoo 일봉 출처/기준 표시, 미확인 시각 및 실시간 미보장 명시. 일봉 인덱스는 실제 체결시각 아님. 실제 공급자 조회, 세션별 최신성 차단, 브라우저 미검증. CI [["test","in_progress",null],["test","in_progress",null],["test","in_progress",null]]. 운영 병합/배포 없음.
+
+### 2026-12-17 통합 보완 — 지수 최신성 및 화면 연결 (운영 미반영)
+- 기존 PR #13 (https://github.com/knk4304-droid/my-stock-quant/pull/13), head db49356232e0fbf027746061a328011f4958d2ea. app.py의 고급 시장 패널을 기존 검증된 Yahoo/Naver 대체 조회와 연결; 시장별 실패 값 숨김, FX 별도 미검증 표기. qp_home_r12.py 조회 간격 60초→5분 및 마지막 성공 시각/조회 시각, 출처 구분. qp_index_live.py 거래소 달력 확인 실패 시 검증 우회 금지 및 장중 지연 데이터 차단.
+- 실제 코드 5개 파일 변경. 로컬 compile 및 화면 연결 AST 단위 검사 성공. CI 3건 성공: https://github.com/knk4304-droid/my-stock-quant/actions/runs/49934876754 (163 passed, 14 warnings, 10 subtests), 49934876772, 49934867461. VIX는 XNYS 달력 대용으로 거래시간 차이 가능; 환율 세션은 미검증.
+- 운영 https://my-stock-quant-k6dgdkytkbcevuoyxx9mzl.streamlit.app/ HTTP 303 인증 화면 연결로 로그인 후 PC/모바일 렌더링, 검색/상세 버튼, 실제 운영 지수 미검증. Naver KOSPI API 응답 200이었으나 08:47 KST PREOPEN이므로 전일 확정 종가로 간주하지 않음. 이번 변경의 운영 반영/실데이터 수신/전략 성과 미검증.
+- 다음: 기존 PR #16/#18과 적용 범위/충돌 재검토, 인증된 화면 및 실시간 공급원 검증, 승인 후 #13 운영 적용. 이번 main 병합/운영 배포/계좌·키·주문·자동매매 변경 없음.
