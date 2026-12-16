@@ -90,3 +90,6 @@ main 최근 3회 성공 재확인, 코드 변경 없음. 실제 브라우저/실
 
 ### 2026-12-16 운영 반영 충돌 점검
 PR 병합 가능 상태 [[13,true,"clean",true],[16,true,"clean",true],[18,true,"clean",true]]. 우선 PR 병합 가능 여부 확인. 이번 기능 소스 변경 없음. 실제 브라우저 검증 및 운영 배포 미수행. main 병합/주문 없음.
+
+### 2026-12-16 지수 카드 출처 및 기준 표시
+PR #13 commit 5219bcbf2299ee58ff257c4ab1dee0f0c48eab3b: app.py 국내 Naver 및 Yahoo 일봉 출처/기준 표시, 미확인 시각 및 실시간 미보장 명시. 일봉 인덱스는 실제 체결시각 아님. 실제 공급자 조회, 세션별 최신성 차단, 브라우저 미검증. CI [["test","in_progress",null],["test","in_progress",null],["test","in_progress",null]]. 운영 병합/배포 없음.
