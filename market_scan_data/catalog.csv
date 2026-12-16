@@ -3052,6 +3052,7 @@ LIND,Lindblad Expeditions Holdings Inc.  - Common Stock,NASDAQ,STOCK
 LINE,"Lineage, Inc. - Common Stock",NASDAQ,STOCK
 LINK,"Interlink Electronics, Inc. - Common Stock",NASDAQ,STOCK
 LIQT,"LiqTech International, Inc. - Common Stock",NASDAQ,STOCK
+LIS,LIS Technologies Inc. - Common Stock,NASDAQ,STOCK
 LITE,Lumentum Holdings Inc. - Common Stock,NASDAQ,STOCK
 LITP,Sprott Lithium Miners ETF,NASDAQ,ETF
 LITS,"Lite Strategy, Inc. - Common Stock",NASDAQ,STOCK
@@ -5615,6 +5616,7 @@ AAC,Ares Acquisition Corporation III Class A Ordinary Shares,NYSE/OTHER,STOCK
 AAC.U,"Ares Acquisition Corporation III Units, each consisting of one Class A ordinary share and one-tenth of one redeemable warrant",NYSE/OTHER,STOCK
 AAC.W,"Ares Acquisition Corporation III Redeemable warrants, each whole warrant exercisable for one Class A ordinary share at an exercise price of $11.50",NYSE/OTHER,STOCK
 AADX,"Applied Aerospace & Defense, Inc. Common Stock",NYSE/OTHER,STOCK
+AAIB,Direxion AAPL Defined Income Boost ETF,NYSE/OTHER,ETF
 AAMI,Acadian Asset Management Inc. Common Stock,NYSE/OTHER,STOCK
 AAP,Advance Auto Parts Inc.,NYSE/OTHER,STOCK
 AAPR,Innovator Equity Defined Protection ETF - 2 Yr to April 2028,NYSE/OTHER,ETF
@@ -5858,6 +5860,7 @@ AMH,American Homes 4 Rent Common Shares of Beneficial Interest,NYSE/OTHER,STOCK
 AMH-G,American Homes 4 Rent Series G cumulative redeemable perpetual preferred shares of beneficial interest,NYSE/OTHER,STOCK
 AMH-H,American Homes 4 Rent Series H cumulative redeemable perpetual Preferred Shares of Beneficial Interest,NYSE/OTHER,STOCK
 AMHI,American Beacon Aberdeen Municipal High Income ETF,NYSE/OTHER,ETF
+AMIB,Direxion AMZN Defined Income Boost ETF,NYSE/OTHER,ETF
 AMJB,Alerian MLP Index ETN,NYSE/OTHER,ETF
 AMLP,Alerian MLP ETF,NYSE/OTHER,ETF
 AMMO,VistaShares Defense Supercycle ETF,NYSE/OTHER,ETF
@@ -6247,6 +6250,7 @@ BEPC,Brookfield Renewable Corporation Brookfield Renewable Corporation Class A S
 BEPH,Brookfield BRP Holdings (Canada) Inc. 4.625% Perpetual Subordinated Notes,NYSE/OTHER,STOCK
 BEPI,Brookfield BRP Holdings (Canada) Inc. 4.875% Perpetual Subordinated Notes,NYSE/OTHER,STOCK
 BEPJ,Brookfield BRP Holdings (Canada) Inc. 7.250% Perpetual Subordinated Notes,NYSE/OTHER,STOCK
+BERK,VistaShares Berkshire Select ETF,NYSE/OTHER,ETF
 BESF,Bastion Energy ETF,NYSE/OTHER,ETF
 BESS,Bimergen Energy Corporation Common Stock,NYSE/OTHER,STOCK
 BESS.W,"Bimergen Energy Corporation Warrants, each share exercisable to purchase one share of Common Stock",NYSE/OTHER,STOCK
@@ -9072,6 +9076,7 @@ JCPI,JPMorgan Inflation Managed Bond ETF,NYSE/OTHER,ETF
 JDIV,JPMorgan Dividend Leaders ETF,NYSE/OTHER,ETF
 JDVI,John Hancock Disciplined Value International Select ETF,NYSE/OTHER,ETF
 JDVL,John Hancock Disciplined Value Select ETF,NYSE/OTHER,ETF
+JDVM,John Hancock Disciplined Value Mid Cap Select ETF,NYSE/OTHER,ETF
 JEDI,Defiance Drone and Modern Warfare ETF,NYSE/OTHER,ETF
 JEF,Jefferies Financial Group Inc. Common Stock,NYSE/OTHER,STOCK
 JELD,"JELD-WEN Holding, Inc. Common Stock",NYSE/OTHER,STOCK
@@ -9205,6 +9210,7 @@ JXI,iShares Global Utilities ETF,NYSE/OTHER,ETF
 JXN,Jackson Financial Inc. Class A Common Stock ,NYSE/OTHER,STOCK
 JXN-A,"Jackson Financial Inc. Depositary Shares, each representing a 1/1,000th interest in a share of Fixed-Rate Reset Noncumulative Perpetual Preferred Stock, Series A",NYSE/OTHER,STOCK
 JXX,Janus Henderson Transformational Growth ETF,NYSE/OTHER,ETF
+KACQ.U,"Kartoon Studios Acquisition Corp. Units, each consisting of one Class A ordinary share and one redeemable warrant",NYSE/OTHER,STOCK
 KAI,Kadant Inc Common Stock,NYSE/OTHER,STOCK
 KAIT,KraneShares Asia AI Technology ETF,NYSE/OTHER,ETF
 KAMO,Kensington Credit Opportunities ETF,NYSE/OTHER,ETF
@@ -9812,6 +9818,7 @@ MSGE,Madison Square Garden Entertainment Corp. Class A Common Stock,NYSE/OTHER,S
 MSGK,MSG Knickerbockers Corp. Class A Common Stock,NYSE/OTHER,STOCK
 MSGR,MSG Rangers Corp. Class A Common Stock,NYSE/OTHER,STOCK
 MSI,"Motorola Solutions, Inc. Common Stock",NYSE/OTHER,STOCK
+MSIB,Direxion MSFT Defined Income Boost ETF,NYSE/OTHER,ETF
 MSIF,"MSC Income Fund, Inc. Common Stock",NYSE/OTHER,STOCK
 MSLC,Morgan Stanley Pathway Large Cap Equity ETF,NYSE/OTHER,ETF
 MSM,"MSC Industrial Direct Company, Inc. Common Stock",NYSE/OTHER,STOCK
@@ -11676,6 +11683,7 @@ TAFM,AB Tax-Aware Intermediate Municipal ETF,NYSE/OTHER,ETF
 TAGG,T. Rowe Price QM U.S. Bond ETF,NYSE/OTHER,ETF
 TAGS,Teucrium Agricultural Fund ETV,NYSE/OTHER,ETF
 TAIL,Cambria Tail Risk ETF,NYSE/OTHER,ETF
+TAIV,Transamerica International Equity Active ETF,NYSE/OTHER,ETF
 TAK,Takeda Pharmaceutical Company Limited American Depositary Shares (each representing 1/2 of a share of Common Stock),NYSE/OTHER,STOCK
 TAL,TAL Education Group American Depositary Shares,NYSE/OTHER,STOCK
 TALO,"Talos Energy, Inc. Common Stock",NYSE/OTHER,STOCK
@@ -12505,6 +12513,7 @@ XC,WisdomTree True Emerging Markets Fund,NYSE/OTHER,ETF
 XCCC,BondBloxx CCC-Rated USD High Yield Corporate Bond ETF,NYSE/OTHER,ETF
 XCEM,Columbia EM Core ex-China ETF,NYSE/OTHER,ETF
 XCHG,AB US Equity ETF,NYSE/OTHER,ETF
+XCLO,PGIM Investment Grade CLO ETF,NYSE/OTHER,ETF
 XCOR,FundX ETF,NYSE/OTHER,ETF
 XDAT,Franklin Exponential Data ETF,NYSE/OTHER,ETF
 XDEC,FT Vest U.S. Equity Enhance & Moderate Buffer ETF - December,NYSE/OTHER,ETF
