@@ -17,3 +17,12 @@ def test_same_sample_and_components():
         a=rank(d,period); b=rank(d,period,challenger=True)
         assert set(a.ticker)==set(b.ticker)
         for _,r in b.iterrows(): assert abs(sum(challenger_components(r,period).values())-r['추천 참고점수'])<=.051
+
+def test_intraday_failure_does_not_show_prior_close():
+    import pytest
+    daily=pd.DataFrame({'Close':[100,110]},index=pd.DatetimeIndex(['2026-11-20','2026-11-23'],tz='Asia/Seoul'))
+    def fetch(**kw):
+        if kw['interval']=='5m': raise RuntimeError('429')
+        return daily
+    with pytest.raises(ValueError,match='장중 지수 미확보'):
+        index_quote('^KS11',fetch,pd.Timestamp('2026-11-24 04:05Z'))
