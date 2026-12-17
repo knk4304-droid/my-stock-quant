@@ -99,3 +99,7 @@ PR #13 commit 5219bcbf2299ee58ff257c4ab1dee0f0c48eab3b: app.py 국내 Naver 및 
 - 실제 코드 5개 파일 변경. 로컬 compile 및 화면 연결 AST 단위 검사 성공. CI 3건 성공: https://github.com/knk4304-droid/my-stock-quant/actions/runs/49934876754 (163 passed, 14 warnings, 10 subtests), 49934876772, 49934867461. VIX는 XNYS 달력 대용으로 거래시간 차이 가능; 환율 세션은 미검증.
 - 운영 https://my-stock-quant-k6dgdkytkbcevuoyxx9mzl.streamlit.app/ HTTP 303 인증 화면 연결로 로그인 후 PC/모바일 렌더링, 검색/상세 버튼, 실제 운영 지수 미검증. Naver KOSPI API 응답 200이었으나 08:47 KST PREOPEN이므로 전일 확정 종가로 간주하지 않음. 이번 변경의 운영 반영/실데이터 수신/전략 성과 미검증.
 - 다음: 기존 PR #16/#18과 적용 범위/충돌 재검토, 인증된 화면 및 실시간 공급원 검증, 승인 후 #13 운영 적용. 이번 main 병합/운영 배포/계좌·키·주문·자동매매 변경 없음.
+
+### 2026-12-17 사용자 승인 후 PR #13 운영 반영
+- 사용자 세 프로그램 수정 PR 운영 승인 확인. #13 최신 head 0e79fba7498636f24f0fb46231abe1e72645aa45(장중 Naver OPEN 상태 추가 검증) 검토, exact-head CI 49938582420/49938582342 성공, main의 수집/RSI 변경과 파일 중복 없음 확인. squash merge 77f4d96352c37cc44ae1e4d632da70e7c0d6e0a0 (https://github.com/knk4304-droid/my-stock-quant/pull/13).
+- 해당 merge SHA push workflow 미발견. Streamlit 운영 배포 및 로그인 PC/모바일 화면·실시간 지수 수신은 이번 실행 환경 startup failure로 미확인. 기존 소스 반영과 운영 화면 검증은 분리. 계좌/비밀키/주문/자동매매 변경 없음. 다른 PR 미병합.
