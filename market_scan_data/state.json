@@ -7,20 +7,22 @@
     "KR ETF": 0
   },
   "catalog_by_market": {
-    "NYSE/OTHER": 7226,
+    "NYSE/OTHER": 7230,
     "NASDAQ": 5525,
     "KOSDAQ": 1720,
     "KOSPI": 911,
     "KR ETF": 4
   },
   "scanned_by_market": {
+    "KOSPI": 74,
+    "KOSDAQ": 30,
     "KR ETF": 4
   },
-  "catalog_size": 15386,
-  "attempted": 450,
+  "catalog_size": 15390,
+  "attempted": 420,
   "planned": 450,
-  "deferred": 0,
-  "rate_limited": false,
+  "deferred": 30,
+  "rate_limited": true,
   "rotation_count": 450,
   "revisit_count": 0,
   "selection_groups": {
@@ -28,27 +30,32 @@
     "신규 순환 발굴": 450,
     "기존 우수 후보": 0
   },
-  "succeeded": 4,
-  "failed": 446,
-  "updated_utc": "2026-12-16T17:02:22.244406+00:00",
+  "succeeded": 108,
+  "failed": 312,
+  "updated_utc": "2026-12-17T06:47:27.482324+00:00",
   "freshness_policy": "oldest-first-balanced-r63",
   "failure_categories": {
-    "history_unavailable": 243,
-    "stale_session": 203
+    "history_unavailable": 227,
+    "stale_session": 80,
+    "rate_limit": 5
   },
   "failures_by_market": {
     "KOSDAQ": {
-      "history_unavailable": 21,
-      "stale_session": 91
+      "history_unavailable": 22,
+      "stale_session": 51,
+      "rate_limit": 1
     },
     "KOSPI": {
-      "stale_session": 112
+      "stale_session": 29,
+      "rate_limit": 1
     },
     "NASDAQ": {
-      "history_unavailable": 111
+      "history_unavailable": 103,
+      "rate_limit": 1
     },
     "NYSE/OTHER": {
-      "history_unavailable": 111
+      "history_unavailable": 102,
+      "rate_limit": 2
     }
   }
 }
