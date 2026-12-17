@@ -11,8 +11,9 @@ def append_options(existing):
 
 def percentile(rows,key):
     n=len(rows)
+    from bisect import bisect_left, bisect_right
     values=sorted(r[key] for r in rows)
-    return {r["symbol"]:100*(sum(v<r[key] for v in values)+.5*sum(v==r[key] for v in values))/n for r in rows} if n else {}
+    return {r['symbol']:50*(bisect_left(values,r[key])+bisect_right(values,r[key]))/n for r in rows} if n else {}
 
 def rank(rows,sessions,expected_session,universe,option,period=5,limit=10):
     if option in INSTITUTION_OPTIONS:
