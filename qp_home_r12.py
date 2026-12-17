@@ -99,11 +99,16 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
                                      latest_completed_session)
     from qp_rank_r26 import rank as shared_rank
     def indices():
-        from qp_index_live import index_quote
+        from qp_index_live import quote_with_fallback
+        import requests
+        def fetch_json(code):
+            response=requests.get(f'https://m.stock.naver.com/api/index/{code}/basic',timeout=5,headers={'User-Agent':'Mozilla/5.0'})
+            response.raise_for_status()
+            return response.json()
         result=[]
         for name,ticker in INDEXES.items():
             try:
-                price,change,asof,status=index_quote(ticker, lambda **kw: yf.Ticker(ticker).history(**kw,auto_adjust=False,timeout=12))
+                price,change,asof,status=quote_with_fallback(ticker, lambda **kw: yf.Ticker(ticker).history(**kw,auto_adjust=False,timeout=12), fetch_json)
                 result.append((name,price,change,f'{asof} · {status}',datetime.now(timezone(timedelta(hours=9))).strftime('%Y-%m-%d %H:%M:%S')))
             except Exception as exc:
                 previous = st.session_state.get('qp_last_index_quotes', {}).get(ticker)
@@ -187,10 +192,10 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
                 render_detail(st,query,result.get('조회 티커',resolve_symbol(query)),result)
         return
 
-    @st.fragment(run_every=60)
+    @st.fragment(run_every=300)
     def render_indices():
         st.subheader('1. 주요 시장 지수')
-        st.caption('Yahoo Finance 장중 5분봉 또는 최근 확정 일봉입니다. 실시간 체결값은 아니며 지연될 수 있습니다. 접속·새로고침 시 재조회, 화면 유지 중 60초마다 자동 조회.')
+        st.caption('Yahoo Finance / 네이버 금융의 검증된 장중 시세 또는 최근 확정 일봉입니다. 실시간 체결값은 아니며 지연될 수 있습니다. 접속·새로고침 시 재조회, 화면 유지 중 5분마다 자동 조회.')
         st.button('🔄 시장 지수 다시 조회',key='qp_indices_refresh',help='시세 공급원에 다시 요청합니다. 공급원 자료가 지연되면 같은 숫자가 나올 수 있습니다.')
         grid=st.columns(4)
         for col,(name,price,change,asof,updated) in zip(grid, indices()):
@@ -202,7 +207,7 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
                 col.markdown(f'<span style="color:{color};font-weight:600">{arrow} {change:+.2f}%</span>',unsafe_allow_html=True)
             else: col.caption('등락률 미확인')
             col.caption(f'가격 기준일: {asof}')
-            col.caption(f'업데이트: {updated} KST' if updated else '업데이트: 조회 실패')
+            col.caption(f'{"마지막 정상 조회" if price is None else "조회 성공"}: {updated} KST' if updated else '업데이트: 조회 실패')
         st.caption('업데이트는 데이터 조회 성공 시각이며 거래소 체결 시각과 다릅니다.')
 
     render_indices()

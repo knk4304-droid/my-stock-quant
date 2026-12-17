@@ -41,50 +41,27 @@ FEATURE_NAMES = [
 # 1. 실시간 주요 지수 수집 (코스피/코스닥 보완)
 # ==========================================
 def fetch_realtime_macro():
+    """Use validated exchange-session quotes for indices, not the final non-null row."""
+    from qp_index_live import quote_with_fallback
     macro = {}
-    headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}
-    
-    kr_indices = [('KOSPI', 'KOSPI', '^KS11'), ('KOSDAQ', 'KOSDAQ', '^KQ11')]
-    for key, code, sym in kr_indices:
-        success = False
+    def naver(code):
+        r = requests.get(f"https://m.stock.naver.com/api/index/{code}/basic",
+                         headers={'User-Agent': 'Mozilla/5.0'}, timeout=4)
+        r.raise_for_status()
+        return r.json()
+    for key, sym in [('KOSPI','^KS11'), ('KOSDAQ','^KQ11'), ('S&P500','^GSPC'),
+                     ('NASDAQ','^IXIC'), ('VIX','^VIX')]:
         try:
-            url = f"https://m.stock.naver.com/api/index/{code}/basic"
-            res = requests.get(url, headers=headers, timeout=3).json()
-            macro[key] = {
-                'val': float(res['closePrice'].replace(',', '')),
-                'change': float(res['fluctuationsRatio'])
-            }
-            if macro[key]['val'] > 0:
-                success = True
-        except Exception:
-            pass
-
-        if not success:
-            try:
-                h = yf.Ticker(sym).history(period='5d', timeout=3)
-                if not h.empty and len(h) >= 2:
-                    curr = float(h['Close'].iloc[-1])
-                    prev = float(h['Close'].iloc[-2])
-                    macro[key] = {'val': curr, 'change': (curr - prev) / prev * 100.0}
-                else:
-                    macro[key] = {'val': None, 'change': None}
-            except Exception:
-                macro[key] = {'val': None, 'change': None}
-
+            val, change, stamp, basis = quote_with_fallback(
+                sym, lambda **kw: yf.Ticker(sym).history(timeout=4, **kw), naver)
+            macro[key] = {'val': val, 'change': change, 'asof': stamp,
+                          'source': 'Naver Finance' if '네이버' in basis else 'Yahoo Finance',
+                          'basis': basis}
+        except Exception as exc:
+            macro[key] = {'val': None, 'change': None, 'error': str(exc)[:150]}
+    # FX follows its distinct provider/session semantics; do not label as a verified exchange index.
     macro['USDKRW'] = fetch_usdkrw(yf, requests)
-
-    for key, sym in [('S&P500', '^GSPC'), ('NASDAQ', '^IXIC'), ('VIX', '^VIX')]:
-        try:
-            h = yf.Ticker(sym).history(period='5d', timeout=3)
-            if not h.empty and len(h) >= 2:
-                curr = float(h['Close'].iloc[-1])
-                prev = float(h['Close'].iloc[-2])
-                macro[key] = {'val': curr, 'change': (curr - prev) / prev * 100.0}
-            else:
-                macro[key] = {'val': None, 'change': None}
-        except Exception:
-            macro[key] = {'val': None, 'change': None}
-            
+    macro['USDKRW']['basis'] = '환율 공급원 최근값 · 거래일 독립 검증 미완료'
     return macro
 
 # ==========================================
@@ -502,9 +479,12 @@ if admin_mode=='기존 고급 도구':
         d = macro_info.get(k, {'val':None, 'change':None})
         if not valid_macro_value(d.get('val')):
             col.metric(lbl, "데이터 없음", None)
+            col.caption(d.get("error") or "최신성 미확인")
         else:
             change = d.get("change")
             col.metric(lbl, f"{d['val']:,.2f}", f"{change:+.2f}%" if change is not None else None)
+            col.caption(f"{d.get('source') or '출처 미확인'} · {d.get('basis') or '최근 수집값'}")
+            col.caption(f"기준: {d.get('asof') or '시각 미확인'} · 실시간 보장 없음")
 
     # 배치 데이터와 화면 실시간 조회는 별도 경로임을 명시합니다.
     status = read_batch_status()
