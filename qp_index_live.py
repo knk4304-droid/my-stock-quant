@@ -61,6 +61,8 @@ def naver_index_quote(ticker, fetch_json, now=None):
         active = cal.session_open(session) <= now < cal.session_close(session)
     day = stamp.tz_convert('Asia/Seoul').date()
     if active:
+        if data.get('marketStatus') != 'OPEN':
+            raise ValueError('네이버 장중 거래 상태 미확인')
         if day != today or stamp < cal.session_open(session) or now-stamp > pd.Timedelta(minutes=20):
             raise ValueError('네이버 장중 시세 지연')
     else:
