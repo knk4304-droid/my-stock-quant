@@ -1,6 +1,124 @@
+"""Scanner recovery tests: no provider calls or actual orders."""
 import unittest
-from market_batch_v90 import failure_category
+from unittest.mock import patch, Mock
+import pandas as pd
+
+import market_batch_v90 as batch
+from qp_scan_rotation_r63 import choose, record_attempts
+
+
+def catalog():
+    return pd.DataFrame([('AAA','A','NASDAQ','STOCK'),('BBB','B','NASDAQ','STOCK'),
+                         ('CCC','C','NASDAQ','STOCK'),('005930.KS','Samsung','KOSPI','STOCK'),
+                         ('000660.KS','SK','KOSPI','STOCK'),('069500.KS','ETF','KR ETF','ETF')],
+                        columns=batch.COLS)
+
+
+class ScannerRecovery(unittest.TestCase):
+    def test_attempted_failure_rotates_and_does_not_change_success_timestamp(self):
+        cat=catalog()
+        first,_,_=choose(cat,pd.DataFrame(),{},3)
+        state=record_attempts({},cat,first.ticker,pd.Timestamp('2026-12-17T12:00:00Z'))
+        next_rows,_,_=choose(cat,pd.DataFrame(),state,3)
+        self.assertNotIn('AAA',set(next_rows.ticker))
+        self.assertIn('BBB',set(next_rows.ticker))
+        self.assertIn('005930.KS',set(next_rows.ticker))
+        self.assertNotIn('scanned_at_utc',state)
+
+    def test_same_workflow_no_duplicate_and_deferred_still_eligible(self):
+        cat=catalog()
+        first,_,_=choose(cat,pd.DataFrame(),{},3,run_id='run1')
+        actual=list(first.ticker)[:2]
+        state=record_attempts({},cat,actual,'2026-12-17T12:00:00Z',run_id='run1')
+        second,_,_=choose(cat,pd.DataFrame(),state,6,run_id='run1')
+        self.assertFalse(set(actual)&set(second.ticker))
+        self.assertIn(str(first.ticker.iloc[2]),set(second.ticker))
+        new,_,_=choose(cat,pd.DataFrame(),state,6,run_id='run2')
+        self.assertEqual(len(new),len(cat))
+        state=record_attempts(state,cat,second.ticker,'2026-12-17T12:01:00Z',run_id='run1')
+        self.assertTrue(choose(cat,pd.DataFrame(),state,6,run_id='run1')[0].empty)
+
+    def test_real_calendar_ignores_dec18_partial_korean_session(self):
+        from qp_current_gate_r60 import completed_bars, has_current_price
+        now=pd.Timestamp('2026-12-18T00:05:00Z')
+        history=pd.DataFrame({'Close':[100.0,110.0]},index=pd.DatetimeIndex(
+            ['2026-12-17T09:00:00+09:00','2026-12-18T09:00:00+09:00']))
+        completed=completed_bars(history,'005930.KS',now)
+        self.assertEqual(len(completed),1)
+        self.assertEqual(completed.Close.iloc[-1],100.0)
+        self.assertTrue(has_current_price('005930.KS','2026-12-17',now))
+        self.assertFalse(has_current_price('005930.KS','2026-12-18',now))
+        self.assertTrue(has_current_price('AAPL','2026-12-17',now))
+
+    def test_market_metrics_deferred_not_failure(self):
+        cat=catalog()
+        result=batch.market_receipt_rates(cat,['AAA','BBB','005930.KS'],
+                                          [{'market':'NASDAQ'}])
+        self.assertEqual(result['NASDAQ'],{'planned':3,'attempted':2,'succeeded':1,'failed':1,
+                                         'deferred':1,'receipt_pct':50.0})
+        self.assertIsNone(result['KR ETF']['receipt_pct'])
+        self.assertEqual(result['KOSPI']['failed'],1)
+
+    def test_etf_listing_only_valid_symbols_and_names(self):
+        response=Mock()
+        import json
+        response.content=json.dumps({'resultCode':'success','result':{'etfItemList':[
+            {'itemcode':'123456','itemname':'국내 ETF'},
+            {'itemcode':'654321','itemname':'ETF overseas'},
+            {'itemcode':'1','itemname':'Bad'},
+            {'itemcode':'333333','itemname':None},
+            {'itemcode':'999999','itemname':'   '}]}},ensure_ascii=False).encode('cp949')
+        with patch.object(batch.requests,'get',return_value=response) as getter:
+            self.assertEqual(batch.kr_etf_listings(),
+                [('123456.KS','국내 ETF','KR ETF','ETF'),('654321.KS','ETF overseas','KR ETF','ETF')])
+            self.assertEqual(getter.call_args.kwargs['timeout'],15)
+        response.content=b'{"resultCode":"success","result":{"etfItemList":{}}}'
+        with patch.object(batch.requests,'get',return_value=response):
+            self.assertEqual(batch.kr_etf_listings(),[])
+
+    def test_failed_primary_does_not_disable_etf_listing(self):
+        import sys, types
+        failing=Mock()
+        failing.get_market_ticker_list.side_effect=RuntimeError('auth missing')
+        with patch.dict(sys.modules,{'pykrx':types.SimpleNamespace(stock=failing),
+                                     'FinanceDataReader':types.SimpleNamespace(StockListing=Mock(side_effect=RuntimeError('provider unavailable')))}):
+            with patch.object(batch,'kr_etf_listings',return_value=[('123456.KS','ETF','KR ETF','ETF')]):
+                result=batch.kr_listings()
+        self.assertIn('123456.KS',set(result.ticker))
+        self.assertIn('069500.KS',set(result.ticker))
+
+    def test_scan_entrypoint_writes_attempts_and_does_not_retry_same_run(self):
+        import os, tempfile, json
+        from pathlib import Path
+        cat=catalog()
+        calls=[]
+        def scanner(ticker, **kwargs):
+            calls.append(ticker)
+            if ticker=='AAA':
+                return None
+            return {'asof_price':'2026-12-16','close':100.0,'score':50.0}
+        with tempfile.TemporaryDirectory() as tmp:
+            with patch.object(batch,'DATA',Path(tmp)), patch.object(batch,'load_catalog',return_value=cat) as loader:
+                with patch.object(batch,'scan_one',side_effect=scanner), patch('qp_current_gate_r60.has_current_price',side_effect=lambda t, d, n: t!='000660.KS'):
+                    with patch.dict(os.environ,{'GITHUB_RUN_ID':'fixture','GITHUB_RUN_ATTEMPT':'1'}):
+                        first=batch.run(3)
+                        second=batch.run(3)
+                        third=batch.run(3)
+            self.assertEqual((first['attempted'],second['attempted'],third['attempted']),(3,3,0))
+            self.assertEqual(first['failure_categories'],{'history_unavailable':1,'stale_session':1})
+            self.assertEqual(len(calls),len(set(calls)))
+            self.assertEqual(set(calls),set(cat.ticker))
+            state=json.loads((Path(tmp)/'state.json').read_text())
+            self.assertEqual(set(state['attempts_by_ticker']),set(cat.ticker))
+            self.assertNotIn('AAA',set(pd.read_csv(Path(tmp)/'scores.csv').ticker))
+            self.assertEqual([x.kwargs['refresh'] for x in loader.call_args_list],[True,False,False])
+
+
 class FailureTests(unittest.TestCase):
     def test_categories(self):
         for reason, expected in [('YFRateLimitError','rate_limit'),('HTTP 429','rate_limit'),('latest completed session missing','stale_session'),('insufficient price history','history_unavailable'),('TimeoutError','provider_error'),('HTTP 403','provider_error'),('ValueError','unknown_error')]:
-            with self.subTest(reason=reason): self.assertEqual(failure_category(reason),expected)
+            with self.subTest(reason=reason): self.assertEqual(batch.failure_category(reason),expected)
+
+
+if __name__=='__main__':
+    unittest.main()
