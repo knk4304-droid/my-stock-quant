@@ -51,6 +51,32 @@ def us_listings():
         except Exception as exc: print('US LIST WARNING',market,type(exc).__name__,str(exc)[:100])
     return pd.DataFrame(out,columns=COLS)
 
+def kr_etf_listings():
+    """Independent listing-only fallback using FinanceDataReader's documented Naver schema.
+    No quote, return, pension suitability, or buy eligibility is inferred here.
+    """
+    try:
+        resp=requests.get('https://finance.naver.com/api/sise/etfItemList.nhn',
+                          timeout=15, headers={'User-Agent':'Mozilla/5.0'})
+        resp.raise_for_status()
+        items=resp.json()['result']['etfItemList']
+        if not isinstance(items,list):
+            raise ValueError('invalid ETF listing payload')
+        out=[]
+        for item in items:
+            if not isinstance(item,dict):
+                continue
+            code=str(item.get('itemcode','')).strip()
+            name=item.get('itemname')
+            if re.fullmatch(r'\d{6}',code) and isinstance(name,str) and name.strip():
+                out.append((code+'.KS',name.strip(),'KR ETF','ETF'))
+        print('KR ETF NAVER LISTINGS',len(out))
+        return out
+    except Exception as exc:
+        print('KR ETF NAVER WARNING',type(exc).__name__)
+        return []
+
+
 def kr_listings():
     """Collect Korean listings with an independent fallback; never label unknown markets as KOSPI."""
     out=[]
@@ -85,8 +111,12 @@ def kr_listings():
             print('KR FDR WARNING',type(exc).__name__,str(exc)[:150])
     if not out:
         print('KR LIST WARNING: no Korean stocks obtained; using Korean ETF seed candidates')
-    # Keep ETF coverage even when pykrx/FDR fails or returns only equities.
-    out.extend(KR_ETF_SEEDS)
+    # This listing endpoint is independent of KRX authentication and the daily price feed.
+    if not any(row[2]=='KR ETF' for row in out):
+        out.extend(kr_etf_listings())
+    # Keep known seeds only when the listing did not already identify them.
+    listed={row[0] for row in out}
+    out.extend(row for row in KR_ETF_SEEDS if row[0] not in listed)
     return clean_catalog(pd.DataFrame(out,columns=COLS))
 
 
@@ -113,16 +143,19 @@ def choose_balanced_batch(catalog, state, batch_size):
         result=pd.concat([result,missing],ignore_index=True)
     return result, next_cursors
 
-def load_catalog():
+def load_catalog(*, refresh=True):
     DATA.mkdir(exist_ok=True)
     p=DATA/'catalog.csv'
     prior=pd.read_csv(p,dtype=str) if p.exists() else pd.DataFrame(columns=COLS)
-    parts=[us_listings(),kr_listings()]
+    # A scheduled run invokes multiple batches. Refresh listings once per run,
+    # not before each batch, while still recovering if the local catalog is absent.
+    parts=[us_listings(),kr_listings()] if refresh or prior.empty else []
     # preserve previously discovered symbols when a provider is temporarily unavailable
     for part in parts:
         if not part.empty: prior=pd.concat([prior,part],ignore_index=True)
     # Seeds also recover older catalogs created before Korean ETF support.
-    prior=pd.concat([prior,pd.DataFrame(KR_ETF_SEEDS,columns=COLS)],ignore_index=True)
+    missing_seeds=[row for row in KR_ETF_SEEDS if row[0] not in set(prior.ticker)]
+    prior=pd.concat([prior,pd.DataFrame(missing_seeds,columns=COLS)],ignore_index=True)
     from qp_universe_r18 import eligible
     catalog=eligible(clean_catalog(prior))
     if catalog.empty: raise RuntimeError('No catalog available: check market providers or seed catalog.csv')
@@ -163,10 +196,27 @@ def failure_category(reason):
         return 'provider_error'
     return 'unknown_error'
 
+def market_receipt_rates(chosen, attempted_tickers, records):
+    """Counts for this batch only; deferred symbols are not failed requests."""
+    from collections import Counter
+    targets=Counter(chosen.market)
+    attempted=Counter(chosen.loc[chosen.ticker.isin(attempted_tickers),'market'])
+    succeeded=Counter(row['market'] for row in records)
+    return {str(m):{'planned':int(targets[m]),'attempted':int(attempted[m]),
+                    'succeeded':int(succeeded[m]),'failed':int(attempted[m]-succeeded[m]),
+                    'deferred':int(targets[m]-attempted[m]),
+                    'receipt_pct':round(100*succeeded[m]/attempted[m],2) if attempted[m] else None}
+            for m in sorted(targets)}
+
+
 def run(batch_size=250):
-    catalog=load_catalog()
     DATA.mkdir(exist_ok=True)
     results_path=DATA/'scores.csv'; state_path=DATA/'state.json'
+    state=json.loads(state_path.read_text()) if state_path.exists() else {}
+    github_run=os.getenv('GITHUB_RUN_ID')
+    run_id=f"{github_run}:{os.getenv('GITHUB_RUN_ATTEMPT','1')}" if github_run else None
+    same_run=bool(run_id and state.get('scan_run_id')==run_id)
+    catalog=load_catalog(refresh=not same_run)
     existing=pd.read_csv(results_path,dtype={'ticker':str}) if results_path.exists() else pd.DataFrame()
     from qp_universe_r18 import eligible
     if not existing.empty:
@@ -176,12 +226,11 @@ def run(batch_size=250):
             prev=pd.read_csv(archive,dtype={'ticker':str}) if archive.exists() else pd.DataFrame()
             pd.concat([prev,excluded],ignore_index=True).drop_duplicates('ticker',keep='last').to_csv(archive,index=False,encoding='utf-8-sig')
         existing=eligible(existing)
-    state=json.loads(state_path.read_text()) if state_path.exists() else {}
     from qp_scan_rotation_r63 import choose
     from qp_universe_r18 import eligible
     # Retain past scores for audit, but never revisit or recommend excluded ETPs.
     chosen, next_cursors, selection_counts=choose(catalog,existing,state,batch_size,choose_balanced_batch,
-                                                  revisit_limit=int(os.getenv('REVISIT_TOP_N','25')))
+                                                  revisit_limit=int(os.getenv('REVISIT_TOP_N','25')), run_id=run_id)
     print('R18 selection groups',selection_counts)
     print('KR ETF CATALOG',int(catalog.market.eq('KR ETF').sum()),
           'KR ETF BATCH',int(chosen.market.eq('KR ETF').sum()))
@@ -195,11 +244,13 @@ def run(batch_size=250):
     scan_at = pd.Timestamp.now(tz='UTC')
     rate_limited=False
     attempted=0
+    attempted_tickers=[]
     # Small waves avoid queuing hundreds of requests after a provider rejection.
     with ThreadPoolExecutor(max_workers=3) as pool:
         for start in range(0,len(chosen),6):
             chunk=chosen.iloc[start:start+6]
             attempted+=len(chunk)
+            attempted_tickers.extend(chunk.ticker.astype(str))
             futures={pool.submit(scan_one, r.ticker, completed_at=scan_at):r for r in chunk.itertuples(index=False)}
             for future in as_completed(futures):
                 r=futures[future]
@@ -237,11 +288,15 @@ def run(batch_size=250):
         merged.to_csv(results_path,index=False,encoding='utf-8-sig')
     elif not results_path.exists():
         pd.DataFrame(columns=['ticker','name','market','asset_type','close','score','return_5d_pct','return_20d_pct','volatility_annual','asof_price','scanned_at_utc']).to_csv(results_path,index=False,encoding='utf-8-sig')
-    state={'market_cursors':next_cursors,'catalog_by_market':{str(k):int(v) for k,v in catalog.market.value_counts().items()},'scanned_by_market':{str(k):int(v) for k,v in new.market.value_counts().items()} if records else {},'catalog_size':len(catalog),'attempted':attempted,'planned':attempted_total,'deferred':attempted_total-attempted,'rate_limited':rate_limited,'rotation_count':n,'revisit_count':int(selection_counts.get('기존 우수 후보',0)),'selection_groups':selection_counts,'succeeded':len(records),'failed':len(failures),'updated_utc':datetime.now(timezone.utc).isoformat(), 'freshness_policy':'oldest-first-balanced-r63'}
+    # Attempt times govern rotation only, never recommendation freshness or score eligibility.
+    from qp_scan_rotation_r63 import record_attempts
+    attempt_info=record_attempts(state,catalog,attempted_tickers,scan_at,run_id=run_id)
+    state={'market_cursors':next_cursors,'catalog_by_market':{str(k):int(v) for k,v in catalog.market.value_counts().items()},'scanned_by_market':{str(k):int(v) for k,v in new.market.value_counts().items()} if records else {},'catalog_size':len(catalog),'attempted':attempted,'planned':attempted_total,'deferred':attempted_total-attempted,'rate_limited':rate_limited,'rotation_count':n,'revisit_count':int(selection_counts.get('기존 우수 후보',0)),'selection_groups':selection_counts,'succeeded':len(records),'failed':len(failures),'updated_utc':datetime.now(timezone.utc).isoformat(), 'freshness_policy':'oldest-attempt-balanced-r64',**attempt_info}
     from collections import Counter
     for failure in failures:
         failure['category']=failure_category(failure['reason'])
     state['failure_categories']=dict(Counter(f['category'] for f in failures))
+    state['market_receipt_rates']=market_receipt_rates(chosen,attempted_tickers,records)
     state['failures_by_market']={m:dict(Counter(f['category'] for f in failures if f['market']==m)) for m in sorted({f['market'] for f in failures})}
     state_path.write_text(json.dumps(state,ensure_ascii=False,indent=2))
     pd.DataFrame(failures,columns=['ticker','reason','market','category']).to_csv(DATA/'last_failures.csv',index=False,encoding='utf-8-sig')
