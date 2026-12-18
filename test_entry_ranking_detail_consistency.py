@@ -41,6 +41,20 @@ class EntryTests(unittest.TestCase):
         self.assertIn('174,000.0000',msg)
 
 class SelectedDetailUITests(unittest.TestCase):
+    def test_new_candidate_generation_invalidate_detail_cache(self):
+        import ast
+        from pathlib import Path
+        source=Path('qp_home_r12.py').read_text(encoding='utf-8')
+        node=next(n for n in ast.walk(ast.parse(source)) if isinstance(n,ast.If) and ast.unparse(n.test)=="submitted or expired")
+        class Fake:
+            session_state={'qp_market_refresh_token':'previous','qp_live_candidates':'previous'}
+        now=pd.Timestamp('2026-12-18T00:03:00Z')
+        scope=dict(st=Fake(),now=now)
+        exec(compile(ast.Module(body=node.body[:3],type_ignores=[]),'qp_generation','exec'),scope)
+        self.assertEqual(scope['refresh_token'],now.isoformat())
+        self.assertEqual(Fake.session_state['qp_market_refresh_token'],now.isoformat())
+        self.assertNotIn('qp_live_candidates',Fake.session_state)
+
     def test_clicked_snapshot_retains_hold_before_recalculation(self):
         import ast
         from pathlib import Path
