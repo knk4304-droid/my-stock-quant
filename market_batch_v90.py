@@ -115,7 +115,7 @@ def kr_listings():
     if not any(row[2]=='KR ETF' for row in out):
         out.extend(kr_etf_listings())
     # Keep known seeds only when the listing did not already identify them.
-    listed={row[0] for row in out}
+    listed={row[0] for row in out if row[2]=='KR ETF' and row[3]=='ETF'}
     out.extend(row for row in KR_ETF_SEEDS if row[0] not in listed)
     return clean_catalog(pd.DataFrame(out,columns=COLS))
 
@@ -154,7 +154,8 @@ def load_catalog(*, refresh=True):
     for part in parts:
         if not part.empty: prior=pd.concat([prior,part],ignore_index=True)
     # Seeds also recover older catalogs created before Korean ETF support.
-    missing_seeds=[row for row in KR_ETF_SEEDS if row[0] not in set(prior.ticker)]
+    verified_etfs=set(prior.loc[prior.market.eq('KR ETF') & prior.asset_type.eq('ETF'),'ticker'])
+    missing_seeds=[row for row in KR_ETF_SEEDS if row[0] not in verified_etfs]
     prior=pd.concat([prior,pd.DataFrame(missing_seeds,columns=COLS)],ignore_index=True)
     from qp_universe_r18 import eligible
     catalog=eligible(clean_catalog(prior))
