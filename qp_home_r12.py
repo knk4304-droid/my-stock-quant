@@ -97,7 +97,7 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
     from qp_discovery_r25 import valid_prices
     from qp_current_gate_r60 import (completed_bars, exchange_zone, has_current_price,
                                      latest_completed_session)
-    from qp_rank_r26 import rank as shared_rank
+    from qp_rank_r26 import rank as shared_rank, entry_condition, detail_alignment
     def indices():
         from qp_index_live import quote_with_fallback
         import requests
@@ -353,6 +353,12 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
         scores=pd.to_numeric(full['score'],errors='coerce').dropna()
         if not scores.empty:
             st.caption(f'전체 평가 {len(full)}개 · 기술점수 고유값 {scores.nunique()}개 · 범위 {scores.min():.2f}~{scores.max():.2f} · 동일 점수 비율 {(1-scores.nunique()/len(scores)):.1%}')
+    st.caption(f'실제 정렬 기준: {sort_mode} · 추천점수는 상대 평가이며 상승 확률이 아닙니다.')
+    if not full.empty:
+        classification=entry_condition(full)
+        counts=classification.value_counts()
+        st.caption('전체 표시 대상 판정: '+ ' · '.join(f'{label} {int(counts.get(label,0))}개' for label in ('진입 조건 충족','추가 관찰 필요','매수보류','재검증 필요')))
+        st.caption('진입 조건 충족은 기존 매수 판단 및 기존 5일 수익률 범위를 함께 충족한 경우이며 매매 지시가 아닙니다.')
     top=full.head(10)
     if top.empty:
         st.warning('현재 검증된 추천 후보가 없습니다. 조회 상태를 확인하거나 잠시 후 다시 검색해 주세요.')
@@ -376,6 +382,10 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
     allowed={'적극매수','분할매수','관망','매수보류'}
     judgments=top.get('entry_judgment',pd.Series(index=top.index,dtype=object))
     table['매수판단']=judgments.map(lambda v:v if isinstance(v,str) and v in allowed else '재검증 필요')
+    table['진입상태']=entry_condition(top)
+    table.loc[table['진입상태'].eq('재검증 필요'),'매수판단']='재검증 필요'
+    if sort_mode=='현재매수유망순' and not table['진입상태'].eq('진입 조건 충족').any():
+        st.warning('기존 진입 조건과 5일 수익률 조건을 모두 충족한 후보가 없습니다. 관찰·보류 후보만 표시합니다.')
     if table['매수판단'].eq('매수보류').all():
         st.warning('표시 후보 모두 매수보류입니다. 순위는 상대 평가이며 매수 조건 충족을 뜻하지 않습니다. 상세 분석에서 진입 조건과 데이터 기준일을 확인하세요.')
     st.caption('매수판단은 최신 완료 일봉 기반 조건부 기술 판단이며 실시간 매수 지시가 아닙니다. 신규 지표 미확보 시 재검증 필요로 표시합니다.')
@@ -399,6 +409,7 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
             metrics.append(f'<div><small>{label}</small><strong>{escape(value)}</strong></div>')
         meta=escape(f"{r['시장구분']} · 가격 {r['가격 기준일']} · 분석 {r['분석 완료(KST)']} KST")
         st.markdown(f'<div class="qp-rank-card"><strong>{int(r["순위"])}위 · {stock_link(r["종목"],top.loc[i,"ticker"])}</strong><div class="qp-rank-meta">{meta}</div><div class="qp-rank-grid">{"".join(metrics)}<div><small>매수판단</small><strong>{escape(str(r["매수판단"]))}</strong></div></div></div>',unsafe_allow_html=True)
+        st.caption('진입 분류: '+str(r['진입상태']))
         reason=top.loc[i].get('entry_reason')
         if isinstance(reason,str) and reason.strip():
             st.caption('판정 근거: '+reason)
@@ -419,7 +430,14 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
         report=technical(ticker, latest_completed_session(ticker), refresh_token)
         if not isinstance(report,dict) or report.get('error'):
             st.warning(str(report.get('error','분석 실패')) if isinstance(report,dict) else '분석 실패')
+        elif not detail_alignment(item,report)[0]:
+            st.warning(detail_alignment(item,report)[1])
         else:
+            _, alignment_message=detail_alignment(item,report)
+            st.caption(f"추천 평가 기준: 수정주가 · 추세/수익률/변동성 점수 {item.get('score','미확인')} · 매수판단 {table.loc[item.name,'매수판단']}")
+            st.caption('판정 근거: '+(item['entry_reason'] if table.loc[item.name,'매수판단']!='재검증 필요' else '미확인'))
+            st.info(alignment_message)
+            st.caption('아래 상세는 비수정 일봉의 별도 100점 기술평가 및 관찰 가격입니다. 추천점수·매수판단과 점수식·진입 조건이 다르므로 동일 판정으로 해석하지 마세요.')
             asof=report.get('기준일','미확인')
             analyzed=report.get('분석 완료(KST)','미확인')
             scanned=item.get('업데이트 시각 (KST)','미확인')
