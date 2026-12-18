@@ -40,5 +40,34 @@ class EntryTests(unittest.TestCase):
         self.assertIn('179,000.0000',msg)
         self.assertIn('174,000.0000',msg)
 
+class SelectedDetailUITests(unittest.TestCase):
+    def test_clicked_snapshot_retains_hold_before_recalculation(self):
+        import ast
+        from pathlib import Path
+        from contextlib import nullcontext
+        import numpy as np
+        source=Path('qp_home_r12.py').read_text(encoding='utf-8')
+        node=next(n for n in ast.walk(ast.parse(source)) if isinstance(n,ast.If) and ast.unparse(n.test)=="selected and selected in set(top.ticker.astype(str))")
+        events=[]
+        class Fake:
+            def __getattr__(self,name):
+                if name=='columns':
+                    return lambda n:[self]*n
+                if name=='expander':
+                    return lambda *a,**k:nullcontext(self)
+                return lambda *args,**kw:events.append((name,*args))
+        top=pd.DataFrame([{'ticker':'277410.KQ','name':'인산가','entry_reason':'RSI 75 이상; 예상 손절 거리 10% 초과','entry_risk_pct':25.0,'entry_rr':0.1,'asof_price':'2026-12-17','close':7150.0,'업데이트 시각 (KST)':'2026-12-18 09:00'}])
+        table=pd.DataFrame([{'가격 기준일':'2026-12-17','검증 일봉 가격':7150.0,'통화':'KRW','추천점수':64.30,'기술점수':87,'매수판단':'매수보류'}])
+        def technical(*args):
+            events.append(('technical',))
+            return {'조회 티커':'277410.KQ','기준일':'2026-12-17','기준 종가':7150.0,'종합 의견':'매수 조건 우세 (추격 매수 주의)','종합 점수(100)':80,'1차 매수 관찰가':5863.25,'1차 목표 관찰가':7473.57,'손실 제한 참고가':4318.21}
+        scope=dict(st=Fake(),pd=pd,top=top,table=table,selected='277410.KQ',research_mode=False,technical=technical,latest_completed_session=lambda *a:None,refresh_token='test',detail_alignment=detail_alignment,strategy_rows=lambda *a:[],detail_html=lambda *a:'',chart_url=lambda *a:'',fetch_news=lambda *a,**k:([],None),ticker_query=lambda *a:'')
+        exec(compile(ast.Module(body=[node],type_ignores=[]),'qp_home_r12_selected','exec'),scope)
+        before=events[:events.index(('technical',))]
+        self.assertTrue(any(e[0]=='write' and '64.3' in e[1] and '87' in e[1] and '매수보류' in e[1] for e in before))
+        self.assertTrue(any(e[0]=='caption' and 'RSI 75 이상' in e[1] for e in before))
+        self.assertTrue(any(e[0]=='warning' and '판정을 해제하지' in e[1] for e in before))
+        self.assertTrue(any(e[0]=='markdown' and '별도 기술평가 의견' in e[1] and '80/100' in e[1] for e in events))
+
 if __name__=='__main__':
     unittest.main()
