@@ -1,0 +1,251 @@
+{
+  "method": "Naver public fchart provider, bounded one retrieval per symbol in final capture, partial 12/18 dropped; no raw third-party data committed",
+  "endpoint": "https://fchart.stock.naver.com/sise.nhn?symbol={symbol}&timeframe=day&count=1250&requestType=0",
+  "captured_utc": "2026-12-18T01:19-01:21Z",
+  "exact_candidate_commit": "4facc827ed2e62f375d95e5b3bb49104085dd817",
+  "baseline_commit": "31cf54a82a715e9ec9c8e7020da0d370aed0a46b",
+  "sample": [
+    {
+      "symbol": "059090",
+      "http": 200,
+      "actual": "059090",
+      "sha256": "81d47c88f47218b9b2c91bf8fce0c8fee4ab9e351f2402db970f15f1516f9f48",
+      "n": 1250,
+      "first": "20211111|13300|13650|13250|13600|163156",
+      "last": "20261218|25050|25450|23600|24600|536054"
+    },
+    {
+      "symbol": "005930",
+      "http": 200,
+      "actual": "005930",
+      "sha256": "cf9dfc07348a0fe2553d1ffbdf9a8e44cc1d425a39da7c43199b681bfd67e6fe",
+      "n": 1250,
+      "first": "20211111|69900|70000|69600|69900|11489122",
+      "last": "20261218|179000|180900|176600|179500|4776077"
+    },
+    {
+      "symbol": "000660",
+      "http": 200,
+      "actual": "000660",
+      "sha256": "e72e2964da53efb4e3fd5273bcbba276723638d94ec2c147cab19396cd25263d",
+      "n": 1250,
+      "first": "20211111|107500|108000|105500|107500|2731498",
+      "last": "20261218|1229000|1267000|1194000|1247000|1170015"
+    },
+    {
+      "symbol": "005380",
+      "http": 200,
+      "actual": "005380",
+      "sha256": "cf9a1998a5acc81f69add4295c173db915450a1307219ea2b03c10da424e5c5c",
+      "n": 1250,
+      "first": "20211111|205500|206500|203500|205000|710080",
+      "last": "20261218|269500|273500|263500|270000|149116"
+    },
+    {
+      "symbol": "069500",
+      "http": 200,
+      "actual": "069500",
+      "sha256": "1f5d1e291878a650c28bc6aa48569f382b66a15777d710df932f7660fd5ecd16",
+      "n": 1250,
+      "first": "20211111|34837|35068|34746|35068|4486954",
+      "last": "20261218|80210|81695|79650|81020|6716269"
+    },
+    {
+      "symbol": "122630",
+      "http": 200,
+      "actual": "122630",
+      "sha256": "baade4840c545733b2aaa489aefaeb24be8cff63617471acb3d4e1f0f908ec6f",
+      "n": 1250,
+      "first": "20211111|22355|22645|22235|22645|14301496",
+      "last": "20261218|53695|55630|52840|54750|9579278"
+    },
+    {
+      "symbol": "114800",
+      "http": 200,
+      "actual": "114800",
+      "sha256": "97c642b4bff330b54ed257ed8016f406db03a590cb2a71698294d05882025af2",
+      "n": 1250,
+      "first": "20211111|4170|4180|4140|4140|27085282",
+      "last": "20261218|1284|1292|1258|1269|417846460"
+    },
+    {
+      "symbol": "KOSPI",
+      "http": 200,
+      "actual": "KOSPI",
+      "sha256": "9db9b427b3ea5727857e6abeabb3606e73150c457edc90c2ae70f13eef320160",
+      "n": 1250,
+      "first": "20211111|2911.41|2925.19|2903.72|2924.92|572859",
+      "last": "20261218|5145.57|5236.44|5125.33|5198.4|66993"
+    }
+  ],
+  "products": {
+    "114800": "inverse_etf",
+    "122630": "leveraged_etf",
+    "059090": "stock",
+    "005930": "stock",
+    "000660": "stock",
+    "005380": "stock",
+    "069500": "etf",
+    "KOSPI": "index"
+  },
+  "issuer_links": [
+    "https://www.samsungfund.com/etf/product/view.do?id=2ETF01",
+    "https://m.samsungfund.com/sheet/20261104/2ETF25_20261031.pdf",
+    "https://m.samsungfund.com/sheet/20261104/2ETF20_20261031.pdf"
+  ],
+  "method_limits": "Current surviving convenience sample; domestic only, no historical constituent/survivor correction, unverified full trading calendars/provider adjustment/corporate actions, no real fills/ticks. Fixed held-out evaluation from 2024-01-01, no fitting or tuning; 65 past bars, signal at close, wait H next sessions to reach first level then hold H sessions from fill (inclusive). Nonoverlapping blocks 2H sessions. Cost 50bp round trip + 10bp each side, charged 35bp each; gate RR uses module's 50bp. Fill requires range high>=upper>=low; actual interval intersection tracked separately. Same-day stop assumed adverse first; target only next session onward; gap-through stop exits min(open,stop). Only first zone and first target, no second-zone sizing/add-on. No actual published judgment applied, this is isolated observation-price mechanics not recommendation performance. Candidate unavailable = uninvested cash. All eligible opportunities exclude any invalid positive OHLCV or >35% return in 65+2H window; future-based exclusion may bias results. Report cohort-end drawdown of equal weight average opportunity returns across five instruments by date, not daily equity or true maximum intratrade drawdown. KOSPI next open through Hth session close proxy with same 70bp assumed costs; not an executable index trade. No statistical performance superiority or promotion.",
+  "metrics": {
+    "3": {
+      "n": 600,
+      "excluded": 0,
+      "old": {
+        "plan": 600,
+        "reach": 230,
+        "fill": 230,
+        "reachGivenPlan": 0.38333333333333336,
+        "meanAll": -0.0008761503132494731,
+        "meanFill": -0.002285609512824713,
+        "winFill": 0.41304347826086957,
+        "meanRR": 1.7887628702469434,
+        "meanDistance": 0.04791228047469522,
+        "meanMAE": -0.03714482912424753,
+        "mdd": -0.18301661645145129,
+        "compound": -0.11938879104135902,
+        "chase": 0
+      },
+      "new": {
+        "plan": 92,
+        "reach": 37,
+        "fill": 32,
+        "reachGivenPlan": 0.40217391304347827,
+        "meanAll": -0.000300924787287305,
+        "meanFill": -0.0056423397616369685,
+        "winFill": 0.34375,
+        "meanRR": 2.0712210443824297,
+        "meanDistance": 0.019831195908694862,
+        "meanMAE": -0.029913231285007284,
+        "mdd": -0.0744381150602923,
+        "compound": -0.03676185078977279,
+        "chase": 0
+      },
+      "reg": {
+        "저항 돌파": 61,
+        "횡보·박스권": 172,
+        "상승 후 눌림목": 88,
+        "안정 상승": 75,
+        "고변동": 65,
+        "하락 추세": 124,
+        "단기 급등": 15
+      },
+      "mi": [
+        120,
+        47,
+        8,
+        2
+      ]
+    },
+    "10": {
+      "n": 180,
+      "excluded": 0,
+      "old": {
+        "plan": 180,
+        "reach": 110,
+        "fill": 110,
+        "reachGivenPlan": 0.6111111111111112,
+        "meanAll": -0.0037328172879854903,
+        "meanFill": -0.006108246471248985,
+        "winFill": 0.43636363636363634,
+        "meanRR": 1.733710596466788,
+        "meanDistance": 0.04674030716915421,
+        "meanMAE": -0.06651007232376835,
+        "mdd": -0.21725554002601621,
+        "compound": -0.15639145652821052,
+        "chase": 0
+      },
+      "new": {
+        "plan": 17,
+        "reach": 9,
+        "fill": 9,
+        "reachGivenPlan": 0.5294117647058824,
+        "meanAll": -0.0003935193584457455,
+        "meanFill": -0.00787038716891491,
+        "winFill": 0.3333333333333333,
+        "meanRR": 2.034837903036915,
+        "meanDistance": 0.023878333723487508,
+        "meanMAE": -0.06336005724675646,
+        "mdd": -0.04677257057472228,
+        "compound": -0.015314387319251166,
+        "chase": 0
+      },
+      "reg": {
+        "저항 돌파": 20,
+        "상승 후 눌림목": 29,
+        "안정 상승": 22,
+        "횡보·박스권": 53,
+        "고변동": 21,
+        "하락 추세": 34,
+        "단기 급등": 1
+      },
+      "mi": [
+        36,
+        23,
+        0,
+        0
+      ]
+    },
+    "60": {
+      "n": 30,
+      "excluded": 0,
+      "old": {
+        "plan": 30,
+        "reach": 21,
+        "fill": 21,
+        "reachGivenPlan": 0.7,
+        "meanAll": -0.019230782840744885,
+        "meanFill": -0.027472546915349838,
+        "winFill": 0.38095238095238093,
+        "meanRR": 1.3146414515469622,
+        "meanDistance": 0.04485079436878599,
+        "meanMAE": -0.08448940716544676,
+        "mdd": -0.14156922276596207,
+        "compound": -0.12207686672065632,
+        "chase": 0
+      },
+      "new": {
+        "plan": 1,
+        "reach": 1,
+        "fill": 1,
+        "reachGivenPlan": 1,
+        "meanAll": 0.0039866886452307885,
+        "meanFill": 0.11960065935692366,
+        "winFill": 1,
+        "meanRR": 1.8308588862524373,
+        "meanDistance": 0.039686186974789935,
+        "meanMAE": -0.027585028200307615,
+        "mdd": 0,
+        "compound": 0.023920131871384642,
+        "chase": 0
+      },
+      "reg": {
+        "저항 돌파": 4,
+        "고변동": 6,
+        "횡보·박스권": 6,
+        "안정 상승": 9,
+        "하락 추세": 2,
+        "상승 후 눌림목": 3
+      },
+      "mi": [
+        6,
+        6,
+        0,
+        0
+      ]
+    }
+  },
+  "index_proxy_mean": {
+    "3": -0.006306119439319142,
+    "10": -0.00010070006002503728,
+    "60": 0.04917246455138304
+  },
+  "decision": "Keep ADAPTIVE_RESEARCH_ENABLED=False; additional independent broad and point-in-time OOS, real adjusted/unadjusted parity, daily mark-to-market, actual judgment/path and costs required."
+}
