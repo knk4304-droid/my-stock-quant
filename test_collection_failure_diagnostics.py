@@ -38,6 +38,18 @@ class ScannerRecovery(unittest.TestCase):
         state=record_attempts(state,cat,second.ticker,'2026-12-17T12:01:00Z',run_id='run1')
         self.assertTrue(choose(cat,pd.DataFrame(),state,6,run_id='run1')[0].empty)
 
+    def test_real_calendar_ignores_dec18_partial_korean_session(self):
+        from qp_current_gate_r60 import completed_bars, has_current_price
+        now=pd.Timestamp('2026-12-18T00:05:00Z')
+        history=pd.DataFrame({'Close':[100.0,110.0]},index=pd.DatetimeIndex(
+            ['2026-12-17T09:00:00+09:00','2026-12-18T09:00:00+09:00']))
+        completed=completed_bars(history,'005930.KS',now)
+        self.assertEqual(len(completed),1)
+        self.assertEqual(completed.Close.iloc[-1],100.0)
+        self.assertTrue(has_current_price('005930.KS','2026-12-17',now))
+        self.assertFalse(has_current_price('005930.KS','2026-12-18',now))
+        self.assertTrue(has_current_price('AAPL','2026-12-17',now))
+
     def test_market_metrics_deferred_not_failure(self):
         cat=catalog()
         result=batch.market_receipt_rates(cat,['AAA','BBB','005930.KS'],
