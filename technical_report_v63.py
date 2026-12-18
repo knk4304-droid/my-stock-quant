@@ -43,7 +43,7 @@ def analyze_history(frame, currency='KRW'):
             '기준가 대비 손절 거리(%)':round((close-stop)/close*100,2)}
 
 
-def get_technical_report(ticker, *, completed_at=None):
+def get_technical_report(ticker, *, completed_at=None, adaptive_product_type=None):
     try:
         import yfinance as yf
         for symbol in [ticker]+([ticker[:-3]+('.KQ' if ticker.endswith('.KS') else '.KS')] if ticker.endswith(('.KS','.KQ')) else []):
@@ -55,6 +55,18 @@ def get_technical_report(ticker, *, completed_at=None):
                 report=analyze_history(data,'KRW' if symbol.endswith(('.KS','.KQ')) else 'USD')
                 report['조회 티커']=symbol
                 report['데이터 공급원']='Yahoo Finance · 일별 OHLCV (지연 가능)'
+                # Opt-in only for isolated research; production caller leaves this argument absent.
+                if adaptive_product_type is not None:
+                    from qp_adaptive_observation_r27 import PERIODS, research_plan, unavailable
+                    from qp_current_gate_r60 import latest_completed_session
+                    if completed_at is None or symbol!=ticker:
+                        report['적응형 관찰 연구']={p:unavailable('완료 거래일 또는 동일 종목 미확인',product_type=adaptive_product_type) for p in PERIODS}
+                    else:
+                        expected=latest_completed_session(ticker, completed_at)
+                        if expected is None:
+                            report['적응형 관찰 연구']={p:unavailable('최근 확정 거래일 미확인',product_type=adaptive_product_type) for p in PERIODS}
+                        else:
+                            report['적응형 관찰 연구']={p:research_plan(data,p,product_type=adaptive_product_type,expected_session=expected) for p in PERIODS}
                 return report
             except (ValueError,KeyError,TypeError,IndexError):
                 continue
