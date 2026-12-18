@@ -258,6 +258,9 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
              now-previous[3]>pd.Timedelta(minutes=5))
     # Initial load, browser reload, explicit search and expired results all trigger a new fetch.
     if submitted or expired:
+        # A new recommendation generation must not reuse the previous detail/returns cache.
+        refresh_token=now.isoformat()
+        st.session_state['qp_market_refresh_token']=refresh_token
         st.session_state.pop('qp_live_candidates',None)
         try:
             catalog = pd.read_csv(DATA/'catalog.csv', dtype=str)
