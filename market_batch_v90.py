@@ -59,7 +59,14 @@ def kr_etf_listings():
         resp=requests.get('https://finance.naver.com/api/sise/etfItemList.nhn',
                           timeout=15, headers={'User-Agent':'Mozilla/5.0'})
         resp.raise_for_status()
-        items=resp.json()['result']['etfItemList']
+        # Live endpoint declares EUC-KR; decode strictly (no replacement characters).
+        try:
+            payload=json.loads(resp.content.decode('utf-8-sig'))
+        except UnicodeDecodeError:
+            payload=json.loads(resp.content.decode('cp949'))
+        if payload.get('resultCode')!='success':
+            raise ValueError('ETF listing did not report success')
+        items=payload['result']['etfItemList']
         if not isinstance(items,list):
             raise ValueError('invalid ETF listing payload')
         out=[]
@@ -70,7 +77,7 @@ def kr_etf_listings():
             name=item.get('itemname')
             if re.fullmatch(r'\d{6}',code) and isinstance(name,str) and name.strip():
                 out.append((code+'.KS',name.strip(),'KR ETF','ETF'))
-        print('KR ETF NAVER LISTINGS',len(out))
+        print('KR ETF NAVER LISTINGS',len(out),'unsupported_or_invalid',len(items)-len(out))
         return out
     except Exception as exc:
         print('KR ETF NAVER WARNING',type(exc).__name__)
