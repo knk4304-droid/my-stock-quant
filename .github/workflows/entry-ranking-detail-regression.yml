@@ -1,0 +1,19 @@
+name: Recommendation entry and detail regression
+on:
+  pull_request:
+    paths: ['qp_rank_r26.py', 'qp_home_r12.py', 'test_entry_ranking_detail_consistency.py', '.github/workflows/entry-ranking-detail-regression.yml']
+  push:
+    branches: ['fix/entry-ranking-detail-consistency']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy pandas
+      - run: python -m unittest test_entry_ranking_detail_consistency
+      - run: python -m py_compile qp_home_r12.py qp_rank_r26.py
