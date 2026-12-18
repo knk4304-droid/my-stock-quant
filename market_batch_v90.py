@@ -1,7 +1,7 @@
 """Independent scheduled market scanner. Scores are technical heuristics, not probabilities."""
 from __future__ import annotations
 import io, json, os, re
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -11,6 +11,8 @@ import yfinance as yf
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / 'market_scan_data'
 COLS = ['ticker','name','market','asset_type']
+QUOTE_WAVE_SIZE = 3
+QUOTE_RATE_COOLDOWN = timedelta(minutes=15)
 
 # Minimal verified Korean-listed ETF seed universe. The scheduled scanner
 # expands this list when pykrx becomes available; seeds are not scan results.
@@ -186,7 +188,7 @@ def technical_score(history):
     return {**features(history),'continuous_score_challenger':round(continuous,4),'close':round(last,4),'score':round(score,2),'return_5d_pct':round(ret5*100,2),'return_20d_pct':round(ret20*100,2),'volatility_annual':round(vol,4),'asof_price':str(close.index[-1].date())}
 
 def scan_one(ticker, *, completed_at=None):
-    h=yf.Ticker(ticker).history(period='6mo',interval='1d',timeout=10,auto_adjust=True)
+    h=yf.Ticker(ticker).history(period='6mo',interval='1d',timeout=10,auto_adjust=True,raise_errors=True)
     if completed_at is not None and not h.empty:
         from qp_current_gate_r60 import completed_bars
         h = completed_bars(h, ticker, completed_at)
@@ -194,13 +196,13 @@ def scan_one(ticker, *, completed_at=None):
 
 def failure_category(reason):
     reason=reason.lower()
-    if 'ratelimit' in reason or 'too many requests' in reason or '429' in reason:
+    if 'ratelimit' in reason or 'too many requests' in reason or re.search(r'\b429\b', reason):
         return 'rate_limit'
     if reason == 'latest completed session missing':
         return 'stale_session'
-    if reason == 'insufficient price history':
+    if reason == 'insufficient price history' or reason.startswith('yfpricesmissingerror:'):
         return 'history_unavailable'
-    if any(x in reason for x in ('timeout','connection','http','403','401')):
+    if any(x in reason for x in ('timeout','connection','dns','resolve host','name resolution','proxy','ssl','curl','http','403','401')):
         return 'provider_error'
     return 'unknown_error'
 
@@ -221,6 +223,14 @@ def run(batch_size=250):
     DATA.mkdir(exist_ok=True)
     results_path=DATA/'scores.csv'; state_path=DATA/'state.json'
     state=json.loads(state_path.read_text()) if state_path.exists() else {}
+    scan_at=pd.Timestamp.now(tz='UTC')
+    cooldown_until=pd.to_datetime(state.get('quote_cooldown_until_utc'),utc=True,errors='coerce')
+    if pd.notna(cooldown_until) and scan_at<cooldown_until:
+        # Keep the last actual receipt file and scan time intact, not a new failure batch.
+        skipped={'cooldown_active':True,'rate_limited':True,'attempted':0,
+                 'quote_cooldown_until_utc':cooldown_until.isoformat()}
+        print(json.dumps(skipped,ensure_ascii=False))
+        return skipped
     github_run=os.getenv('GITHUB_RUN_ID')
     run_id=f"{github_run}:{os.getenv('GITHUB_RUN_ATTEMPT','1')}" if github_run else None
     same_run=bool(run_id and state.get('scan_run_id')==run_id)
@@ -249,14 +259,13 @@ def run(batch_size=250):
     from qp_current_gate_r60 import has_current_price
 
     records=[]; failures=[]
-    scan_at = pd.Timestamp.now(tz='UTC')
     rate_limited=False
     attempted=0
     attempted_tickers=[]
     # Small waves avoid queuing hundreds of requests after a provider rejection.
     with ThreadPoolExecutor(max_workers=3) as pool:
-        for start in range(0,len(chosen),6):
-            chunk=chosen.iloc[start:start+6]
+        for start in range(0,len(chosen),QUOTE_WAVE_SIZE):
+            chunk=chosen.iloc[start:start+QUOTE_WAVE_SIZE]
             attempted+=len(chunk)
             attempted_tickers.extend(chunk.ticker.astype(str))
             futures={pool.submit(scan_one, r.ticker, completed_at=scan_at):r for r in chunk.itertuples(index=False)}
@@ -270,7 +279,7 @@ def run(batch_size=250):
                         reason = 'latest completed session missing' if result else 'insufficient price history'
                         failures.append({'ticker': r.ticker, 'market':r.market, 'reason': reason})
                 except Exception as exc: failures.append({'ticker':r.ticker,'market':r.market,'reason':f'{type(exc).__name__}: {str(exc)[:90]}'})
-            if any('ratelimit' in f['reason'].lower() or 'too many requests' in f['reason'].lower() or '429' in f['reason'] for f in failures):
+            if any(failure_category(f['reason'])=='rate_limit' for f in failures):
                 rate_limited=True
                 break
     if rate_limited:
@@ -304,6 +313,8 @@ def run(batch_size=250):
     for failure in failures:
         failure['category']=failure_category(failure['reason'])
     state['failure_categories']=dict(Counter(f['category'] for f in failures))
+    if rate_limited:
+        state['quote_cooldown_until_utc']=(datetime.now(timezone.utc)+QUOTE_RATE_COOLDOWN).isoformat()
     state['market_receipt_rates']=market_receipt_rates(chosen,attempted_tickers,records)
     state['failures_by_market']={m:dict(Counter(f['category'] for f in failures if f['market']==m)) for m in sorted({f['market'] for f in failures})}
     state_path.write_text(json.dumps(state,ensure_ascii=False,indent=2))

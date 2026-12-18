@@ -114,6 +114,36 @@ class ScannerRecovery(unittest.TestCase):
             self.assertEqual([x.kwargs['refresh'] for x in loader.call_args_list],[True,False,False])
 
 
+    def test_rate_limit_stops_next_wave_and_persists_cooldown(self):
+        import os, tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as tmp, patch.object(batch,'DATA',Path(tmp)):
+            with patch.object(batch,'load_catalog',return_value=catalog()) as load:
+                with patch.object(batch,'scan_one',side_effect=RuntimeError('HTTP 429')) as scan:
+                    with patch.dict(os.environ,{'GITHUB_RUN_ID':'rate-test','GITHUB_RUN_ATTEMPT':'1'}):
+                        first=batch.run(6)
+                        before=(Path(tmp)/'state.json').read_bytes()
+                        second=batch.run(6)
+            self.assertTrue(first['rate_limited'])
+            self.assertEqual((first['attempted'],first['failed'],first['deferred']),(3,3,3))
+            self.assertEqual(first['failure_categories'],{'rate_limit':3})
+            self.assertTrue(second['cooldown_active'])
+            self.assertEqual(second['attempted'],0)
+            self.assertEqual(scan.call_count,3)
+            self.assertEqual(load.call_count,1)
+            self.assertEqual((Path(tmp)/'state.json').read_bytes(),before)
+
+    def test_provider_error_not_hidden_as_missing_history(self):
+        feed=Mock()
+        feed.history.side_effect=RuntimeError('Could not resolve host query2.finance.yahoo.com')
+        with patch.object(batch.yf,'Ticker',return_value=feed):
+            with self.assertRaisesRegex(RuntimeError,'resolve host'):
+                batch.scan_one('AAA')
+        self.assertTrue(feed.history.call_args.kwargs['raise_errors'])
+        self.assertEqual(batch.failure_category('RuntimeError: Could not resolve host'),'provider_error')
+        self.assertEqual(batch.failure_category('YFPricesMissingError: no price data'),'history_unavailable')
+
+
 class FailureTests(unittest.TestCase):
     def test_categories(self):
         for reason, expected in [('YFRateLimitError','rate_limit'),('HTTP 429','rate_limit'),('latest completed session missing','stale_session'),('insufficient price history','history_unavailable'),('TimeoutError','provider_error'),('HTTP 403','provider_error'),('ValueError','unknown_error')]:
