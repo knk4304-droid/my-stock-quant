@@ -49,17 +49,18 @@ class ScannerRecovery(unittest.TestCase):
 
     def test_etf_listing_only_valid_symbols_and_names(self):
         response=Mock()
-        response.json.return_value={'result':{'etfItemList':[
-            {'itemcode':'123456','itemname':'ETF valid'},
+        import json
+        response.content=json.dumps({'resultCode':'success','result':{'etfItemList':[
+            {'itemcode':'123456','itemname':'국내 ETF'},
             {'itemcode':'654321','itemname':'ETF overseas'},
             {'itemcode':'1','itemname':'Bad'},
             {'itemcode':'333333','itemname':None},
-            {'itemcode':'999999','itemname':'   '}]}}
+            {'itemcode':'999999','itemname':'   '}]}},ensure_ascii=False).encode('cp949')
         with patch.object(batch.requests,'get',return_value=response) as getter:
             self.assertEqual(batch.kr_etf_listings(),
-                [('123456.KS','ETF valid','KR ETF','ETF'),('654321.KS','ETF overseas','KR ETF','ETF')])
+                [('123456.KS','국내 ETF','KR ETF','ETF'),('654321.KS','ETF overseas','KR ETF','ETF')])
             self.assertEqual(getter.call_args.kwargs['timeout'],15)
-        response.json.return_value={'result':{'etfItemList':{}}}
+        response.content=b'{"resultCode":"success","result":{"etfItemList":{}}}'
         with patch.object(batch.requests,'get',return_value=response):
             self.assertEqual(batch.kr_etf_listings(),[])
 
