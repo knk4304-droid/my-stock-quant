@@ -423,6 +423,17 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
         item=top.loc[top.ticker.astype(str)==selected].iloc[0]
         ticker=str(item['ticker']); name=str(item['name'])
         st.subheader(f'📌 {name} · 매매 전략 및 상세 분석')
+        selected_row=table.loc[item.name]
+        st.markdown('**선택한 추천 결과 (동일 평가 기록)**')
+        st.write(f"{selected_row['가격 기준일']} · 수정주가 {selected_row['검증 일봉 가격']:,.4f} {selected_row['통화']} · 추천점수 {selected_row['추천점수']} · 기술점수 {selected_row['기술점수']} · 매수판단 {selected_row['매수판단']}")
+        st.caption('판정 근거: '+(item['entry_reason'] if selected_row['매수판단']!='재검증 필요' else '미확인'))
+        if selected_row['매수판단'] in ('매수보류','재검증 필요'):
+            st.warning('추천 기준상 '+str(selected_row['매수판단'])+'입니다. 아래 별도 기술평가의 긍정적 의견은 이 판정을 해제하지 않습니다.')
+        for label,key in [('추천 판단 손절 거리(%)','entry_risk_pct'),('추천 판단 손익비','entry_rr')]:
+            value=pd.to_numeric(item.get(key),errors='coerce')
+            if pd.notna(value) and float('-inf')<value<float('inf'):
+                st.caption(f'{label}: {value:.2f}')
+        st.caption('추천 기록에는 절대 목표가·손절가가 저장되지 않습니다. 아래 값은 별도 기술평가로 계산한 관찰용 참고값입니다.')
         if research_mode:
             from qp_rank_r26 import challenger_components
             st.caption('개선 모델 평가 근거 · 연구용')
@@ -434,8 +445,6 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
             st.warning(detail_alignment(item,report)[1])
         else:
             _, alignment_message=detail_alignment(item,report)
-            st.caption(f"추천 평가 기준: 수정주가 · 추세/수익률/변동성 점수 {item.get('score','미확인')} · 매수판단 {table.loc[item.name,'매수판단']}")
-            st.caption('판정 근거: '+(item['entry_reason'] if table.loc[item.name,'매수판단']!='재검증 필요' else '미확인'))
             st.info(alignment_message)
             st.caption('아래 상세는 비수정 일봉의 별도 100점 기술평가 및 관찰 가격입니다. 추천점수·매수판단과 점수식·진입 조건이 다르므로 동일 판정으로 해석하지 마세요.')
             asof=report.get('기준일','미확인')
@@ -447,7 +456,7 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
                 age=pd.Timestamp.now(tz='Asia/Seoul').date()-pd.Timestamp(asof).date()
                 if age.days>4: st.warning('마지막 확정 일봉이 4일 이상 지났습니다. 휴장·거래 정지·공급원 지연 여부를 확인하기 전에는 신규 매수를 보류하세요.')
             except (ValueError,TypeError): st.warning('가격 기준일을 확인할 수 없습니다. 신규 매수를 보류하세요.')
-            st.markdown(f"**현재 판단:** {report.get('종합 의견','판단 보류')} · **기술 점수:** {report.get('종합 점수(100)','미확인')}/100")
+            st.markdown(f"**별도 기술평가 의견:** {report.get('종합 의견','판단 보류')} · **별도 기술 점수:** {report.get('종합 점수(100)','미확인')}/100")
             def fmt(key):
                 try: return f"{float(report[key]):,.2f}"
                 except (ValueError,TypeError,KeyError): return '미확인'
