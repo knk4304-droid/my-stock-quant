@@ -35,6 +35,8 @@ def clean_catalog(frame):
     return f.drop_duplicates('ticker',keep='last').reset_index(drop=True)
 
 def us_listings():
+    from collections import Counter
+    from qp_us_listing_identity import directory_identity
     out=[]
     sources=[('https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqlisted.txt','NASDAQ','Security Name','ETF'),('https://www.nasdaqtrader.com/dynamic/SymDir/otherlisted.txt','NYSE/OTHER','Security Name','ETF')]
     for url, market, name_col, etf_col in sources:
@@ -44,14 +46,31 @@ def us_listings():
             symbol='Symbol' if 'Symbol' in f else 'ACT Symbol'
             if symbol not in f: continue
             f=f[~f[symbol].fillna('').str.contains('File Creation Time',case=False)]
-            if 'Test Issue' in f: f=f[f['Test Issue'].eq('N')]
+            # No implicit ETF/test-issue defaults, and no blind punctuation conversion.
+            rejected=Counter()
+            identities={}
+            conflicts=set()
             for _,r in f.iterrows():
-                ticker=str(r.get(symbol,'')).replace('$','-').replace('/','-').strip()
-                if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9.\-]{0,19}',ticker): continue
-                etf=str(r.get(etf_col,'N')).upper()=='Y'
-                out.append((ticker,str(r.get(name_col,ticker)),market,'ETF' if etf else 'STOCK'))
+                name=r.get(name_col)
+                if not isinstance(name,str) or not name.strip():
+                    rejected['missing_security_name']+=1
+                    continue
+                identity,reason=directory_identity(r.get(symbol,''),name,r.get(etf_col),r.get('Test Issue'))
+                if identity is None:
+                    rejected[reason]+=1
+                    continue
+                ticker,asset_type=identity
+                value=(ticker,name,market,asset_type)
+                if ticker in identities and identities[ticker]!=value:
+                    conflicts.add(ticker)
+                identities[ticker]=value
+            out.extend(row for ticker,row in identities.items() if ticker not in conflicts)
+            rejected['ambiguous_directory_identity']+=len(conflicts)
+            print('US LIST IDENTITY',market,dict(rejected))
         except Exception as exc: print('US LIST WARNING',market,type(exc).__name__,str(exc)[:100])
-    return pd.DataFrame(out,columns=COLS)
+    # Avoid treating one normalized key assigned to two different issues as either.
+    frame=pd.DataFrame(out,columns=COLS).drop_duplicates()
+    return frame.loc[~frame.ticker.duplicated(keep=False)].reset_index(drop=True)
 
 def kr_etf_listings():
     """Independent listing-only fallback using FinanceDataReader's documented Naver schema.
