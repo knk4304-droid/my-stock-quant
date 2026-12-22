@@ -87,6 +87,54 @@ class ScannerRecovery(unittest.TestCase):
         self.assertIn('123456.KS',set(result.ticker))
         self.assertIn('069500.KS',set(result.ticker))
 
+    def test_partial_kr_stock_listing_and_etf_recover_independently(self):
+        import sys, types
+        from datetime import date
+        stock=Mock()
+        stock.get_market_ticker_list.side_effect=lambda day, market: ['005930'] if market=='KOSPI' else []
+        stock.get_market_ticker_name.return_value='Samsung'
+        stock.get_etf_ticker_list.side_effect=RuntimeError('auth unavailable')
+        fdr=Mock()
+        fdr.StockListing.side_effect=lambda kind: (
+            pd.DataFrame({'Code':['000660','123456','666666'], 'Market':['KOSPI','KOSDAQ','KONEX'],
+                          'Name':['not needed','Kosdaq company','not supported']})
+            if kind=='KRX' else pd.DataFrame({'Symbol':['012345','234567','bad','777777'],
+                                             'Name':['ETF','Other ETF','bad',None]}))
+        with patch.dict(sys.modules, {'pykrx':types.SimpleNamespace(stock=stock),'FinanceDataReader':fdr}):
+            with patch('qp_current_gate_r60.latest_completed_session', return_value=date(2026,12,21)), patch.object(batch,'kr_etf_listings',return_value=[]):
+                result=batch.kr_listings().set_index('ticker')
+        self.assertIn('005930.KS',result.index)
+        self.assertEqual(result.at['123456.KQ','market'],'KOSDAQ')
+        self.assertEqual(result.at['012345.KS','asset_type'],'ETF')
+        self.assertNotIn('000660.KS',result.index)
+        self.assertNotIn('777777.KS',result.index)
+        self.assertEqual(stock.get_market_ticker_list.call_count,2)
+        self.assertEqual([c.args[0] for c in fdr.StockListing.call_args_list],['KRX','ETF/KR'])
+
+    def test_explicit_date_window_and_adjusted_price_convention(self):
+        feed=Mock()
+        feed.history.return_value=pd.DataFrame()
+        with patch.object(batch.yf,'Ticker',return_value=feed):
+            self.assertIsNone(batch.scan_one('AAA',completed_at='2026-12-21T22:00:00Z'))
+        args=feed.history.call_args.kwargs
+        self.assertEqual(args['end'],'2026-12-22')
+        self.assertEqual((pd.Timestamp(args['end'])-pd.Timestamp(args['start'])).days,190)
+        self.assertNotIn('period',args)
+        self.assertTrue(args['auto_adjust'])
+        self.assertTrue(args['raise_errors'])
+
+    def test_pacing_between_waves_no_sleep_after_rate_limit(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as tmp, patch.object(batch,'DATA',Path(tmp)):
+            with patch.object(batch,'load_catalog',return_value=catalog()):
+                with patch.object(batch,'scan_one',side_effect=[None,None,None,RuntimeError('HTTP 429'),None,None]) as scan:
+                    with patch.object(batch.time,'sleep') as sleep:
+                        info=batch.run(6)
+        self.assertEqual(scan.call_count,6)
+        self.assertTrue(info['rate_limited'])
+        sleep.assert_called_once_with(batch.QUOTE_WAVE_PAUSE_SECONDS)
+
     def test_scan_entrypoint_writes_attempts_and_does_not_retry_same_run(self):
         import os, tempfile, json
         from pathlib import Path
@@ -152,3 +200,4 @@ class FailureTests(unittest.TestCase):
 
 if __name__=='__main__':
     unittest.main()
+

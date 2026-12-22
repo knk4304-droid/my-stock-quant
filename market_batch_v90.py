@@ -1,6 +1,6 @@
 """Independent scheduled market scanner. Scores are technical heuristics, not probabilities."""
 from __future__ import annotations
-import io, json, os, re
+import io, json, os, re, time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import numpy as np
@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parent
 DATA = ROOT / 'market_scan_data'
 COLS = ['ticker','name','market','asset_type']
 QUOTE_WAVE_SIZE = 3
+QUOTE_WAVE_PAUSE_SECONDS = 1.0
 QUOTE_RATE_COOLDOWN = timedelta(minutes=15)
 
 # Minimal verified Korean-listed ETF seed universe. The scheduled scanner
@@ -105,47 +106,82 @@ def kr_etf_listings():
         return []
 
 
+def kr_etf_fdr_listings():
+    """Listing-only recovery used by Stock Master; no investment eligibility inferred."""
+    try:
+        import FinanceDataReader as fdr
+        frame = fdr.StockListing('ETF/KR')
+        code_col = next((c for c in ('Symbol', 'Code', 'Ticker') if c in frame), None)
+        name_col = next((c for c in ('Name', 'ETFName', 'ETF Name') if c in frame), None)
+        if not code_col or not name_col:
+            raise ValueError('ETF/KR missing identity columns')
+        out = []
+        for code, name in zip(frame[code_col], frame[name_col]):
+            code = str(code).strip()
+            if re.fullmatch(r'[0-9]{1,6}', code) and isinstance(name, str) and name.strip():
+                out.append((code.zfill(6)+'.KS', name.strip(), 'KR ETF', 'ETF'))
+        print('KR ETF FDR LISTINGS', len(out))
+        return out
+    except Exception as exc:
+        print('KR ETF FDR WARNING', type(exc).__name__)
+        return []
+
+
 def kr_listings():
-    """Collect Korean listings with an independent fallback; never label unknown markets as KOSPI."""
-    out=[]
+    """Recover each market independently; one completed-session KRX lookup."""
+    out = []
     try:
         from pykrx import stock
-        # A market holiday/weekend can return no rows for the current day.
-        from datetime import timedelta
-        for offset in range(0, 8):
-            day=(datetime.now()-timedelta(days=offset)).strftime('%Y%m%d')
-            found=[]
-            for market,suffix in [('KOSPI','.KS'),('KOSDAQ','.KQ')]:
-                for t in stock.get_market_ticker_list(day,market=market):
-                    found.append((t+suffix,stock.get_market_ticker_name(t),market,'STOCK'))
-            for t in stock.get_etf_ticker_list(day):
-                found.append((t+'.KS',stock.get_etf_ticker_name(t),'KR ETF','ETF'))
-            if found:
-                out.extend(found)
-                break
+        from qp_current_gate_r60 import latest_completed_session
+        day = latest_completed_session('005930.KS').strftime('%Y%m%d')
     except Exception as exc:
-        print('KR PYKRX WARNING',type(exc).__name__,str(exc)[:150])
-    if not out:
+        print('KR PYKRX WARNING', type(exc).__name__)
+        stock = None
+    if stock is not None:
+        for market, suffix in [('KOSPI', '.KS'), ('KOSDAQ', '.KQ')]:
+            try:
+                rows = [(t+suffix, stock.get_market_ticker_name(t), market, 'STOCK')
+                        for t in stock.get_market_ticker_list(day, market=market)]
+                out.extend(row for row in rows if row[1])
+            except Exception as exc:
+                print('KR PYKRX WARNING', market, type(exc).__name__)
+        try:
+            rows = [(t+'.KS', stock.get_etf_ticker_name(t), 'KR ETF', 'ETF')
+                    for t in stock.get_etf_ticker_list(day)]
+            out.extend(row for row in rows if row[1])
+        except Exception as exc:
+            print('KR ETF PYKRX WARNING', type(exc).__name__)
+    missing = {'KOSPI', 'KOSDAQ'} - {row[2] for row in out}
+    if missing:
         try:
             import FinanceDataReader as fdr
-            f=fdr.StockListing('KRX')
-            for _,r in f.iterrows():
-                code=str(r.get('Code',r.get('Symbol',''))).strip().zfill(6)
-                market=str(r.get('Market','')).upper()
-                if not re.fullmatch(r'\d{6}',code) or market not in ('KOSPI','KOSDAQ','KONEX'): continue
-                if market=='KONEX': continue  # Yahoo suffix not reliably supported
-                out.append((code+('.KQ' if market=='KOSDAQ' else '.KS'),str(r.get('Name',code)),market,'STOCK'))
+            f = fdr.StockListing('KRX')
+            for _, r in f.iterrows():
+                code = str(r.get('Code', r.get('Symbol', ''))).strip()
+                market = str(r.get('Market', '')).strip().upper()
+                name = r.get('Name')
+                if not re.fullmatch(r'[0-9]{1,6}', code) or market not in missing:
+                    continue
+                if not isinstance(name, str) or not name.strip():
+                    continue
+                out.append((code.zfill(6)+('.KQ' if market=='KOSDAQ' else '.KS'),
+                            name.strip(), market, 'STOCK'))
         except Exception as exc:
-            print('KR FDR WARNING',type(exc).__name__,str(exc)[:150])
-    if not out:
-        print('KR LIST WARNING: no Korean stocks obtained; using Korean ETF seed candidates')
-    # This listing endpoint is independent of KRX authentication and the daily price feed.
+            print('KR FDR WARNING', type(exc).__name__)
     if not any(row[2]=='KR ETF' for row in out):
-        out.extend(kr_etf_listings())
-    # Keep known seeds only when the listing did not already identify them.
-    listed={row[0] for row in out if row[2]=='KR ETF' and row[3]=='ETF'}
+        # FDR has demonstrated listing receipt in Master; it is not a price feed.
+        etfs = kr_etf_listings()
+        if not etfs:
+            etfs = kr_etf_fdr_listings()
+        out.extend(etfs)
+    missing = {'KOSPI', 'KOSDAQ', 'KR ETF'} - {row[2] for row in out}
+    print('KR LIST MISSING BEFORE SEEDS', sorted(missing))
+    # Verified ETF-listing identity takes precedence over a stock-listing label.
+    etfs = [row for row in out if row[2]=='KR ETF' and row[3]=='ETF']
+    listed = {row[0] for row in etfs}
+    out = [row for row in out if row[2]!='KR ETF'] + etfs
     out.extend(row for row in KR_ETF_SEEDS if row[0] not in listed)
-    return clean_catalog(pd.DataFrame(out,columns=COLS))
+    return clean_catalog(pd.DataFrame(out, columns=COLS))
 
 
 def choose_balanced_batch(catalog, state, batch_size):
@@ -207,7 +243,13 @@ def technical_score(history):
     return {**features(history),'continuous_score_challenger':round(continuous,4),'close':round(last,4),'score':round(score,2),'return_5d_pct':round(ret5*100,2),'return_20d_pct':round(ret20*100,2),'volatility_annual':round(vol,4),'asof_price':str(close.index[-1].date())}
 
 def scan_one(ticker, *, completed_at=None):
-    h=yf.Ticker(ticker).history(period='6mo',interval='1d',timeout=10,auto_adjust=True,raise_errors=True)
+    # Explicit exclusive end avoids provider-specific period handling. Preserve
+    # Classic's adjusted-price convention; do not mix Master's raw-price bars.
+    instant = pd.to_datetime(completed_at, utc=True) if completed_at is not None else pd.Timestamp.now(tz='UTC')
+    end = instant.date() + timedelta(days=1)
+    start = end - timedelta(days=190)
+    h=yf.Ticker(ticker).history(start=start.isoformat(),end=end.isoformat(),interval='1d',
+                              timeout=10,auto_adjust=True,raise_errors=True)
     if completed_at is not None and not h.empty:
         from qp_current_gate_r60 import completed_bars
         h = completed_bars(h, ticker, completed_at)
@@ -301,6 +343,8 @@ def run(batch_size=250):
             if any(failure_category(f['reason'])=='rate_limit' for f in failures):
                 rate_limited=True
                 break
+            if start + QUOTE_WAVE_SIZE < len(chosen):
+                time.sleep(QUOTE_WAVE_PAUSE_SECONDS)
     if rate_limited:
         # Preserve rotation position so unattempted candidates are not skipped.
         next_cursors=state.get('market_cursors',{})
@@ -342,3 +386,4 @@ def run(batch_size=250):
     return state
 
 if __name__=='__main__': run(int(os.getenv('SCAN_BATCH_SIZE','250')))
+
