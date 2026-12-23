@@ -320,6 +320,8 @@ def scan_one(ticker, *, completed_at=None):
     start = end - timedelta(days=190)
     h=yf.Ticker(ticker).history(start=start.isoformat(),end=end.isoformat(),interval='1d',
                               timeout=10,auto_adjust=True,raise_errors=True)
+    if h is None or h.empty:
+        return None
     from qp_daily_integrity import validate_history
     h = validate_history(h, ticker, instant)
     result = technical_score(h)
