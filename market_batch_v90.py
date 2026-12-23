@@ -14,6 +14,9 @@ COLS = ['ticker','name','market','asset_type']
 QUOTE_WAVE_SIZE = 3
 QUOTE_WAVE_PAUSE_SECONDS = 1.0
 QUOTE_RATE_COOLDOWN = timedelta(minutes=15)
+# Recovery trigger only: not a declaration of complete market coverage. Master
+# observed 852 ETF listing rows; a tiny partial directory must not stop fallback.
+MIN_KR_ETF_DISCOVERY = 100
 
 # Minimal verified Korean-listed ETF seed universe. The scheduled scanner
 # expands this list when pykrx becomes available; seeds are not scan results.
@@ -73,6 +76,35 @@ def us_listings():
     frame=pd.DataFrame(out,columns=COLS).drop_duplicates()
     return frame.loc[~frame.ticker.duplicated(keep=False)].reset_index(drop=True)
 
+def kr_etf_identity(code, name, *, numeric_padding=False):
+    """Only provider-listed short identities; KRX also issues codes e.g. 0132D0."""
+    code = str(code).strip().upper()
+    if numeric_padding and re.fullmatch(r'[0-9]{1,6}', code):
+        code = code.zfill(6)
+    if not re.fullmatch(r'[0-9][0-9A-Z]{5}', code):
+        return None
+    if not isinstance(name, str) or not name.strip():
+        return None
+    return (code+'.KS', name.strip(), 'KR ETF', 'ETF')
+
+
+def merge_etf_listings(*sources):
+    """Keep a single identity per ticker; a risk exclusion wins over a renamed row."""
+    from qp_universe_r18 import LEVERAGE_NAME
+    merged = {}
+    for source in sources:
+        for row in source:
+            if row[2:] != ('KR ETF', 'ETF'):
+                continue
+            ticker, name = row[:2]
+            if not isinstance(ticker, str) or not isinstance(name, str) or not name.strip():
+                continue
+            old = merged.get(ticker)
+            if old is None or (LEVERAGE_NAME.search(name) and not LEVERAGE_NAME.search(old[1])):
+                merged[ticker] = row
+    return list(merged.values())
+
+
 def kr_etf_listings():
     """Independent listing-only fallback using FinanceDataReader's documented Naver schema.
     No quote, return, pension suitability, or buy eligibility is inferred here.
@@ -95,10 +127,9 @@ def kr_etf_listings():
         for item in items:
             if not isinstance(item,dict):
                 continue
-            code=str(item.get('itemcode','')).strip()
-            name=item.get('itemname')
-            if re.fullmatch(r'\d{6}',code) and isinstance(name,str) and name.strip():
-                out.append((code+'.KS',name.strip(),'KR ETF','ETF'))
+            row = kr_etf_identity(item.get('itemcode',''), item.get('itemname'))
+            if row is not None:
+                out.append(row)
         print('KR ETF NAVER LISTINGS',len(out),'unsupported_or_invalid',len(items)-len(out))
         return out
     except Exception as exc:
@@ -107,7 +138,7 @@ def kr_etf_listings():
 
 
 def kr_etf_fdr_listings():
-    """Listing-only recovery used by Stock Master; no investment eligibility inferred."""
+    """Listing-only schema adapter used by Master (also Naver upstream)."""
     try:
         import FinanceDataReader as fdr
         frame = fdr.StockListing('ETF/KR')
@@ -117,9 +148,9 @@ def kr_etf_fdr_listings():
             raise ValueError('ETF/KR missing identity columns')
         out = []
         for code, name in zip(frame[code_col], frame[name_col]):
-            code = str(code).strip()
-            if re.fullmatch(r'[0-9]{1,6}', code) and isinstance(name, str) and name.strip():
-                out.append((code.zfill(6)+'.KS', name.strip(), 'KR ETF', 'ETF'))
+            row = kr_etf_identity(code, name, numeric_padding=True)
+            if row is not None:
+                out.append(row)
         print('KR ETF FDR LISTINGS', len(out))
         return out
     except Exception as exc:
@@ -146,9 +177,9 @@ def kr_listings():
             except Exception as exc:
                 print('KR PYKRX WARNING', market, type(exc).__name__)
         try:
-            rows = [(t+'.KS', stock.get_etf_ticker_name(t), 'KR ETF', 'ETF')
+            rows = [kr_etf_identity(t, stock.get_etf_ticker_name(t))
                     for t in stock.get_etf_ticker_list(day)]
-            out.extend(row for row in rows if row[1])
+            out.extend(row for row in rows if row is not None)
         except Exception as exc:
             print('KR ETF PYKRX WARNING', type(exc).__name__)
     missing = {'KOSPI', 'KOSDAQ'} - {row[2] for row in out}
@@ -168,20 +199,44 @@ def kr_listings():
                             name.strip(), market, 'STOCK'))
         except Exception as exc:
             print('KR FDR WARNING', type(exc).__name__)
-    if not any(row[2]=='KR ETF' for row in out):
-        # FDR has demonstrated listing receipt in Master; it is not a price feed.
-        etfs = kr_etf_listings()
-        if not etfs:
-            etfs = kr_etf_fdr_listings()
-        out.extend(etfs)
-    missing = {'KOSPI', 'KOSDAQ', 'KR ETF'} - {row[2] for row in out}
-    print('KR LIST MISSING BEFORE SEEDS', sorted(missing))
-    # Verified ETF-listing identity takes precedence over a stock-listing label.
-    etfs = [row for row in out if row[2]=='KR ETF' and row[3]=='ETF']
-    listed = {row[0] for row in etfs}
-    out = [row for row in out if row[2]!='KR ETF'] + etfs
-    out.extend(row for row in KR_ETF_SEEDS if row[0] not in listed)
-    return clean_catalog(pd.DataFrame(out, columns=COLS))
+    primary = merge_etf_listings([row for row in out if row[2]=='KR ETF'])
+    sources = {'pykrx': len(primary), 'naver': None, 'fdr_naver_adapter': None}
+    etfs = primary
+    if len(etfs) < MIN_KR_ETF_DISCOVERY:
+        direct = merge_etf_listings(kr_etf_listings())
+        sources['naver'] = len(direct)
+        etfs = merge_etf_listings(etfs, direct)
+    if len(etfs) < MIN_KR_ETF_DISCOVERY:
+        adapter = merge_etf_listings(kr_etf_fdr_listings())
+        sources['fdr_naver_adapter'] = len(adapter)
+        etfs = merge_etf_listings(etfs, adapter)
+    # Candidate directory is distinct from successful quote history and pension eligibility.
+    from qp_universe_r18 import eligible, LEVERAGE_NAME
+    all_etfs = merge_etf_listings(etfs, KR_ETF_SEEDS)
+    named_inverse = sum('인버스' in row[1] or '곱버스' in row[1] or
+                        bool(re.search(r'\binverse\b', row[1], re.I)) for row in all_etfs)
+    named_leveraged = sum(bool(LEVERAGE_NAME.search(row[1])) and
+                          not ('인버스' in row[1] or '곱버스' in row[1] or
+                               re.search(r'\binverse\b', row[1], re.I)) for row in all_etfs)
+    etf_frame = pd.DataFrame(all_etfs, columns=COLS)
+    scan_etfs = eligible(etf_frame)
+    info = {'source_unique_counts': sources, 'listed_unique': len(etfs),
+            'partial_or_unavailable': len(etfs) < MIN_KR_ETF_DISCOVERY,
+            'fallback_trigger_count': MIN_KR_ETF_DISCOVERY,
+            'seed_added': len(all_etfs)-len(etfs),
+            'alphanumeric_listed': sum(not row[0].split('.')[0].isdigit() for row in etfs),
+            'named_inverse_including_double': named_inverse,
+            'named_leveraged_other': named_leveraged,
+            'no_explicit_leverage_or_inverse_name': len(all_etfs)-named_inverse-named_leveraged,
+            'excluded_by_current_risk_policy': len(etf_frame)-len(scan_etfs),
+            'eligible_for_quote_scan_only': len(scan_etfs),
+            'whole_market_verified': False, 'pension_eligibility_verified': False}
+    print('KR ETF LISTING DIAGNOSTICS', json.dumps(info, ensure_ascii=False))
+    # Verified ETF identity takes precedence over a generic stock-listing label.
+    out = [row for row in out if row[2]!='KR ETF'] + all_etfs
+    frame = clean_catalog(pd.DataFrame(out, columns=COLS))
+    frame.attrs['kr_etf_listing'] = info
+    return frame
 
 
 def choose_balanced_batch(catalog, state, batch_size):
@@ -214,9 +269,19 @@ def load_catalog(*, refresh=True):
     # A scheduled run invokes multiple batches. Refresh listings once per run,
     # not before each batch, while still recovering if the local catalog is absent.
     parts=[us_listings(),kr_listings()] if refresh or prior.empty else []
-    # preserve previously discovered symbols when a provider is temporarily unavailable
+    etf_info = parts[-1].attrs.get('kr_etf_listing') if parts else None
+    # Preserve prior ETF identities even when a reduced new list supplies a generic
+    # stock label for the same ticker. Fresh explicit ETF identities take priority.
+    prior_etfs = prior.loc[prior.market.eq('KR ETF') & prior.asset_type.eq('ETF')]
+    prior_etf_count = prior_etfs.ticker.nunique()
     for part in parts:
-        if not part.empty: prior=pd.concat([prior,part],ignore_index=True)
+        if not part.empty:
+            fresh_etfs = part.loc[part.market.eq('KR ETF') & part.asset_type.eq('ETF')]
+            prior_etfs = pd.concat([prior_etfs, fresh_etfs], ignore_index=True)
+            prior=pd.concat([prior,part],ignore_index=True)
+    combined = pd.DataFrame(merge_etf_listings(list(prior_etfs[COLS].itertuples(index=False, name=None))[::-1]), columns=COLS)
+    if not combined.empty:
+        prior=pd.concat([prior, combined], ignore_index=True)
     # Seeds also recover older catalogs created before Korean ETF support.
     verified_etfs=set(prior.loc[prior.market.eq('KR ETF') & prior.asset_type.eq('ETF'),'ticker'])
     missing_seeds=[row for row in KR_ETF_SEEDS if row[0] not in verified_etfs]
@@ -224,6 +289,13 @@ def load_catalog(*, refresh=True):
     from qp_universe_r18 import eligible
     catalog=eligible(clean_catalog(prior))
     if catalog.empty: raise RuntimeError('No catalog available: check market providers or seed catalog.csv')
+    blocked_etfs = set(combined.ticker) - set(eligible(combined).ticker)
+    catalog.attrs['kr_etf_risk_excluded_tickers'] = blocked_etfs
+    if etf_info is not None:
+        catalog.attrs['kr_etf_listing'] = {**etf_info,
+            'retained_catalog_candidates': int(catalog.market.eq('KR ETF').sum()),
+            'prior_catalog_candidates': prior_etf_count,
+            'smaller_than_prior_candidates': etf_info['eligible_for_quote_scan_only'] < prior_etf_count}
     catalog.to_csv(p,index=False,encoding='utf-8-sig')
     return catalog
 
@@ -284,6 +356,7 @@ def run(batch_size=250):
     DATA.mkdir(exist_ok=True)
     results_path=DATA/'scores.csv'; state_path=DATA/'state.json'
     state=json.loads(state_path.read_text()) if state_path.exists() else {}
+    previous_etf_info = state.get('kr_etf_listing')
     scan_at=pd.Timestamp.now(tz='UTC')
     cooldown_until=pd.to_datetime(state.get('quote_cooldown_until_utc'),utc=True,errors='coerce')
     if pd.notna(cooldown_until) and scan_at<cooldown_until:
@@ -299,12 +372,13 @@ def run(batch_size=250):
     existing=pd.read_csv(results_path,dtype={'ticker':str}) if results_path.exists() else pd.DataFrame()
     from qp_universe_r18 import eligible
     if not existing.empty:
-        excluded=existing.loc[~existing.ticker.isin(eligible(existing).ticker)]
+        allowed = set(eligible(existing).ticker) - catalog.attrs.get('kr_etf_risk_excluded_tickers', set())
+        excluded=existing.loc[~existing.ticker.isin(allowed)]
         if not excluded.empty:
             archive=DATA/'excluded_etp_history.csv'
             prev=pd.read_csv(archive,dtype={'ticker':str}) if archive.exists() else pd.DataFrame()
             pd.concat([prev,excluded],ignore_index=True).drop_duplicates('ticker',keep='last').to_csv(archive,index=False,encoding='utf-8-sig')
-        existing=eligible(existing)
+        existing=existing.loc[existing.ticker.isin(allowed)].copy()
     from qp_scan_rotation_r63 import choose
     from qp_universe_r18 import eligible
     # Retain past scores for audit, but never revisit or recommend excluded ETPs.
@@ -372,6 +446,9 @@ def run(batch_size=250):
     from qp_scan_rotation_r63 import record_attempts
     attempt_info=record_attempts(state,catalog,attempted_tickers,scan_at,run_id=run_id)
     state={'market_cursors':next_cursors,'catalog_by_market':{str(k):int(v) for k,v in catalog.market.value_counts().items()},'scanned_by_market':{str(k):int(v) for k,v in new.market.value_counts().items()} if records else {},'catalog_size':len(catalog),'attempted':attempted,'planned':attempted_total,'deferred':attempted_total-attempted,'rate_limited':rate_limited,'rotation_count':n,'revisit_count':int(selection_counts.get('기존 우수 후보',0)),'selection_groups':selection_counts,'succeeded':len(records),'failed':len(failures),'updated_utc':datetime.now(timezone.utc).isoformat(), 'freshness_policy':'oldest-attempt-balanced-r64',**attempt_info}
+    listing_info = catalog.attrs.get('kr_etf_listing') or previous_etf_info
+    if listing_info:
+        state['kr_etf_listing'] = listing_info
     from collections import Counter
     for failure in failures:
         failure['category']=failure_category(failure['reason'])
