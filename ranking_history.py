@@ -27,8 +27,8 @@ def record_snapshot(data_dir, *, now=None):
     fresh = scores.loc[age.between(0, 7)].copy()
     fresh['_scan_time'] = scan_times.loc[fresh.index]
     fresh = fresh.sort_values('_scan_time').drop_duplicates('ticker', keep='last')
-    from qp_discovery_r25 import valid_prices
-    fresh=valid_prices(fresh,now)
+    from qp_discovery_r25 import current_verified_prices
+    fresh=current_verified_prices(fresh,now)
     if fresh.empty:
         return False
     history_file = data_dir / 'ranking_snapshots.json'

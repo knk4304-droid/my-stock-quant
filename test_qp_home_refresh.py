@@ -24,7 +24,7 @@ def test_empty_saved_scores_refresh_catalog_and_never_reuse_failed_ranking(monke
         if fail:
             return None
         return {'close': 100, 'score': 80, 'return_5d_pct': 2, 'return_20d_pct': 4,
-                'volatility_annual': .15, 'asof_price': str(latest_completed_session(ticker, completed_at))}
+                'volatility_annual': .15, 'asof_price': str(latest_completed_session(ticker, completed_at)), 'session_history_verified': True}
 
     pd.DataFrame([('AAPL', 'Apple', 'NASDAQ', 'STOCK')],
                  columns=['ticker', 'name', 'market', 'asset_type']).to_csv(tmp_path/'catalog.csv', index=False)
@@ -66,7 +66,7 @@ def test_live_rate_limit_stops_new_requests_and_cooldown_survives_user_refresh(m
         calls.append(ticker)
         if len(calls)==1: raise RuntimeError('HTTP 429')
         return {'close':100,'score':80,'return_5d_pct':2,'return_20d_pct':4,
-                'volatility_annual':.15,'asof_price':str(latest_completed_session(ticker,completed_at))}
+                'volatility_annual':.15,'asof_price':str(latest_completed_session(ticker,completed_at)), 'session_history_verified':True}
     pd.DataFrame([(t,t,'NASDAQ','STOCK') for t in ['AAPL','NVDA','MSFT','GOOG','META','AMZN']],
                  columns=['ticker','name','market','asset_type']).to_csv(tmp_path/'catalog.csv',index=False)
     monkeypatch.setattr(yfinance,'Ticker',OfflineQuote)
@@ -98,7 +98,7 @@ def test_standalone_detail_rate_limit_starts_cooldown(monkeypatch,tmp_path):
             return pd.DataFrame()
     def scan_one(ticker,*,completed_at):
         return {'close':100,'score':80,'return_5d_pct':2,'return_20d_pct':4,
-                'volatility_annual':.15,'asof_price':str(latest_completed_session(ticker,completed_at))}
+                'volatility_annual':.15,'asof_price':str(latest_completed_session(ticker,completed_at)), 'session_history_verified':True}
     pd.DataFrame([('0132D0.KS','KoAct Kculture','KR ETF','ETF')],
                  columns=['ticker','name','market','asset_type']).to_csv(tmp_path/'catalog.csv',index=False)
     monkeypatch.setattr(yfinance,'Ticker',DetailLimitedQuote)

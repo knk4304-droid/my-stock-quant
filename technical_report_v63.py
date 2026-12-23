@@ -49,9 +49,8 @@ def get_technical_report(ticker, *, completed_at=None):
         for symbol in [ticker]+([ticker[:-3]+('.KQ' if ticker.endswith('.KS') else '.KS')] if ticker.endswith(('.KS','.KQ')) else []):
             try:
                 data=yf.Ticker(symbol).history(period='9mo',interval='1d',auto_adjust=False,timeout=12,raise_errors=True)
-                if completed_at is not None and not data.empty:
-                    from qp_current_gate_r60 import completed_bars
-                    data = completed_bars(data, symbol, completed_at)
+                from qp_daily_integrity import validate_history
+                data = validate_history(data, symbol, pd.Timestamp.now(tz='UTC') if completed_at is None else completed_at)
                 report=analyze_history(data,'KRW' if symbol.endswith(('.KS','.KQ')) else 'USD')
                 report['조회 티커']=symbol
                 report['데이터 공급원']='Yahoo Finance · 일별 OHLCV (지연 가능)'
@@ -59,7 +58,10 @@ def get_technical_report(ticker, *, completed_at=None):
             except Exception as exc:
                 # Do not probe an alternate ticker after the provider asks us to stop.
                 from qp_quote_limits import failure_category
-                if failure_category(f'{type(exc).__name__}: {exc}')=='rate_limit':
+                category=failure_category(f'{type(exc).__name__}: {exc}')
+                if category=='history_gap':
+                    return {'error':'완료 거래일 연속 가격·거래량 자료 누락 · 불완전한 상세지표를 표시하지 않습니다.', 'failure_category':category}
+                if category=='rate_limit':
                     return {'error':'시세 공급원 요청 제한(429) · 상세 조회 보류',
                             'failure_category':'rate_limit'}
                 continue

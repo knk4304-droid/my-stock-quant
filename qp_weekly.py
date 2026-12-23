@@ -25,8 +25,8 @@ def capture():
     history=load(); key=slot.isoformat()
     if any(s['slot']==key for s in history): return
     df=pd.read_csv(DATA/'scores.csv',dtype={'ticker':str}); times=pd.to_datetime(df.scanned_at_utc,utc=True,errors='coerce'); df=df.loc[(now-times).dt.total_seconds().between(0,604800)].copy(); df['_time']=times.loc[df.index]; df=df.sort_values('_time').drop_duplicates('ticker',keep='last')
-    from qp_discovery_r25 import valid_prices
-    df=valid_prices(df,now)
+    from qp_discovery_r25 import current_verified_prices
+    df=current_verified_prices(df,now)
     if df.empty: return
     from qp_home_r12 import current_top
     groups={}

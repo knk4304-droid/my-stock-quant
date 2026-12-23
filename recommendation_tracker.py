@@ -42,6 +42,8 @@ def update():
     recent=newest[newest.scanned_at_utc.ge(pd.Timestamp.now(tz='UTC')-pd.Timedelta(days=7))]
     # Do not create today's recommendations from stale price closes.
     recent=recent[recent.asof_price.ge((pd.Timestamp.now(tz='UTC')-pd.Timedelta(days=7)).tz_localize(None))]
+    from qp_discovery_r25 import current_verified_prices
+    recent=current_verified_prices(recent)
     path=DATA/'recommendation_history.csv'
     history=pd.read_csv(path,dtype={'ticker':str}) if path.exists() else pd.DataFrame(columns=COLS)
     for k in COLS:

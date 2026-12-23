@@ -80,7 +80,8 @@ def reusable_candidates(frame, now):
     for k in fields: d[k]=pd.to_numeric(d[k],errors='coerce')
     stamps=pd.to_datetime(d.scanned_at_utc,format='mixed',utc=True,errors='coerce')
     days=pd.to_datetime(d.asof_price,errors='coerce').dt.date
-    good=np.isfinite(d[fields]).all(axis=1)&d.score.between(0,100)&d.close.gt(0)&d.volatility_annual.ge(0)&stamps.le(now)
+    from qp_daily_integrity import verified_marker
+    good=np.isfinite(d[fields]).all(axis=1)&d.score.between(0,100)&d.close.gt(0)&d.volatility_annual.ge(0)&stamps.le(now)&verified_marker(d)
     from exchange_calendars import get_calendar
     for zone,calname,anchor in [('Asia/Seoul','XKRX','^KS11'),('America/New_York','XNYS','^GSPC')]:
         mask=d.ticker.map(exchange_zone).eq(zone)
@@ -140,18 +141,19 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
         if quote_on_cooldown(): return None, None
         try:
             bars = yf.Ticker(ticker).history(period='10d', interval='1d', auto_adjust=True, timeout=10, raise_errors=True)
-            closes = pd.to_numeric(bars.Close, errors='coerce').dropna().sort_index()
-            closes = closes[closes.gt(0) & closes.lt(float('inf'))]
-            completed = completed_bars(closes, ticker)
-            if len(completed) < 2 or not has_current_price(ticker, completed.index[-1]):
-                return None, None
-            today = pd.Timestamp.now(tz=exchange_zone(ticker)).date()
-            last = closes.index[-1].date()
-            if last == today:
-                prior = closes.iloc[-3:-1] if last == session else completed.iloc[-2:]
-                yesterday = 100 * (prior.iloc[-1] / prior.iloc[-2] - 1) if len(prior) == 2 else None
-                return 100 * (closes.iloc[-1] / closes.iloc[-2] - 1), yesterday
-            return None, 100 * (completed.iloc[-1] / completed.iloc[-2] - 1)
+            from qp_daily_integrity import validate_history,local_dates
+            instant=pd.Timestamp.now(tz='UTC')
+            completed=validate_history(bars,ticker,instant,minimum=3).Close
+            today=instant.tz_convert(exchange_zone(ticker)).date()
+            if completed.index[-1].date()==today:
+                return 100*(completed.iloc[-1]/completed.iloc[-2]-1),100*(completed.iloc[-2]/completed.iloc[-3]-1)
+            # Today's incomplete bar may be a provisional price, never a completed observation.
+            dates=local_dates(bars,exchange_zone(ticker))
+            current=pd.to_numeric(bars.loc[dates==pd.Timestamp(today),'Close'],errors='coerce')
+            last=100*(completed.iloc[-1]/completed.iloc[-2]-1)
+            if len(current)==1 and 0 < current.iloc[0] < float('inf'):
+                return 100*(current.iloc[0]/completed.iloc[-1]-1),last
+            return None,last
         except Exception as exc:
             if failure_category(f'{type(exc).__name__}: {exc}')=='rate_limit':
                 pause_quotes()
@@ -161,18 +163,21 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
         from market_batch_v90 import scan_one
         from time import monotonic, sleep
         start=monotonic()
-        rows=[]; failed=[]; attempted=0
+        rows=[]; failed=[]; attempted=0; reasons={}
         # Match the scheduled scanner's request wave and stop immediately after a 429 wave.
         while not quote_on_cooldown() and attempted<len(candidates) and monotonic()-start<35:
             chunk=candidates.iloc[attempted:attempted+QUOTE_WAVE_SIZE]
             updated,errors=refresh_candidates(chunk,partial(scan_one,completed_at=now),limit=len(chunk),now=now)
             rows.append(updated); failed.extend(errors); attempted+=updated.attrs.get('attempted',len(chunk))
+            reasons.update(updated.attrs.get('failure_categories',{}))
             if updated.attrs.get('rate_limited'):
                 pause_quotes()
                 break
-            if len(errors)==len(chunk): break
+            # Symbol-specific missing/gap failures must not stop a different market's next wave.
+            if len(errors)==len(chunk) and all(reasons.get(t)=='provider_error' for t in errors): break
             if attempted<len(candidates) and monotonic()-start<35:
                 sleep(QUOTE_WAVE_PAUSE_SECONDS)
+        st.session_state['qp_history_failure_reasons']=reasons
         return (pd.concat(rows,ignore_index=True) if rows else candidates.iloc[0:0].copy()),failed,attempted
 
     st.caption('최근 종료 거래일의 일봉만 추천과 상세 전략에 사용합니다. 전체 시장 재분석은 예약 작업에서 수행합니다.')
@@ -259,7 +264,7 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
     if tuple(active[:3])!=(period,market,theme):
         st.info('변경한 투자 조건을 적용하려면 검색을 눌러 주세요.')
         return
-    st.caption('권장 기간은 전략 특성에 따른 안내이며 실제 수익률 우위는 검증 중입니다.')
+    st.caption('권장 기간은 전략 특성에 따른 안내이며 실제 수익률 우위는 검증 중입니다. 최근 65개 확정 거래일 연속 자료 검증이 기록된 종목만 현재 추천에 사용합니다. 이전 저장 분석은 재조회 후 검증되면 반영합니다.')
     # R21.1: 전체 적격 후보를 먼저 평가하고 정렬한 후 TOP10으로 제한합니다.
     broad=current_top(fresh,period,market,theme,lambda d,p:rank_fn(d,p).head(len(d)))
     full=valid_prices(broad)
@@ -330,6 +335,9 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
         st.session_state['qp_sample_total_saved']=len(stored)
         st.session_state['qp_live_candidates']=(refresh_key,combined,failed,now,sessions)
     live=st.session_state.get('qp_live_candidates')
+    reasons=st.session_state.get('qp_history_failure_reasons',{})
+    gaps=sum(v=='history_gap' for v in reasons.values())
+    if gaps: st.warning(f'완료 거래일 사이 가격·거래량 누락 {gaps}개 · 수익률과 기술지표를 임의 보간하지 않고 제외했습니다.')
     if quote_on_cooldown():
         st.warning('시세 공급원 요청 제한(429) · 15분 대기 중. 미조회 후보는 실패가 아닌 추가 조회 대기로 집계합니다.')
     common=full.iloc[0:0].copy()
