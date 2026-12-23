@@ -28,7 +28,7 @@ def test_batch_does_not_overwrite_saved_score_with_delayed_price(monkeypatch, tm
     previous.to_csv(scores, index=False)
     original = scores.read_bytes()
     monkeypatch.setattr(batch, 'DATA', tmp_path)
-    monkeypatch.setattr(batch, 'load_catalog', lambda: catalog)
+    monkeypatch.setattr(batch, 'load_catalog', lambda *, refresh=True: catalog)
     monkeypatch.setattr(batch, 'scan_one', lambda ticker, *, completed_at: {'asof_price': '2000-01-03'})
 
     state = batch.run(batch_size=1)

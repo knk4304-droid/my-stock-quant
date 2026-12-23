@@ -23,7 +23,16 @@ def eligible(frame):
     etp=types.str.contains('ETF|ETN|ETP',regex=True) | markets.str.contains('ETF|ETN|ETP',regex=True)
     # Some provider catalogs classify ETPs as stocks; known symbols always blocked.
     blocked=f['ticker'].astype(str).str.upper().isin(EXCLUDED_TICKERS) | (etp & names.str.contains(LEVERAGE_NAME,regex=True))
-    return f.loc[~blocked].copy().reset_index(drop=True)
+    # Legacy catalogs and score snapshots can contain prior misclassified US issues.
+    # Apply the same conservative identity rule before rotation or revisiting.
+    from qp_us_listing_identity import explicit_special_security, quote_symbol
+    us=markets.isin({'NASDAQ','NYSE/OTHER','US'})
+    invalid_us=pd.Series(False,index=f.index)
+    for i in f.index[us]:
+        ticker=str(f.at[i,'ticker']).upper()
+        name=names.at[i]
+        invalid_us.at[i]=not name.strip() or explicit_special_security(name) or quote_symbol(ticker,name)!=ticker
+    return f.loc[~(blocked|invalid_us)].copy().reset_index(drop=True)
 
 def choose(catalog, existing, state, batch_size, rotation_fn, revisit_limit=25):
     """Anchor groups capped at one twelfth of batch each; remaining capacity rotates.
