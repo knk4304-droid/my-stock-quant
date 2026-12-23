@@ -97,13 +97,24 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
     from qp_discovery_r25 import valid_prices
     from qp_current_gate_r60 import (completed_bars, exchange_zone, has_current_price,
                                      latest_completed_session)
-    from qp_rank_r26 import rank as shared_rank
+    from qp_rank_r26 import rank as shared_rank, entry_condition, detail_alignment
+    from qp_quote_limits import QUOTE_RATE_COOLDOWN, QUOTE_WAVE_SIZE, QUOTE_WAVE_PAUSE_SECONDS, failure_category
+    def quote_on_cooldown():
+        until=pd.to_datetime(st.session_state.get('qp_quote_cooldown_until'),utc=True,errors='coerce')
+        return pd.notna(until) and pd.Timestamp.now(tz='UTC')<until
+    def pause_quotes():
+        st.session_state['qp_quote_cooldown_until']=(pd.Timestamp.now(tz='UTC')+QUOTE_RATE_COOLDOWN).isoformat()
     def indices():
-        from qp_index_live import index_quote
+        from qp_index_live import quote_with_fallback
+        import requests
+        def fetch_json(code):
+            response=requests.get(f'https://m.stock.naver.com/api/index/{code}/basic',timeout=5,headers={'User-Agent':'Mozilla/5.0'})
+            response.raise_for_status()
+            return response.json()
         result=[]
         for name,ticker in INDEXES.items():
             try:
-                price,change,asof,status=index_quote(ticker, lambda **kw: yf.Ticker(ticker).history(**kw,auto_adjust=False,timeout=12))
+                price,change,asof,status=quote_with_fallback(ticker, lambda **kw: yf.Ticker(ticker).history(**kw,auto_adjust=False,timeout=12), fetch_json)
                 result.append((name,price,change,f'{asof} · {status}',datetime.now(timezone(timedelta(hours=9))).strftime('%Y-%m-%d %H:%M:%S')))
             except Exception as exc:
                 previous = st.session_state.get('qp_last_index_quotes', {}).get(ticker)
@@ -115,15 +126,20 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
     def news(): return fetch_news(MACRO_QUERY,limit=12)
     @st.cache_data(ttl=300,show_spinner=False)
     def technical(ticker, session, refresh_token):
+        if quote_on_cooldown():
+            return {'error':'시세 공급원 요청 제한 · 자동 대기 중입니다. 최신 가격 조회를 보류합니다.'}
         result = safe_report(get_technical_report(ticker, completed_at=pd.Timestamp.now(tz='UTC')))
+        if result.get('failure_category')=='rate_limit':
+            pause_quotes()
         if not result.get('error') and not has_current_price(result.get('조회 티커', ticker), result.get('기준일')):
             return {'error': f"최근 종료 거래일 자료 미확보 · 공급원 기준일 {result.get('기준일', '미확인')}"}
         result['분석 완료(KST)']=datetime.now(timezone(timedelta(hours=9))).strftime('%Y-%m-%d %H:%M:%S')
         return result
     @st.cache_data(ttl=300,show_spinner=False)
     def daily_returns(ticker, session, refresh_token):
+        if quote_on_cooldown(): return None, None
         try:
-            bars = yf.Ticker(ticker).history(period='10d', interval='1d', auto_adjust=True, timeout=10)
+            bars = yf.Ticker(ticker).history(period='10d', interval='1d', auto_adjust=True, timeout=10, raise_errors=True)
             closes = pd.to_numeric(bars.Close, errors='coerce').dropna().sort_index()
             closes = closes[closes.gt(0) & closes.lt(float('inf'))]
             completed = completed_bars(closes, ticker)
@@ -136,20 +152,27 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
                 yesterday = 100 * (prior.iloc[-1] / prior.iloc[-2] - 1) if len(prior) == 2 else None
                 return 100 * (closes.iloc[-1] / closes.iloc[-2] - 1), yesterday
             return None, 100 * (completed.iloc[-1] / completed.iloc[-2] - 1)
-        except Exception:
+        except Exception as exc:
+            if failure_category(f'{type(exc).__name__}: {exc}')=='rate_limit':
+                pause_quotes()
             return None, None
 
     def fresh_candidates(candidates, now):
         from market_batch_v90 import scan_one
-        from time import monotonic
+        from time import monotonic, sleep
         start=monotonic()
         rows=[]; failed=[]; attempted=0
-        # Bound network work by elapsed time and provider failures, not a fixed symbol cap.
-        while attempted<len(candidates) and monotonic()-start<35:
-            chunk=candidates.iloc[attempted:attempted+8]
+        # Match the scheduled scanner's request wave and stop immediately after a 429 wave.
+        while not quote_on_cooldown() and attempted<len(candidates) and monotonic()-start<35:
+            chunk=candidates.iloc[attempted:attempted+QUOTE_WAVE_SIZE]
             updated,errors=refresh_candidates(chunk,partial(scan_one,completed_at=now),limit=len(chunk),now=now)
-            rows.append(updated); failed.extend(errors); attempted+=len(chunk)
+            rows.append(updated); failed.extend(errors); attempted+=updated.attrs.get('attempted',len(chunk))
+            if updated.attrs.get('rate_limited'):
+                pause_quotes()
+                break
             if len(errors)==len(chunk): break
+            if attempted<len(candidates) and monotonic()-start<35:
+                sleep(QUOTE_WAVE_PAUSE_SECONDS)
         return (pd.concat(rows,ignore_index=True) if rows else candidates.iloc[0:0].copy()),failed,attempted
 
     st.caption('최근 종료 거래일의 일봉만 추천과 상세 전략에 사용합니다. 전체 시장 재분석은 예약 작업에서 수행합니다.')
@@ -187,10 +210,10 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
                 render_detail(st,query,result.get('조회 티커',resolve_symbol(query)),result)
         return
 
-    @st.fragment(run_every=60)
+    @st.fragment(run_every=300)
     def render_indices():
         st.subheader('1. 주요 시장 지수')
-        st.caption('Yahoo Finance 장중 5분봉 또는 최근 확정 일봉입니다. 실시간 체결값은 아니며 지연될 수 있습니다. 접속·새로고침 시 재조회, 화면 유지 중 60초마다 자동 조회.')
+        st.caption('Yahoo Finance / 네이버 금융의 검증된 장중 시세 또는 최근 확정 일봉입니다. 실시간 체결값은 아니며 지연될 수 있습니다. 접속·새로고침 시 재조회, 화면 유지 중 5분마다 자동 조회.')
         st.button('🔄 시장 지수 다시 조회',key='qp_indices_refresh',help='시세 공급원에 다시 요청합니다. 공급원 자료가 지연되면 같은 숫자가 나올 수 있습니다.')
         grid=st.columns(4)
         for col,(name,price,change,asof,updated) in zip(grid, indices()):
@@ -202,7 +225,7 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
                 col.markdown(f'<span style="color:{color};font-weight:600">{arrow} {change:+.2f}%</span>',unsafe_allow_html=True)
             else: col.caption('등락률 미확인')
             col.caption(f'가격 기준일: {asof}')
-            col.caption(f'업데이트: {updated} KST' if updated else '업데이트: 조회 실패')
+            col.caption(f'{"마지막 정상 조회" if price is None else "조회 성공"}: {updated} KST' if updated else '업데이트: 조회 실패')
         st.caption('업데이트는 데이터 조회 성공 시각이며 거래소 체결 시각과 다릅니다.')
 
     render_indices()
@@ -237,6 +260,27 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
         st.info('변경한 투자 조건을 적용하려면 검색을 눌러 주세요.')
         return
     st.caption('권장 기간은 전략 특성에 따른 안내이며 실제 수익률 우위는 검증 중입니다.')
+    from investor_flow_ui import FLOW_MODES, show as show_flow
+    if sort_mode in FLOW_MODES:
+        # Isolated read-only research lane; never fall through to price-only ranking.
+        expected = None
+        sessions = []
+        tickers = []
+        if market in ('전체','한국 주식'):
+            try:
+                from exchange_calendars import get_calendar
+                instant = pd.Timestamp.now(tz='UTC')
+                expected = str(latest_completed_session('^KS11',instant))
+                end = pd.Timestamp(expected)
+                sessions = [str(s.date()) for s in get_calendar('XKRX').sessions_in_range(end-pd.Timedelta(days=100),end)]
+                pool = filtered_candidates(reusable_candidates(fresh,instant),'한국 주식',theme)
+                tickers = pool['ticker'].tolist()
+            except (ValueError, TypeError, KeyError, RuntimeError, ImportError):
+                expected = None
+                sessions = []
+                tickers = []
+        show_flow(st,tickers,expected,sessions,sort_mode,period,market)
+        return
     # R21.1: 전체 적격 후보를 먼저 평가하고 정렬한 후 TOP10으로 제한합니다.
     broad=current_top(fresh,period,market,theme,lambda d,p:rank_fn(d,p).head(len(d)))
     full=valid_prices(broad)
@@ -253,6 +297,9 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
              now-previous[3]>pd.Timedelta(minutes=5))
     # Initial load, browser reload, explicit search and expired results all trigger a new fetch.
     if submitted or expired:
+        # A new recommendation generation must not reuse the previous detail/returns cache.
+        refresh_token=now.isoformat()
+        st.session_state['qp_market_refresh_token']=refresh_token
         st.session_state.pop('qp_live_candidates',None)
         try:
             catalog = pd.read_csv(DATA/'catalog.csv', dtype=str)
@@ -304,6 +351,8 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
         st.session_state['qp_sample_total_saved']=len(stored)
         st.session_state['qp_live_candidates']=(refresh_key,combined,failed,now,sessions)
     live=st.session_state.get('qp_live_candidates')
+    if quote_on_cooldown():
+        st.warning('시세 공급원 요청 제한(429) · 15분 대기 중. 미조회 후보는 실패가 아닌 추가 조회 대기로 집계합니다.')
     common=full.iloc[0:0].copy()
     if live and live[0]==refresh_key:
         updated=reusable_candidates(live[1],pd.Timestamp.now(tz='UTC'))
@@ -348,12 +397,33 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
         scores=pd.to_numeric(full['score'],errors='coerce').dropna()
         if not scores.empty:
             st.caption(f'전체 평가 {len(full)}개 · 기술점수 고유값 {scores.nunique()}개 · 범위 {scores.min():.2f}~{scores.max():.2f} · 동일 점수 비율 {(1-scores.nunique()/len(scores)):.1%}')
+    st.caption(f'실제 정렬 기준: {sort_mode} · 추천점수는 상대 평가이며 상승 확률이 아닙니다.')
+    if sort_mode=='현재매수유망순':
+        st.caption('진입 상태와 공통 매수관찰점수가 우선이며, 투자기간별 추천점수는 동점 시 적용합니다. 기간별로 별도 검증된 진입전략이 아닙니다.')
+    if not full.empty:
+        classification=entry_condition(full)
+        counts=classification.value_counts()
+        st.caption('전체 표시 대상 판정: '+ ' · '.join(f'{label} {int(counts.get(label,0))}개' for label in ('진입 조건 충족','추가 관찰 필요','매수보류','재검증 필요')))
+        st.caption('진입 조건 충족은 기존 매수 판단 및 기존 5일 수익률 범위를 함께 충족한 경우이며 매매 지시가 아닙니다.')
     top=full.head(10)
     if top.empty:
         st.warning('현재 검증된 추천 후보가 없습니다. 조회 상태를 확인하거나 잠시 후 다시 검색해 주세요.')
         from qp_weekly import load
         show_validation(st, load(), '|'.join((period, market, theme)), period)
         return
+    from qp_score_diagnostics import describe as score_diagnostics
+    selected_scores=score_diagnostics(top)
+    if selected_scores:
+        st.caption(f"상위 {selected_scores['count']}개 기술점수: {selected_scores['min']:.2f}~{selected_scores['max']:.2f} · 고유값 {selected_scores['unique']}개")
+        with st.expander('기술점수 차이가 작은 이유와 연구 비교'):
+            st.write('기존 점수는 50점에서 이동평균선 대비 위치 ±12점, 20일선/60일선 관계 ±10점, 20일 수익률 최대 ±15점 및 변동성 감점을 반영합니다. 상승·추세·수익률 점수가 상한에 도달하고 변동성 감점이 없으면 87점으로 같아집니다.')
+            pair=score_diagnostics(common)
+            if pair and pair.get('paired'):
+                x=pair['paired']
+                st.caption(f"동일 입력 {x['count']}개 · 기존점수 고유값 {x['baseline_unique']}개 / 연속점수 연구 {x['challenger_unique']}개")
+                st.caption('연속점수는 구별력 연구 전용입니다. 실제 성과 우위·매수 조건 검증 전 순위나 진입 판단에는 사용하지 않습니다.')
+            else:
+                st.caption('동일 표본 연속점수 연구 자료를 확보하지 못했습니다.')
     top=top.copy().reset_index(drop=True)
     top['순위']=range(1,len(top)+1)
     age=(pd.Timestamp.now(tz='UTC')-pd.to_datetime(top['scanned_at_utc'],utc=True,errors='coerce')).dt.total_seconds()/3600
@@ -362,7 +432,7 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
     top['업데이트 시각 (KST)']=pd.to_datetime(top['scanned_at_utc'],utc=True,errors='coerce').dt.tz_convert('Asia/Seoul').dt.strftime('%Y-%m-%d %H:%M').fillna('미확인')
     def numeric(column): return pd.to_numeric(top[column],errors='coerce') if column in top else pd.Series([float('nan')]*len(top),index=top.index)
     last=numeric('close')
-    ret = pd.DataFrame([daily_returns(t, latest_completed_session(t), refresh_token) for t in top.ticker],
+    ret = pd.DataFrame([daily_returns(t, latest_completed_session(t), refresh_token) if not quote_on_cooldown() else (None,None) for t in top.ticker],
                        index=top.index, columns=['오늘수익률', '전일수익률'])
     ret['5일수익률'] = top['return_5d_pct']
     ret['20일수익률'] = top['return_20d_pct']
@@ -371,6 +441,10 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
     allowed={'적극매수','분할매수','관망','매수보류'}
     judgments=top.get('entry_judgment',pd.Series(index=top.index,dtype=object))
     table['매수판단']=judgments.map(lambda v:v if isinstance(v,str) and v in allowed else '재검증 필요')
+    table['진입상태']=entry_condition(top)
+    table.loc[table['진입상태'].eq('재검증 필요'),'매수판단']='재검증 필요'
+    if sort_mode=='현재매수유망순' and not table['진입상태'].eq('진입 조건 충족').any():
+        st.warning('기존 진입 조건과 5일 수익률 조건을 모두 충족한 후보가 없습니다. 관찰·보류 후보만 표시합니다.')
     if table['매수판단'].eq('매수보류').all():
         st.warning('표시 후보 모두 매수보류입니다. 순위는 상대 평가이며 매수 조건 충족을 뜻하지 않습니다. 상세 분석에서 진입 조건과 데이터 기준일을 확인하세요.')
     st.caption('매수판단은 최신 완료 일봉 기반 조건부 기술 판단이며 실시간 매수 지시가 아닙니다. 신규 지표 미확보 시 재검증 필요로 표시합니다.')
@@ -394,6 +468,7 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
             metrics.append(f'<div><small>{label}</small><strong>{escape(value)}</strong></div>')
         meta=escape(f"{r['시장구분']} · 가격 {r['가격 기준일']} · 분석 {r['분석 완료(KST)']} KST")
         st.markdown(f'<div class="qp-rank-card"><strong>{int(r["순위"])}위 · {stock_link(r["종목"],top.loc[i,"ticker"])}</strong><div class="qp-rank-meta">{meta}</div><div class="qp-rank-grid">{"".join(metrics)}<div><small>매수판단</small><strong>{escape(str(r["매수판단"]))}</strong></div></div></div>',unsafe_allow_html=True)
+        st.caption('진입 분류: '+str(r['진입상태']))
         reason=top.loc[i].get('entry_reason')
         if isinstance(reason,str) and reason.strip():
             st.caption('판정 근거: '+reason)
@@ -407,6 +482,17 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
         item=top.loc[top.ticker.astype(str)==selected].iloc[0]
         ticker=str(item['ticker']); name=str(item['name'])
         st.subheader(f'📌 {name} · 매매 전략 및 상세 분석')
+        selected_row=table.loc[item.name]
+        st.markdown('**선택한 추천 결과 (동일 평가 기록)**')
+        st.write(f"{selected_row['가격 기준일']} · 수정주가 {selected_row['검증 일봉 가격']:,.4f} {selected_row['통화']} · 추천점수 {selected_row['추천점수']} · 기술점수 {selected_row['기술점수']} · 매수판단 {selected_row['매수판단']}")
+        st.caption('판정 근거: '+(item['entry_reason'] if selected_row['매수판단']!='재검증 필요' else '미확인'))
+        if selected_row['매수판단'] in ('매수보류','재검증 필요'):
+            st.warning('추천 기준상 '+str(selected_row['매수판단'])+'입니다. 아래 별도 기술평가의 긍정적 의견은 이 판정을 해제하지 않습니다.')
+        for label,key in [('추천 판단 손절 거리(%)','entry_risk_pct'),('추천 판단 손익비','entry_rr')]:
+            value=pd.to_numeric(item.get(key),errors='coerce')
+            if pd.notna(value) and float('-inf')<value<float('inf'):
+                st.caption(f'{label}: {value:.2f}')
+        st.caption('추천 기록에는 절대 목표가·손절가가 저장되지 않습니다. 아래 값은 별도 기술평가로 계산한 관찰용 참고값입니다.')
         if research_mode:
             from qp_rank_r26 import challenger_components
             st.caption('개선 모델 평가 근거 · 연구용')
@@ -414,7 +500,12 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
         report=technical(ticker, latest_completed_session(ticker), refresh_token)
         if not isinstance(report,dict) or report.get('error'):
             st.warning(str(report.get('error','분석 실패')) if isinstance(report,dict) else '분석 실패')
+        elif not detail_alignment(item,report)[0]:
+            st.warning(detail_alignment(item,report)[1])
         else:
+            _, alignment_message=detail_alignment(item,report)
+            st.info(alignment_message)
+            st.caption('아래 상세는 비수정 일봉의 별도 100점 기술평가 및 관찰 가격입니다. 추천점수·매수판단과 점수식·진입 조건이 다르므로 동일 판정으로 해석하지 마세요.')
             asof=report.get('기준일','미확인')
             analyzed=report.get('분석 완료(KST)','미확인')
             scanned=item.get('업데이트 시각 (KST)','미확인')
@@ -424,7 +515,7 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
                 age=pd.Timestamp.now(tz='Asia/Seoul').date()-pd.Timestamp(asof).date()
                 if age.days>4: st.warning('마지막 확정 일봉이 4일 이상 지났습니다. 휴장·거래 정지·공급원 지연 여부를 확인하기 전에는 신규 매수를 보류하세요.')
             except (ValueError,TypeError): st.warning('가격 기준일을 확인할 수 없습니다. 신규 매수를 보류하세요.')
-            st.markdown(f"**현재 판단:** {report.get('종합 의견','판단 보류')} · **기술 점수:** {report.get('종합 점수(100)','미확인')}/100")
+            st.markdown(f"**별도 기술평가 의견:** {report.get('종합 의견','판단 보류')} · **별도 기술 점수:** {report.get('종합 점수(100)','미확인')}/100")
             def fmt(key):
                 try: return f"{float(report[key]):,.2f}"
                 except (ValueError,TypeError,KeyError): return '미확인'

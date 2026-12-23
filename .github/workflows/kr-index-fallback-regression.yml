@@ -1,0 +1,19 @@
+name: Korean index fallback regression
+on:
+  push:
+    branches: [fix/kr-index-fallback]
+  pull_request:
+    paths: ['qp_index_live.py','qp_home_r12.py','test_kr_index_fallback.py']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pandas exchange-calendars
+      - run: python -m unittest test_kr_index_fallback
+      - run: python -m py_compile qp_home_r12.py qp_index_live.py
