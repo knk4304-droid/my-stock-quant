@@ -11,9 +11,7 @@ import yfinance as yf
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / 'market_scan_data'
 COLS = ['ticker','name','market','asset_type']
-QUOTE_WAVE_SIZE = 3
-QUOTE_WAVE_PAUSE_SECONDS = 1.0
-QUOTE_RATE_COOLDOWN = timedelta(minutes=15)
+from qp_quote_limits import QUOTE_WAVE_SIZE, QUOTE_WAVE_PAUSE_SECONDS, QUOTE_RATE_COOLDOWN, failure_category
 # Recovery trigger only: not a declaration of complete market coverage. Master
 # observed 852 ETF listing rows; a tiny partial directory must not stop fallback.
 MIN_KR_ETF_DISCOVERY = 100
@@ -326,18 +324,6 @@ def scan_one(ticker, *, completed_at=None):
         from qp_current_gate_r60 import completed_bars
         h = completed_bars(h, ticker, completed_at)
     return technical_score(h)
-
-def failure_category(reason):
-    reason=reason.lower()
-    if 'ratelimit' in reason or 'too many requests' in reason or re.search(r'\b429\b', reason):
-        return 'rate_limit'
-    if reason == 'latest completed session missing':
-        return 'stale_session'
-    if reason == 'insufficient price history' or reason.startswith('yfpricesmissingerror:'):
-        return 'history_unavailable'
-    if any(x in reason for x in ('timeout','connection','dns','resolve host','name resolution','proxy','ssl','curl','http','403','401')):
-        return 'provider_error'
-    return 'unknown_error'
 
 def market_receipt_rates(chosen, attempted_tickers, records):
     """Counts for this batch only; deferred symbols are not failed requests."""

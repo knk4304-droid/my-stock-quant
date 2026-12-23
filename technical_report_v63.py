@@ -48,7 +48,7 @@ def get_technical_report(ticker, *, completed_at=None):
         import yfinance as yf
         for symbol in [ticker]+([ticker[:-3]+('.KQ' if ticker.endswith('.KS') else '.KS')] if ticker.endswith(('.KS','.KQ')) else []):
             try:
-                data=yf.Ticker(symbol).history(period='9mo',interval='1d',auto_adjust=False,timeout=12)
+                data=yf.Ticker(symbol).history(period='9mo',interval='1d',auto_adjust=False,timeout=12,raise_errors=True)
                 if completed_at is not None and not data.empty:
                     from qp_current_gate_r60 import completed_bars
                     data = completed_bars(data, symbol, completed_at)
@@ -56,9 +56,12 @@ def get_technical_report(ticker, *, completed_at=None):
                 report['조회 티커']=symbol
                 report['데이터 공급원']='Yahoo Finance · 일별 OHLCV (지연 가능)'
                 return report
-            except (ValueError,KeyError,TypeError,IndexError):
-                continue
-            except Exception:
+            except Exception as exc:
+                # Do not probe an alternate ticker after the provider asks us to stop.
+                from qp_quote_limits import failure_category
+                if failure_category(f'{type(exc).__name__}: {exc}')=='rate_limit':
+                    return {'error':'시세 공급원 요청 제한(429) · 상세 조회 보류',
+                            'failure_category':'rate_limit'}
                 continue
         return {'error':'충분한 일별 시세를 확보하지 못했습니다. 종목 코드·공급원·상장 기간을 확인하세요.'}
     except ImportError:
