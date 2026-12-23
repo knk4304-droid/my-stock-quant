@@ -5,6 +5,7 @@ from pathlib import Path
 import pandas as pd
 from market_news import fetch_news, MACRO_QUERY, ticker_query
 from technical_report_v63 import get_technical_report
+from qp_adaptive_observation_r27 import ADAPTIVE_RESEARCH_ENABLED, product_type_from_catalog, render_research
 from qp_classic_r22 import chart_url, rolling_points, outcome_status, strategy_rows, safe_report
 
 def stock_link(name,ticker):
@@ -120,7 +121,14 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
     def news(): return fetch_news(MACRO_QUERY,limit=12)
     @st.cache_data(ttl=300,show_spinner=False)
     def technical(ticker, session, refresh_token):
-        result = safe_report(get_technical_report(ticker, completed_at=pd.Timestamp.now(tz='UTC')))
+        if ADAPTIVE_RESEARCH_ENABLED:
+            try:
+                product=product_type_from_catalog(pd.read_csv(DATA/'catalog.csv',dtype=str),ticker)
+            except (OSError,ValueError):
+                product='unknown'
+            result=safe_report(get_technical_report(ticker,completed_at=pd.Timestamp.now(tz='UTC'),adaptive_product_type=product))
+        else:
+            result = safe_report(get_technical_report(ticker, completed_at=pd.Timestamp.now(tz='UTC')))
         if not result.get('error') and not has_current_price(result.get('조회 티커', ticker), result.get('기준일')):
             return {'error': f"최근 종료 거래일 자료 미확보 · 공급원 기준일 {result.get('기준일', '미확인')}"}
         result['분석 완료(KST)']=datetime.now(timezone(timedelta(hours=9))).strftime('%Y-%m-%d %H:%M:%S')
@@ -449,6 +457,8 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
         else:
             _, alignment_message=detail_alignment(item,report)
             st.info(alignment_message)
+            if report.get('적응형 관찰 연구'):
+                render_research(st,report,period=period,original_judgment=selected_row['매수판단'])
             st.caption('아래 상세는 비수정 일봉의 별도 100점 기술평가 및 관찰 가격입니다. 추천점수·매수판단과 점수식·진입 조건이 다르므로 동일 판정으로 해석하지 마세요.')
             asof=report.get('기준일','미확인')
             analyzed=report.get('분석 완료(KST)','미확인')
@@ -561,7 +571,7 @@ def detail_html(report):
     from qp_manual_r15 import example
     import math
     first=['기준 종가','1차 매수 관찰가','2차 매수 관찰가','1차 목표 관찰가','2차 목표 관찰가','손실 제한 참고가']
-    keys=first+[k for k in report if k not in first]
+    keys=first+[k for k in report if k not in first and k!='적응형 관찰 연구']
     rows=[]
     for k in keys:
         v=report.get(k); label='기준가 (최근 일봉 가격)' if k=='기준 종가' else k
@@ -617,6 +627,8 @@ def render_detail(st,name,ticker,report):
         if age>4: st.warning(f'가격 기준일이 {age}일 전입니다. 휴장·시세 지연 여부를 확인하세요.')
     except (KeyError,ValueError,TypeError): pass
     st.markdown(summarize(report))
+    if report.get('적응형 관찰 연구'):
+        render_research(st,report)
     st.markdown(detail_html(report),unsafe_allow_html=True)
     st.markdown('**투자 기간별 매수·매도 대응 전략**')
     st.dataframe(pd.DataFrame(strategy_rows(report)),hide_index=True,width="stretch")

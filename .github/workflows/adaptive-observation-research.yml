@@ -1,0 +1,17 @@
+name: Adaptive observation research regression
+on:
+  pull_request:
+    paths: ['qp_adaptive_observation_r27.py','technical_report_v63.py','qp_home_r12.py','test_adaptive_observation_r27.py','.github/workflows/adaptive-observation-research.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy pandas
+      - run: python -m unittest test_adaptive_observation_r27
+      - run: python -m py_compile qp_adaptive_observation_r27.py technical_report_v63.py qp_home_r12.py
