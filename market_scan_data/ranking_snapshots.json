@@ -22227,5 +22227,630 @@
         }
       ]
     }
+  },
+  {
+    "at_utc": "2026-12-23T13:44:01+00:00",
+    "candidate_count": 2828,
+    "periods": {
+      "단기 (1~3일)": [
+        {
+          "rank": 1,
+          "ticker": "007700.KS",
+          "name": "F&F홀딩스",
+          "score": 57.449999999999996,
+          "market": "KOSPI",
+          "price_date": "2026-12-23",
+          "scanned_at_utc": "2026-12-23T13:31:32.626921+00:00"
+        },
+        {
+          "rank": 2,
+          "ticker": "027410.KS",
+          "name": "BGF",
+          "score": 56.4528,
+          "market": "KOSPI",
+          "price_date": "2026-12-23",
+          "scanned_at_utc": "2026-12-23T13:33:28.909422+00:00"
+        },
+        {
+          "rank": 3,
+          "ticker": "238120.KQ",
+          "name": "얼라인드",
+          "score": 55.7354,
+          "market": "KOSDAQ",
+          "price_date": "2026-12-21",
+          "scanned_at_utc": "2026-12-21T14:52:14.342787+00:00"
+        },
+        {
+          "rank": 4,
+          "ticker": "318020.KQ",
+          "name": "포인트모바일",
+          "score": 55.541399999999996,
+          "market": "KOSDAQ",
+          "price_date": "2026-12-22",
+          "scanned_at_utc": "2026-12-22T13:49:30.572410+00:00"
+        },
+        {
+          "rank": 5,
+          "ticker": "435570.KQ",
+          "name": "에르코스",
+          "score": 54.693200000000004,
+          "market": "KOSDAQ",
+          "price_date": "2026-12-21",
+          "scanned_at_utc": "2026-12-21T14:47:52.145228+00:00"
+        },
+        {
+          "rank": 6,
+          "ticker": "285490.KQ",
+          "name": "노바텍",
+          "score": 54.0952,
+          "market": "KOSDAQ",
+          "price_date": "2026-12-23",
+          "scanned_at_utc": "2026-12-23T06:53:16.617338+00:00"
+        },
+        {
+          "rank": 7,
+          "ticker": "456070.KQ",
+          "name": "이엔셀",
+          "score": 53.4794,
+          "market": "KOSDAQ",
+          "price_date": "2026-12-21",
+          "scanned_at_utc": "2026-12-21T14:49:39.247903+00:00"
+        },
+        {
+          "rank": 8,
+          "ticker": "000370.KS",
+          "name": "한화손해보험",
+          "score": 53.4248,
+          "market": "KOSPI",
+          "price_date": "2026-12-23",
+          "scanned_at_utc": "2026-12-23T13:30:28.487209+00:00"
+        },
+        {
+          "rank": 9,
+          "ticker": "001080.KS",
+          "name": "MH머트리얼즈",
+          "score": 52.7436,
+          "market": "KOSPI",
+          "price_date": "2026-12-23",
+          "scanned_at_utc": "2026-12-23T13:43:16.816395+00:00"
+        },
+        {
+          "rank": 10,
+          "ticker": "038290.KQ",
+          "name": "마크로젠",
+          "score": 52.6226,
+          "market": "KOSDAQ",
+          "price_date": "2026-12-23",
+          "scanned_at_utc": "2026-12-23T13:34:53.854640+00:00"
+        }
+      ],
+      "스윙 (1~2주)": [
+        {
+          "rank": 1,
+          "ticker": "007700.KS",
+          "name": "F&F홀딩스",
+          "score": 65.90099999999998,
+          "market": "KOSPI",
+          "price_date": "2026-12-23",
+          "scanned_at_utc": "2026-12-23T13:31:32.626921+00:00"
+        },
+        {
+          "rank": 2,
+          "ticker": "027410.KS",
+          "name": "BGF",
+          "score": 65.565,
+          "market": "KOSPI",
+          "price_date": "2026-12-23",
+          "scanned_at_utc": "2026-12-23T13:33:28.909422+00:00"
+        },
+        {
+          "rank": 3,
+          "ticker": "285490.KQ",
+          "name": "노바텍",
+          "score": 64.6105,
+          "market": "KOSDAQ",
+          "price_date": "2026-12-23",
+          "scanned_at_utc": "2026-12-23T06:53:16.617338+00:00"
+        },
+        {
+          "rank": 4,
+          "ticker": "318020.KQ",
+          "name": "포인트모바일",
+          "score": 64.041,
+          "market": "KOSDAQ",
+          "price_date": "2026-12-22",
+          "scanned_at_utc": "2026-12-22T13:49:30.572410+00:00"
+        },
+        {
+          "rank": 5,
+          "ticker": "487570.KS",
+          "name": "HS효성",
+          "score": 62.51149999999999,
+          "market": "KOSPI",
+          "price_date": "2026-12-23",
+          "scanned_at_utc": "2026-12-23T13:43:40.010296+00:00"
+        },
+        {
+          "rank": 6,
+          "ticker": "000370.KS",
+          "name": "한화손해보험",
+          "score": 62.36300000000001,
+          "market": "KOSPI",
+          "price_date": "2026-12-23",
+          "scanned_at_utc": "2026-12-23T13:30:28.487209+00:00"
+        },
+        {
+          "rank": 7,
+          "ticker": "023590.KS",
+          "name": "다우기술",
+          "score": 62.1455,
+          "market": "KOSPI",
+          "price_date": "2026-12-23",
+          "scanned_at_utc": "2026-12-23T06:55:48.273164+00:00"
+        },
+        {
+          "rank": 8,
+          "ticker": "456070.KQ",
+          "name": "이엔셀",
+          "score": 62.033,
+          "market": "KOSDAQ",
+          "price_date": "2026-12-21",
+          "scanned_at_utc": "2026-12-21T14:49:39.247903+00:00"
+        },
+        {
+          "rank": 9,
+          "ticker": "032620.KQ",
+          "name": "GC메디아이",
+          "score": 61.90350000000001,
+          "market": "KOSDAQ",
+          "price_date": "2026-12-23",
+          "scanned_at_utc": "2026-12-23T06:46:33.442250+00:00"
+        },
+        {
+          "rank": 10,
+          "ticker": "208350.KQ",
+          "name": "지란지교시큐리티",
+          "score": 61.822,
+          "market": "KOSDAQ",
+          "price_date": "2026-12-22",
+          "scanned_at_utc": "2026-12-22T07:12:58.830891+00:00"
+        }
+      ],
+      "중기 (1~3개월)": [
+        {
+          "rank": 1,
+          "ticker": "096630.KQ",
+          "name": "에스코넥",
+          "score": 70.561,
+          "market": "KOSDAQ",
+          "price_date": "2026-12-22",
+          "scanned_at_utc": "2026-12-22T13:48:02.686993+00:00"
+        },
+        {
+          "rank": 2,
+          "ticker": "285490.KQ",
+          "name": "노바텍",
+          "score": 70.21600000000001,
+          "market": "KOSDAQ",
+          "price_date": "2026-12-23",
+          "scanned_at_utc": "2026-12-23T06:53:16.617338+00:00"
+        },
+        {
+          "rank": 3,
+          "ticker": "027410.KS",
+          "name": "BGF",
+          "score": 70.054,
+          "market": "KOSPI",
+          "price_date": "2026-12-23",
+          "scanned_at_utc": "2026-12-23T13:33:28.909422+00:00"
+        },
+        {
+          "rank": 4,
+          "ticker": "237820.KQ",
+          "name": "플레이디",
+          "score": 69.8695,
+          "market": "KOSDAQ",
+          "price_date": "2026-12-22",
+          "scanned_at_utc": "2026-12-22T13:50:44.808218+00:00"
+        },
+        {
+          "rank": 5,
+          "ticker": "007700.KS",
+          "name": "F&F홀딩스",
+          "score": 69.84699999999998,
+          "market": "KOSPI",
+          "price_date": "2026-12-23",
+          "scanned_at_utc": "2026-12-23T13:31:32.626921+00:00"
+        },
+        {
+          "rank": 6,
+          "ticker": "023590.KS",
+          "name": "다우기술",
+          "score": 69.50699999999999,
+          "market": "KOSPI",
+          "price_date": "2026-12-23",
+          "scanned_at_utc": "2026-12-23T06:55:48.273164+00:00"
+        },
+        {
+          "rank": 7,
+          "ticker": "001270.KS",
+          "name": "부국증권",
+          "score": 69.4485,
+          "market": "KOSPI",
+          "price_date": "2026-12-23",
+          "scanned_at_utc": "2026-12-23T13:40:03.062931+00:00"
+        },
+        {
+          "rank": 8,
+          "ticker": "049950.KQ",
+          "name": "미래컴퍼니",
+          "score": 69.424,
+          "market": "KOSDAQ",
+          "price_date": "2026-12-21",
+          "scanned_at_utc": "2026-12-21T06:35:23.830596+00:00"
+        },
+        {
+          "rank": 9,
+          "ticker": "023810.KS",
+          "name": "인팩",
+          "score": 69.42,
+          "market": "KOSPI",
+          "price_date": "2026-12-23",
+          "scanned_at_utc": "2026-12-23T06:49:36.309433+00:00"
+        },
+        {
+          "rank": 10,
+          "ticker": "041520.KQ",
+          "name": "이엘씨",
+          "score": 69.39299999999999,
+          "market": "KOSDAQ",
+          "price_date": "2026-12-23",
+          "scanned_at_utc": "2026-12-23T13:34:11.552816+00:00"
+        }
+      ],
+      "장기 (1년 이상)": [
+        {
+          "rank": 1,
+          "ticker": "052600.KQ",
+          "name": "한네트",
+          "score": 69.11100000000002,
+          "market": "KOSDAQ",
+          "price_date": "2026-12-22",
+          "scanned_at_utc": "2026-12-22T07:11:36.455389+00:00"
+        },
+        {
+          "rank": 2,
+          "ticker": "036560.KQ",
+          "name": "KZ정밀",
+          "score": 69.02010000000001,
+          "market": "KOSDAQ",
+          "price_date": "2026-12-23",
+          "scanned_at_utc": "2026-12-23T06:47:42.318318+00:00"
+        },
+        {
+          "rank": 3,
+          "ticker": "006880.KS",
+          "name": "신송홀딩스",
+          "score": 68.81550000000001,
+          "market": "KOSPI",
+          "price_date": "2026-12-22",
+          "scanned_at_utc": "2026-12-22T13:49:16.497808+00:00"
+        },
+        {
+          "rank": 4,
+          "ticker": "046440.KQ",
+          "name": "KG파이낸셜",
+          "score": 68.56410000000001,
+          "market": "KOSDAQ",
+          "price_date": "2026-12-23",
+          "scanned_at_utc": "2026-12-23T13:32:27.726494+00:00"
+        },
+        {
+          "rank": 5,
+          "ticker": "000070.KS",
+          "name": "삼양홀딩스",
+          "score": 68.48010000000001,
+          "market": "KOSPI",
+          "price_date": "2026-12-23",
+          "scanned_at_utc": "2026-12-23T13:42:02.094880+00:00"
+        },
+        {
+          "rank": 6,
+          "ticker": "237820.KQ",
+          "name": "플레이디",
+          "score": 68.40270000000001,
+          "market": "KOSDAQ",
+          "price_date": "2026-12-22",
+          "scanned_at_utc": "2026-12-22T13:50:44.808218+00:00"
+        },
+        {
+          "rank": 7,
+          "ticker": "134790.KS",
+          "name": "시디즈",
+          "score": 68.2014,
+          "market": "KOSPI",
+          "price_date": "2026-12-23",
+          "scanned_at_utc": "2026-12-23T06:46:38.461504+00:00"
+        },
+        {
+          "rank": 8,
+          "ticker": "032850.KQ",
+          "name": "비트컴퓨터",
+          "score": 68.0994,
+          "market": "KOSDAQ",
+          "price_date": "2026-12-23",
+          "scanned_at_utc": "2026-12-23T13:37:22.622679+00:00"
+        },
+        {
+          "rank": 9,
+          "ticker": "095570.KS",
+          "name": "AJ네트웍스",
+          "score": 68.00100000000002,
+          "market": "KOSPI",
+          "price_date": "2026-12-23",
+          "scanned_at_utc": "2026-12-23T13:43:01.348991+00:00"
+        },
+        {
+          "rank": 10,
+          "ticker": "089600.KQ",
+          "name": "KT나스미디어",
+          "score": 67.9518,
+          "market": "KOSDAQ",
+          "price_date": "2026-12-23",
+          "scanned_at_utc": "2026-12-23T13:33:15.942912+00:00"
+        }
+      ]
+    },
+    "model_version": "R26-baseline",
+    "challenger_periods": {
+      "단기 (1~3일)": [
+        {
+          "ticker": "100700.KQ",
+          "score": 88.4913,
+          "price_date": "2026-12-23",
+          "close": 2555.0
+        },
+        {
+          "ticker": "100250.KS",
+          "score": 88.4612,
+          "price_date": "2026-12-23",
+          "close": 3310.0
+        },
+        {
+          "ticker": "058650.KS",
+          "score": 88.27179999999998,
+          "price_date": "2026-12-23",
+          "close": 135800.0
+        },
+        {
+          "ticker": "005250.KS",
+          "score": 87.8792,
+          "price_date": "2026-12-23",
+          "close": 10360.0
+        },
+        {
+          "ticker": "002810.KS",
+          "score": 87.8222,
+          "price_date": "2026-12-23",
+          "close": 22850.0
+        },
+        {
+          "ticker": "084690.KS",
+          "score": 87.8034,
+          "price_date": "2026-12-23",
+          "close": 8290.0
+        },
+        {
+          "ticker": "044780.KQ",
+          "score": 87.29440000000001,
+          "price_date": "2026-12-21",
+          "close": 1400.0
+        },
+        {
+          "ticker": "013120.KQ",
+          "score": 87.2906,
+          "price_date": "2026-12-23",
+          "close": 2185.0
+        },
+        {
+          "ticker": "000050.KS",
+          "score": 87.15429999999999,
+          "price_date": "2026-12-23",
+          "close": 8470.0
+        },
+        {
+          "ticker": "012790.KQ",
+          "score": 87.0887,
+          "price_date": "2026-12-22",
+          "close": 7600.0
+        }
+      ],
+      "스윙 (1~2주)": [
+        {
+          "ticker": "100700.KQ",
+          "score": 87.0803,
+          "price_date": "2026-12-23",
+          "close": 2555.0
+        },
+        {
+          "ticker": "100250.KS",
+          "score": 86.9612,
+          "price_date": "2026-12-23",
+          "close": 3310.0
+        },
+        {
+          "ticker": "084690.KS",
+          "score": 86.5694,
+          "price_date": "2026-12-23",
+          "close": 8290.0
+        },
+        {
+          "ticker": "058650.KS",
+          "score": 86.5058,
+          "price_date": "2026-12-23",
+          "close": 135800.0
+        },
+        {
+          "ticker": "013120.KQ",
+          "score": 86.3286,
+          "price_date": "2026-12-23",
+          "close": 2185.0
+        },
+        {
+          "ticker": "005250.KS",
+          "score": 86.0652,
+          "price_date": "2026-12-23",
+          "close": 10360.0
+        },
+        {
+          "ticker": "085310.KS",
+          "score": 85.9738,
+          "price_date": "2026-12-23",
+          "close": 9520.0
+        },
+        {
+          "ticker": "044780.KQ",
+          "score": 85.8904,
+          "price_date": "2026-12-21",
+          "close": 1400.0
+        },
+        {
+          "ticker": "067730.KQ",
+          "score": 85.78890000000001,
+          "price_date": "2026-12-23",
+          "close": 2355.0
+        },
+        {
+          "ticker": "099750.KQ",
+          "score": 85.7586,
+          "price_date": "2026-12-21",
+          "close": 7290.0
+        }
+      ],
+      "중기 (1~3개월)": [
+        {
+          "ticker": "100700.KQ",
+          "score": 85.84567499999999,
+          "price_date": "2026-12-23",
+          "close": 2555.0
+        },
+        {
+          "ticker": "100250.KS",
+          "score": 85.6487,
+          "price_date": "2026-12-23",
+          "close": 3310.0
+        },
+        {
+          "ticker": "084690.KS",
+          "score": 85.48965,
+          "price_date": "2026-12-23",
+          "close": 8290.0
+        },
+        {
+          "ticker": "013120.KQ",
+          "score": 85.48684999999999,
+          "price_date": "2026-12-23",
+          "close": 2185.0
+        },
+        {
+          "ticker": "085310.KS",
+          "score": 85.15655,
+          "price_date": "2026-12-23",
+          "close": 9520.0
+        },
+        {
+          "ticker": "067730.KQ",
+          "score": 85.145775,
+          "price_date": "2026-12-23",
+          "close": 2355.0
+        },
+        {
+          "ticker": "095570.KS",
+          "score": 85.09275,
+          "price_date": "2026-12-23",
+          "close": 4445.0
+        },
+        {
+          "ticker": "029530.KS",
+          "score": 85.05487500000001,
+          "price_date": "2026-12-22",
+          "close": 46500.0
+        },
+        {
+          "ticker": "099750.KQ",
+          "score": 85.01135,
+          "price_date": "2026-12-21",
+          "close": 7290.0
+        },
+        {
+          "ticker": "052600.KQ",
+          "score": 84.98400000000001,
+          "price_date": "2026-12-22",
+          "close": 2930.0
+        }
+      ],
+      "장기 (1년 이상)": [
+        {
+          "ticker": "036560.KQ",
+          "score": 85.3376,
+          "price_date": "2026-12-23",
+          "close": 12240.0
+        },
+        {
+          "ticker": "046440.KQ",
+          "score": 85.2656,
+          "price_date": "2026-12-23",
+          "close": 4425.0
+        },
+        {
+          "ticker": "006880.KS",
+          "score": 85.216,
+          "price_date": "2026-12-22",
+          "close": 5080.0
+        },
+        {
+          "ticker": "052600.KQ",
+          "score": 85.084,
+          "price_date": "2026-12-22",
+          "close": 2930.0
+        },
+        {
+          "ticker": "089600.KQ",
+          "score": 85.0688,
+          "price_date": "2026-12-23",
+          "close": 14040.0
+        },
+        {
+          "ticker": "095570.KS",
+          "score": 85.064,
+          "price_date": "2026-12-23",
+          "close": 4445.0
+        },
+        {
+          "ticker": "100700.KQ",
+          "score": 84.96379999999999,
+          "price_date": "2026-12-23",
+          "close": 2555.0
+        },
+        {
+          "ticker": "035600.KQ",
+          "score": 84.9584,
+          "price_date": "2026-12-23",
+          "close": 10230.0
+        },
+        {
+          "ticker": "016090.KS",
+          "score": 84.9496,
+          "price_date": "2026-12-23",
+          "close": 1771.0
+        },
+        {
+          "ticker": "013120.KQ",
+          "score": 84.8856,
+          "price_date": "2026-12-23",
+          "close": 2185.0
+        }
+      ]
+    }
   }
 ]
