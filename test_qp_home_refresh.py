@@ -55,3 +55,32 @@ def test_empty_saved_scores_refresh_catalog_and_never_reuse_failed_ranking(monke
     next(button for button in app.button if button.label == '관심종목 분석').click().run()
     assert not app.exception
     assert any('충분한 일별 시세를 확보하지 못했습니다' in message.value for message in app.warning)
+
+
+def test_live_rate_limit_stops_new_requests_and_cooldown_survives_user_refresh(monkeypatch,tmp_path):
+    class OfflineQuote:
+        def __init__(self,ticker): pass
+        def history(self,**kwargs): return pd.DataFrame()
+    calls=[]
+    def scan_one(ticker,*,completed_at):
+        calls.append(ticker)
+        if len(calls)==1: raise RuntimeError('HTTP 429')
+        return {'close':100,'score':80,'return_5d_pct':2,'return_20d_pct':4,
+                'volatility_annual':.15,'asof_price':str(latest_completed_session(ticker,completed_at))}
+    pd.DataFrame([(t,t,'NASDAQ','STOCK') for t in ['AAPL','NVDA','MSFT','GOOG','META','AMZN']],
+                 columns=['ticker','name','market','asset_type']).to_csv(tmp_path/'catalog.csv',index=False)
+    monkeypatch.setattr(yfinance,'Ticker',OfflineQuote)
+    monkeypatch.setattr(market_batch_v90,'scan_one',scan_one)
+    monkeypatch.setattr(qp_home_r12,'fetch_news',lambda *args,**kwargs:([],None))
+    monkeypatch.setattr(qp_home_r12,'DATA',tmp_path)
+    monkeypatch.setattr(simple_dashboard,'DATA',tmp_path)
+    app=AppTest.from_file('app.py',default_timeout=30).run()
+    assert not app.exception
+    assert len(calls)==3
+    assert any('15분 대기' in w.value for w in app.warning)
+    assert app.session_state['qp_sample_pending']==3
+    app.button(key='qp_refresh_market').click().run()
+    assert not app.exception
+    assert len(calls)==3
+    assert any('15분 대기' in w.value for w in app.warning)
+    assert app.session_state['qp_sample_requested']==0

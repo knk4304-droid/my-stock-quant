@@ -98,6 +98,12 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
     from qp_current_gate_r60 import (completed_bars, exchange_zone, has_current_price,
                                      latest_completed_session)
     from qp_rank_r26 import rank as shared_rank, entry_condition, detail_alignment
+    from market_batch_v90 import QUOTE_RATE_COOLDOWN, QUOTE_WAVE_SIZE, QUOTE_WAVE_PAUSE_SECONDS, failure_category
+    def quote_on_cooldown():
+        until=pd.to_datetime(st.session_state.get('qp_quote_cooldown_until'),utc=True,errors='coerce')
+        return pd.notna(until) and pd.Timestamp.now(tz='UTC')<until
+    def pause_quotes():
+        st.session_state['qp_quote_cooldown_until']=(pd.Timestamp.now(tz='UTC')+QUOTE_RATE_COOLDOWN).isoformat()
     def indices():
         from qp_index_live import quote_with_fallback
         import requests
@@ -120,6 +126,8 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
     def news(): return fetch_news(MACRO_QUERY,limit=12)
     @st.cache_data(ttl=300,show_spinner=False)
     def technical(ticker, session, refresh_token):
+        if quote_on_cooldown():
+            return {'error':'시세 공급원 요청 제한 · 자동 대기 중입니다. 최신 가격 조회를 보류합니다.'}
         result = safe_report(get_technical_report(ticker, completed_at=pd.Timestamp.now(tz='UTC')))
         if not result.get('error') and not has_current_price(result.get('조회 티커', ticker), result.get('기준일')):
             return {'error': f"최근 종료 거래일 자료 미확보 · 공급원 기준일 {result.get('기준일', '미확인')}"}
@@ -127,8 +135,9 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
         return result
     @st.cache_data(ttl=300,show_spinner=False)
     def daily_returns(ticker, session, refresh_token):
+        if quote_on_cooldown(): return None, None
         try:
-            bars = yf.Ticker(ticker).history(period='10d', interval='1d', auto_adjust=True, timeout=10)
+            bars = yf.Ticker(ticker).history(period='10d', interval='1d', auto_adjust=True, timeout=10, raise_errors=True)
             closes = pd.to_numeric(bars.Close, errors='coerce').dropna().sort_index()
             closes = closes[closes.gt(0) & closes.lt(float('inf'))]
             completed = completed_bars(closes, ticker)
@@ -141,20 +150,27 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
                 yesterday = 100 * (prior.iloc[-1] / prior.iloc[-2] - 1) if len(prior) == 2 else None
                 return 100 * (closes.iloc[-1] / closes.iloc[-2] - 1), yesterday
             return None, 100 * (completed.iloc[-1] / completed.iloc[-2] - 1)
-        except Exception:
+        except Exception as exc:
+            if failure_category(f'{type(exc).__name__}: {exc}')=='rate_limit':
+                pause_quotes()
             return None, None
 
     def fresh_candidates(candidates, now):
         from market_batch_v90 import scan_one
-        from time import monotonic
+        from time import monotonic, sleep
         start=monotonic()
         rows=[]; failed=[]; attempted=0
-        # Bound network work by elapsed time and provider failures, not a fixed symbol cap.
-        while attempted<len(candidates) and monotonic()-start<35:
-            chunk=candidates.iloc[attempted:attempted+8]
+        # Match the scheduled scanner's request wave and stop immediately after a 429 wave.
+        while not quote_on_cooldown() and attempted<len(candidates) and monotonic()-start<35:
+            chunk=candidates.iloc[attempted:attempted+QUOTE_WAVE_SIZE]
             updated,errors=refresh_candidates(chunk,partial(scan_one,completed_at=now),limit=len(chunk),now=now)
-            rows.append(updated); failed.extend(errors); attempted+=len(chunk)
+            rows.append(updated); failed.extend(errors); attempted+=updated.attrs.get('attempted',len(chunk))
+            if updated.attrs.get('rate_limited'):
+                pause_quotes()
+                break
             if len(errors)==len(chunk): break
+            if attempted<len(candidates) and monotonic()-start<35:
+                sleep(QUOTE_WAVE_PAUSE_SECONDS)
         return (pd.concat(rows,ignore_index=True) if rows else candidates.iloc[0:0].copy()),failed,attempted
 
     st.caption('최근 종료 거래일의 일봉만 추천과 상세 전략에 사용합니다. 전체 시장 재분석은 예약 작업에서 수행합니다.')
@@ -312,6 +328,8 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
         st.session_state['qp_sample_total_saved']=len(stored)
         st.session_state['qp_live_candidates']=(refresh_key,combined,failed,now,sessions)
     live=st.session_state.get('qp_live_candidates')
+    if quote_on_cooldown():
+        st.warning('시세 공급원 요청 제한(429) · 15분 대기 중. 미조회 후보는 실패가 아닌 추가 조회 대기로 집계합니다.')
     common=full.iloc[0:0].copy()
     if live and live[0]==refresh_key:
         updated=reusable_candidates(live[1],pd.Timestamp.now(tz='UTC'))
@@ -376,7 +394,7 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
     top['업데이트 시각 (KST)']=pd.to_datetime(top['scanned_at_utc'],utc=True,errors='coerce').dt.tz_convert('Asia/Seoul').dt.strftime('%Y-%m-%d %H:%M').fillna('미확인')
     def numeric(column): return pd.to_numeric(top[column],errors='coerce') if column in top else pd.Series([float('nan')]*len(top),index=top.index)
     last=numeric('close')
-    ret = pd.DataFrame([daily_returns(t, latest_completed_session(t), refresh_token) for t in top.ticker],
+    ret = pd.DataFrame([daily_returns(t, latest_completed_session(t), refresh_token) if not quote_on_cooldown() else (None,None) for t in top.ticker],
                        index=top.index, columns=['오늘수익률', '전일수익률'])
     ret['5일수익률'] = top['return_5d_pct']
     ret['20일수익률'] = top['return_20d_pct']
