@@ -129,6 +129,8 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
         if quote_on_cooldown():
             return {'error':'시세 공급원 요청 제한 · 자동 대기 중입니다. 최신 가격 조회를 보류합니다.'}
         result = safe_report(get_technical_report(ticker, completed_at=pd.Timestamp.now(tz='UTC')))
+        if result.get('failure_category')=='rate_limit':
+            pause_quotes()
         if not result.get('error') and not has_current_price(result.get('조회 티커', ticker), result.get('기준일')):
             return {'error': f"최근 종료 거래일 자료 미확보 · 공급원 기준일 {result.get('기준일', '미확인')}"}
         result['분석 완료(KST)']=datetime.now(timezone(timedelta(hours=9))).strftime('%Y-%m-%d %H:%M:%S')
