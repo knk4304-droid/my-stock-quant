@@ -22,7 +22,7 @@ def resolve_catalog(raw, catalog):
 def refresh_candidates(frame, fetch, limit=20, now=None):
     """Only successful fresh candidates enter the refreshed ranking."""
     now=pd.Timestamp.now(tz='UTC') if now is None else pd.to_datetime(now, utc=True)
-    from market_batch_v90 import failure_category, QUOTE_WAVE_SIZE
+    from qp_quote_limits import failure_category, QUOTE_WAVE_SIZE
     candidates=frame.head(limit).copy(); rows=[]; failed=[]; attempted=0; rate_limited=False
     def one(row):
         try:
@@ -47,7 +47,7 @@ def refresh_candidates(frame, fetch, limit=20, now=None):
                 rate_limited=True
                 break
             if attempted<len(candidates):
-                from market_batch_v90 import QUOTE_WAVE_PAUSE_SECONDS
+                from qp_quote_limits import QUOTE_WAVE_PAUSE_SECONDS
                 import time
                 time.sleep(QUOTE_WAVE_PAUSE_SECONDS)
     result=pd.DataFrame(rows,columns=pd.Index(list(dict.fromkeys([*candidates.columns,*(k for row in rows for k in row)]))).union(['asof_price','scanned_at_utc','close','score','return_5d_pct','return_20d_pct','volatility_annual'],sort=False))

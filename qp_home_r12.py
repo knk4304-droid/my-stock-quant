@@ -98,7 +98,7 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
     from qp_current_gate_r60 import (completed_bars, exchange_zone, has_current_price,
                                      latest_completed_session)
     from qp_rank_r26 import rank as shared_rank, entry_condition, detail_alignment
-    from market_batch_v90 import QUOTE_RATE_COOLDOWN, QUOTE_WAVE_SIZE, QUOTE_WAVE_PAUSE_SECONDS, failure_category
+    from qp_quote_limits import QUOTE_RATE_COOLDOWN, QUOTE_WAVE_SIZE, QUOTE_WAVE_PAUSE_SECONDS, failure_category
     def quote_on_cooldown():
         until=pd.to_datetime(st.session_state.get('qp_quote_cooldown_until'),utc=True,errors='coerce')
         return pd.notna(until) and pd.Timestamp.now(tz='UTC')<until
