@@ -50,7 +50,11 @@ def contiguous_daily_bars(frame, sessions, *, zone, minimum=MIN_HISTORY):
 def calendar_sessions(calname, first_day, last_day):
     from exchange_calendars import get_calendar
     cal=get_calendar(calname)
-    return cal.sessions_in_range(pd.Timestamp(first_day),pd.Timestamp(last_day))
+    sessions=cal.sessions_in_range(pd.Timestamp(first_day),pd.Timestamp(last_day))
+    if calname=='XKRX':
+        from qp_current_gate_r60 import KR_CONFIRMED_CLOSURES
+        sessions=sessions[~sessions.strftime('%Y-%m-%d').isin(KR_CONFIRMED_CLOSURES)]
+    return sessions
 
 def validate_history(frame,ticker,now,*,minimum=MIN_HISTORY):
     from qp_current_gate_r60 import exchange_zone, latest_completed_session

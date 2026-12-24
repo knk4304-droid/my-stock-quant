@@ -3,6 +3,10 @@ from functools import lru_cache
 
 import pandas as pd
 
+# Official KRX 2026-05-20 closure notice; only confirmed dates.
+# https://kind.krx.co.kr/external/2026/05/20/000110/20260520000197/32154.htm
+KR_CONFIRMED_CLOSURES={'2026-06-03','2026-07-17'}
+
 
 def exchange_zone(ticker):
     domestic = str(ticker).upper().endswith(('.KS', '.KQ')) or ticker in ('^KS11', '^KQ11')
@@ -16,7 +20,7 @@ def _session_at(calendar_name, minute):
     calendar = get_calendar(calendar_name)
     local_day = minute.tz_convert(calendar.tz).date()
     session = calendar.date_to_session(local_day, direction='previous')
-    if calendar.session_close(session) > minute:
+    while calendar.session_close(session) > minute or (calendar_name=='XKRX' and str(session.date()) in KR_CONFIRMED_CLOSURES):
         session = calendar.previous_session(session)
     return session.date()
 
@@ -33,7 +37,10 @@ def completed_bars(frame, ticker, now=None):
     index = pd.DatetimeIndex(frame.index)
     if index.tz is not None:
         index = index.tz_convert(exchange_zone(ticker)).tz_localize(None)
-    return frame.loc[index.normalize() <= pd.Timestamp(session)].sort_index()
+    keep=index.normalize() <= pd.Timestamp(session)
+    if exchange_zone(ticker)=='Asia/Seoul':
+        keep &= ~index.normalize().isin(pd.to_datetime(sorted(KR_CONFIRMED_CLOSURES)))
+    return frame.loc[keep].sort_index()
 
 
 def has_current_price(ticker, asof, now=None):

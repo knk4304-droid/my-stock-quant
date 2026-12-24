@@ -41,3 +41,16 @@ class DailyIntegrityTests(unittest.TestCase):
         d=pd.DataFrame([dict(common,ticker='AAPL'), dict(common,ticker='OLD',asof_price='2026-12-22'),dict(common,ticker='NOMARK',session_history_verified=False),dict(common,ticker='EARLY',scanned_at_utc='2026-12-23T20:59:00Z'),dict(common,ticker='005930.KS',scanned_at_utc='2026-12-23T08:00:00Z')])
         out=current_verified_prices(d,'2026-12-24T00:00:00Z')
         self.assertEqual(out.ticker.tolist(),['AAPL','005930.KS'])
+
+    def test_krx_confirmed_closure_calendar_and_latest(self):
+        import importlib.util
+        if not importlib.util.find_spec('exchange_calendars'):
+            self.skipTest('exchange calendar package unavailable')
+        from qp_daily_integrity import calendar_sessions
+        from qp_current_gate_r60 import latest_completed_session,completed_bars
+        s=calendar_sessions('XKRX','2026-07-16','2026-07-20')
+        self.assertNotIn('2026-07-17',list(s.strftime('%Y-%m-%d')))
+        self.assertEqual(str(latest_completed_session('005930.KS','2026-07-17T09:00:00Z')),'2026-07-16')
+        self.assertIn('2026-07-17',list(calendar_sessions('XNYS','2026-07-16','2026-07-20').strftime('%Y-%m-%d')))
+        d=pd.DataFrame({'Close':[100.,101.,102.]},index=pd.to_datetime(['2026-07-16','2026-07-17','2026-07-20']))
+        self.assertEqual(list(completed_bars(d,'005930.KS','2026-07-20T09:00:00Z').index.strftime('%Y-%m-%d')),['2026-07-16','2026-07-20'])
