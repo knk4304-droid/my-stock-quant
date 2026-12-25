@@ -193,3 +193,6 @@ PR #13 commit 5219bcbf2299ee58ff257c4ab1dee0f0c48eab3b: app.py 국내 Naver 및 
 국내 2종목 표본의 실수신은 마스터에서만 대조했다. 시장 전체·미국·ETF 수급 및 비용 차감 독립 표본외 성과 미검증으로 수급 6개는 보류한다.
 
 [일일 진단 #28](https://github.com/knk4304-droid/my-stock-quant/pull/28) main 병합, GitHub Actions active. 매일 한국시간 21:17 예정. [비게시 검사 9개](https://github.com/knk4304-droid/my-stock-quant/actions/runs/51844492535) 통과, daily-quality 집계 artifact 확인. 예약 결과·거래소 달력·중복 및 결측·점수 집중·관망/보류 20%p 급증·화면 코드 확인. 전일 집계에 없는 새 진단 오류는 실패로 표시하고 같은 사유는 요약에 유지한다. 원본 OHLC 미제공 시 종가만 검사한다. 첫 예약 실행과 연속 회차 간 알림 중복 억제는 미확인. 기존 오전 10시 통합 점검 유지.
+
+### 2026-12-26 05:49 KST 운영 개별 차트 재검증
+- 공개 Streamlit 새 세션 추천 TOP20(스윙·전체·종합점수순)에서 20개 종목별 네이버 확대차트 URL을 직접 확인(영숫자 ETF 포함). 1위 BGF(027410) 링크 실제 클릭 시 새 탭에서 [Npay 증권 - BGF 차트](https://m.stock.naver.com/fchart/domestic/stock/027410) 열림, 이동평균·거래량 차트 UI 확인. #27 코드·국내 운영 반영 및 샘플 클릭 완료. 별도의 미국 실제 추천 클릭 및 물리적 스마트폰은 미확인. 추천 카드 표시상 상위 20개 점수 고유값 20종도 관찰(단일 스냅샷이며 성과 우위 증거 아님). 계좌/주문/권한 변경 없음.
