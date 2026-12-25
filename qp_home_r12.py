@@ -248,10 +248,15 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
     period=c1.selectbox('투자 기간',period_options,index=1,key='qp_period_choice')
     market=c2.selectbox('시장',['전체','한국 주식','미국 주식','국내 ETF','미국 ETF'],key='qp_market_choice')
     theme=c3.selectbox('관심 테마',['전체','반도체','AI·기술','금융','헬스케어','배당'],key='qp_theme_choice')
-    modes=ordered_modes(period)
+    flow_modes = ["외국인 순매수 강도 (검증 전)","외국인 순매수 증가 (검증 전)","외국인 순매수 가속 (검증 전)","수급 종합 (검증 전)","기관 순매수 강도 (검증 전)","외국인·기관 동반 순매수 (검증 전)"]
+    modes=ordered_modes(period) + flow_modes
     previous_mode=st.session_state.get('qp_strategy_selected','종합점수순')
-    sort_mode=c4.selectbox('정렬 기준',modes,index=modes.index(previous_mode) if previous_mode in modes else 0,format_func=mode_label,key='qp_strategy_'+str(period))
+    sort_mode=c4.selectbox('정렬 기준',modes,index=modes.index(previous_mode) if previous_mode in modes else 0,format_func=lambda m: m if m in flow_modes else mode_label(m),key='qp_strategy_'+str(period))
     st.session_state['qp_strategy_selected']=sort_mode
+    if sort_mode in flow_modes:
+        reason = '미국 주식과 ETF는 수급 출처와 단위가 확인되지 않았습니다.' if '미국' in market or 'ETF' in market else 'KIS 확정 거래일·금액 단위와 비용 반영 표본외 성과 검증 전입니다. 기술점수로 대체하지 않습니다.'
+        st.warning(f'{sort_mode} · 추천 보류 · {reason}')
+        return
     submitted=st.button('🔍 검색 · 추천종목 TOP10',type='primary',width='stretch')
     if submitted or 'qp_unified_filters' not in st.session_state:
         st.session_state['qp_unified_filters']=(period,market,theme)
