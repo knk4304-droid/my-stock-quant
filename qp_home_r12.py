@@ -9,7 +9,10 @@ from qp_classic_r22 import chart_url, rolling_points, outcome_status, strategy_r
 
 def stock_link(name,ticker):
     from html import escape
-    return f'<a href="{escape(chart_url(ticker),quote=True)}" target="_blank" rel="noopener noreferrer">{escape(str(name))}</a>'
+    url = chart_url(ticker)
+    if url is None:
+        return f'{escape(str(name))} (차트 링크 미확인)'
+    return f'<a href="{escape(url,quote=True)}" target="_blank" rel="noopener noreferrer">{escape(str(name))}</a>'
 
 DATA = Path(__file__).resolve().parent / 'market_scan_data'
 INDEXES = {'코스피':'^KS11','코스닥':'^KQ11','S&P 500':'^GSPC','나스닥':'^IXIC'}
@@ -498,7 +501,11 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
             with st.expander('ⓘ RSI·MACD 등 기술 지표와 설명 펼쳐보기',expanded=False):
                 st.markdown(detail_html(report),unsafe_allow_html=True)
             with st.expander('관련 뉴스와 차트',expanded=False):
-                st.link_button('차트 열기',chart_url(ticker))
+                chart = chart_url(ticker)
+                if chart is not None:
+                    st.link_button('차트 열기',chart)
+                else:
+                    st.caption('확인된 종목코드가 없어 차트 링크를 제공하지 않습니다.')
                 related,err=fetch_news(ticker_query(name,ticker),limit=4)
                 if err: st.info(err)
                 for article in related: st.markdown(f"[{article['title']}]({article['url']}) · {article['date']}")
@@ -636,7 +643,11 @@ def legacy_validation(st,period):
 
 def render_detail(st,name,ticker,report):
     from qp_r21_summary import summarize
-    st.link_button('선택 종목 실시간·지연 차트 열기',chart_url(ticker))
+    chart = chart_url(ticker)
+    if chart is not None:
+        st.link_button('선택 종목 실시간·지연 차트 열기',chart)
+    else:
+        st.caption('확인된 종목코드가 없어 차트 링크를 제공하지 않습니다.')
     try:
         age=(pd.Timestamp.now(tz='Asia/Seoul').date()-pd.Timestamp(report['기준일']).date()).days
         if age>4: st.warning(f'가격 기준일이 {age}일 전입니다. 휴장·시세 지연 여부를 확인하세요.')

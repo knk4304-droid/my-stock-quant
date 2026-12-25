@@ -245,8 +245,8 @@ def process_single_stock(ticker, market, name_map, engine, macro):
     raw = engine.calculate_raw_scores(df, macro, market, stock_name)
     r_1w_val, r_today, r_1d, r_2d, r_1w, r_1m, r_3m, r_1y = engine.calculate_returns(df)
     
-    code = ticker.split('.')[0]
-    link = f"https://finance.naver.com/item/main.naver?code={code}" if ticker.endswith(('.KS', '.KQ')) else f"https://finance.yahoo.com/quote/{ticker}"
+    from qp_classic_r22 import chart_url
+    link = chart_url(ticker)
     
     row = {
         '시장': market,
@@ -741,8 +741,12 @@ if admin_mode=='기존 고급 도구':
                         st.info('기준가를 입력하면 목표·손실 가격을 계산합니다.')
                 st.caption('재무·뉴스·공시의 실시간 검증은 포함되지 않습니다. 점수는 상승 확률이 아니며 목표·손실 가격은 사용자 가정에 불과합니다.')
                 st.caption(risk_notice(kind))
-                if selected_row.get('차트링크'):
-                    st.link_button('가격 차트 확인', selected_row['차트링크'])
+                from qp_classic_r22 import chart_url
+                chart = chart_url(selected_row.get('티커'))
+                if chart:
+                    st.link_button('가격 차트 확인', chart)
+                else:
+                    st.caption('종목 코드 미확인 · 차트 링크 제공 보류')
 
     # 추천 스냅샷은 사용자가 CSV로 저장해야 하며 자동으로 성과가 추적되지는 않습니다.
     from recommendation_audit import create_snapshot, coverage_report
