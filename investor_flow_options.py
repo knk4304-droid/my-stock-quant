@@ -1,4 +1,4 @@
-"""Research-only four-option flow ranking; preserves existing application options."""
+"""Research-only six-option flow ranking; preserves existing application options."""
 from investor_flow_discovery import discover
 from investor_flow_acceleration import acceleration
 
@@ -11,13 +11,14 @@ def append_options(existing):
 
 def percentile(rows,key):
     n=len(rows)
+    from bisect import bisect_left, bisect_right
     values=sorted(r[key] for r in rows)
-    return {r["symbol"]:100*(sum(v<r[key] for v in values)+.5*sum(v==r[key] for v in values))/n for r in rows} if n else {}
+    return {r['symbol']:50*(bisect_left(values,r[key])+bisect_right(values,r[key]))/n for r in rows} if n else {}
 
-def rank(rows,sessions,expected_session,universe,option,period=5,limit=10):
+def rank(rows,sessions,expected_session,universe,option,period=5,limit=20):
     if option in INSTITUTION_OPTIONS:
         from investor_flow_rank import rank as rank_flow
-        result=rank_flow(rows,sessions,expected_session,universe,period=period,option="institution" if option==INSTITUTION_OPTIONS[0] else "combined",limit=100)
+        result=rank_flow(rows,sessions,expected_session,universe,period=period,option="institution" if option==INSTITUTION_OPTIONS[0] else "combined",limit=limit)
         result["rows"]=[r for r in result["rows"] if r["institution_net_krw"]>0][:limit]
         if not 1<=limit<=100: raise ValueError("invalid limit")
         return result
