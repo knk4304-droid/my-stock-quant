@@ -1,7 +1,9 @@
 ﻿ticker,reason,market,category
-IBHF,insufficient price history,NYSE/OTHER,history_unavailable
-NDII,insufficient price history,NASDAQ,history_unavailable
-IBLY,insufficient price history,NYSE/OTHER,history_unavailable
-IBMO,insufficient price history,NYSE/OTHER,history_unavailable
-IBO,insufficient price history,NYSE/OTHER,history_unavailable
-ICOM,insufficient price history,NYSE/OTHER,history_unavailable
+PEPT,insufficient price history,NASDAQ,history_unavailable
+JDVM,insufficient price history,NYSE/OTHER,history_unavailable
+JEMP,insufficient price history,NYSE/OTHER,history_unavailable
+PFDM,insufficient price history,NASDAQ,history_unavailable
+JHMC,insufficient price history,NYSE/OTHER,history_unavailable
+PIVT,insufficient price history,NASDAQ,history_unavailable
+JIDG,insufficient price history,NYSE/OTHER,history_unavailable
+JOHI,insufficient price history,NYSE/OTHER,history_unavailable
