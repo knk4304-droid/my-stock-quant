@@ -181,3 +181,15 @@ PR #13 commit 5219bcbf2299ee58ff257c4ab1dee0f0c48eab3b: app.py 국내 Naver 및 
 
 ### 2026-12-26 05:30 KST 종목별 차트 직접 링크 수정
 - 사용자 지시: 추천종목을 클릭하면 전체시장 대신 해당 개별 종목 차트가 열리도록 수정. 독립 [PR #27](https://github.com/knk4304-droid/my-stock-quant/pull/27) exact head `820cdb6516fc00e35f7bae17a717866bb43210d3`, KRX 주식/ETF(영숫자 코드 포함)는 네이버 종목별 확대차트, 미국 주식/ETF는 Yahoo 개별종목 확대차트로 추천·상세·구버전 링크 통일. 유효하지 않거나 미확인 심볼은 링크 생성 금지. 실제 목적지 삼성전자·HPSP·KODEX200·0132D0·AAPL·SPY·BRK-B 개별 종목 화면 확인. 정확한 head CI [전체/갱신 51843464566](https://github.com/knk4304-droid/my-stock-quant/actions/runs/51843464566) 200 passed·14 subtests, [추천/상세 51843464546](https://github.com/knk4304-droid/my-stock-quant/actions/runs/51843464546), [지수 51843464557](https://github.com/knk4304-droid/my-stock-quant/actions/runs/51843464557) 모두 성공. 최신 main 수급 #25 ae03b403 유지하며 [squash 78baa954](https://github.com/knk4304-droid/my-stock-quant/commit/78baa9546173de9f370576c3f5af16bdd2773b63) 병합. 05:30 공개 Streamlit 새 추천 10개 실제 브라우저 DOM은 이전 주소를 계속 표시하여 운영 자동 반영/실휴대폰 확인은 미완료. 권한 없는 관리자 로그인/restart 금지, 새 자동 서비스 버전 확인 후 실제 click 검증. 롤백 필요시 #27 squash만 revert하여 수급 등 선행 변경 보존. 평가점수/수급/계좌/권한/비밀키/주문/자동매매 변경 없음.
+
+## 2026-12-26 추천 기준·수급·일일 오류 검사
+
+[수급 #25](https://github.com/knk4304-droid/my-stock-quant/pull/25), [정렬 #26](https://github.com/knk4304-droid/my-stock-quant/pull/26) 병합. #27 차트 수정을 보존한 최종 633c039e CI 3/3, 로컬 201개 및 하위 검사 14개 통과. 운영 Streamlit에서 TOP20, 수급 6개와 동반 순매수 보류 확인. 저장 자료로 앱 정렬 9개 각 20개 표시 확인. 실제 지표·단위와 상세를 일치시키고 선택 기준을 재조회 키와 저장 후보 우선순위에 반영했다. 진입 미충족으로 순위를 채우지 않는다. 과거 TOP10 기록은 그대로 둔다.
+
+[12/24 저장 자료](https://github.com/knk4304-droid/my-stock-quant/blob/fc86bb3506ad4f1a7f388ee3acf17e795377e161/market_scan_data/scores.csv) 4,733개 중 국내 주식 2,321개, ETF 1,040개, 미국 주식 772개, ETF 600개. 국내 주식 기술점수 고유 1,736개, 실험식 2,278개. 이진 추세 및 20일 등락률 포화로 기술점수 상한 87점, 기간별 평가에서 수익률·변동성 중복 가능. 단기/스윙/중기 종합 상위 20개의 표시 고유값은 소수 첫째→둘째 자리 16→20, 19→20, 14→17개. 손절거리 10% 초과 19/19/17개. 전체 진입 충족 270, 관찰 949, 보류 1,046, 재검증 56. 미국 주식 116/294/355/7. 매수관찰점수는 기간 공통, 동점 시 기간별 점수 적용. 연속형 점수 승격과 위험 완화 보류.
+
+기존 recommendation_history.csv의 종목·기준일·기간 중복 제거 후 양방향 각 20bp 가정. 1/5/20거래일 국내 표본 182/180/122개, 평균 +0.046/+1.216/+2.877%, 승률 35.71/42.78/49.18%. 미국 196/196/196개, 평균 −0.733/−2.890/−6.149%, 승률 35.20/28.57/19.90%. 추천 기록 이전 기준가가 포함되어 체결 가능 수익률, 독립 표본외 성과 또는 포트폴리오 낙폭으로 해석 금지.
+
+국내 2종목 표본의 실수신은 마스터에서만 대조했다. 시장 전체·미국·ETF 수급 및 비용 차감 독립 표본외 성과 미검증으로 수급 6개는 보류한다.
+
+[일일 진단 #28](https://github.com/knk4304-droid/my-stock-quant/pull/28) main 병합, GitHub Actions active. 매일 한국시간 21:17 예정. [비게시 검사 9개](https://github.com/knk4304-droid/my-stock-quant/actions/runs/51844492535) 통과, daily-quality 집계 artifact 확인. 예약 결과·거래소 달력·중복 및 결측·점수 집중·관망/보류 20%p 급증·화면 코드 확인. 전일 집계에 없는 새 진단 오류는 실패로 표시하고 같은 사유는 요약에 유지한다. 원본 OHLC 미제공 시 종가만 검사한다. 첫 예약 실행과 연속 회차 간 알림 중복 억제는 미확인. 기존 오전 10시 통합 점검 유지.
