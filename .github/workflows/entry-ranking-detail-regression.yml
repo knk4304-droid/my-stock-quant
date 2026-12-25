@@ -1,7 +1,7 @@
 name: Recommendation entry and detail regression
 on:
   pull_request:
-    paths: ['qp_rank_r26.py', 'qp_home_r12.py', 'test_entry_ranking_detail_consistency.py', '.github/workflows/entry-ranking-detail-regression.yml']
+    paths: ['qp_rank_r26.py', 'qp_daily_integrity.py', 'qp_discovery_r25.py', 'test_qp_daily_integrity.py', 'qp_home_r12.py', 'test_entry_ranking_detail_consistency.py', '.github/workflows/entry-ranking-detail-regression.yml']
   push:
     branches: ['fix/entry-ranking-detail-consistency']
 permissions:
@@ -14,6 +14,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install numpy pandas
-      - run: python -m unittest test_entry_ranking_detail_consistency
+      - run: pip install numpy pandas "exchange-calendars>=4.13.1,<5"
+      - run: python -m unittest test_entry_ranking_detail_consistency test_qp_daily_integrity test_ranking_history
       - run: python -m py_compile qp_home_r12.py qp_rank_r26.py

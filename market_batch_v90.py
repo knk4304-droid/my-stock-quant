@@ -320,10 +320,12 @@ def scan_one(ticker, *, completed_at=None):
     start = end - timedelta(days=190)
     h=yf.Ticker(ticker).history(start=start.isoformat(),end=end.isoformat(),interval='1d',
                               timeout=10,auto_adjust=True,raise_errors=True)
-    if completed_at is not None and not h.empty:
-        from qp_current_gate_r60 import completed_bars
-        h = completed_bars(h, ticker, completed_at)
-    return technical_score(h)
+    if h is None or h.empty:
+        return None
+    from qp_daily_integrity import validate_history
+    h = validate_history(h, ticker, instant)
+    result = technical_score(h)
+    return {**result,'session_history_verified':True} if result else None
 
 def market_receipt_rates(chosen, attempted_tickers, records):
     """Counts for this batch only; deferred symbols are not failed requests."""

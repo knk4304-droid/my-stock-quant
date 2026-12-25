@@ -32,7 +32,7 @@ def refresh_candidates(frame, fetch, limit=20, now=None):
             if not has_current_price(row['ticker'], result['asof_price'], now): return None, 'stale_session'
             # Never inherit a previous pattern or entry assessment from the catalog row.
             pattern_fields=('rebound','pullback','breakout','entry_judgment','entry_reason','entry_rsi','entry_risk_pct','entry_rr')
-            return {**row,**dict.fromkeys(pattern_fields,float('nan')),**result,'scanned_at_utc':now}, None
+            return {**row,**dict.fromkeys(pattern_fields,float('nan')),'session_history_verified':False,**result,'scanned_at_utc':now}, None
         except Exception as exc: return None, failure_category(f'{type(exc).__name__}: {exc}')
     failures={}
     with ThreadPoolExecutor(max_workers=QUOTE_WAVE_SIZE) as pool:

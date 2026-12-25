@@ -31,3 +31,25 @@ def valid_prices(frame, now=None):
         # Four calendar days tolerates ordinary weekends; longer holidays may reduce coverage.
         good &= ~mask | dates.between(day-pd.Timedelta(days=4),day)
     return d.loc[good].copy()
+
+def current_verified_prices(frame, now=None):
+    """Scheduled current rankings exclude legacy, stale or gap-unverified observations."""
+    from qp_daily_integrity import verified_marker
+    from qp_current_gate_r60 import latest_completed_session,exchange_zone
+    from exchange_calendars import get_calendar
+    d=valid_prices(frame,now)
+    if d.empty: return d
+    if 'scanned_at_utc' not in d: return d.iloc[0:0].copy()
+    d=d.loc[verified_marker(d)].copy()
+    if d.empty:return d
+    instant=pd.Timestamp.now(tz='UTC') if now is None else pd.to_datetime(now,utc=True)
+    stamps=pd.to_datetime(d.scanned_at_utc,utc=True,format='mixed',errors='coerce')
+    days=pd.to_datetime(d.asof_price,errors='coerce').dt.date
+    valid=stamps.le(instant)
+    for zone,calendar,anchor in [('Asia/Seoul','XKRX','^KS11'),('America/New_York','XNYS','^GSPC')]:
+        mask=d.ticker.map(exchange_zone).eq(zone)
+        if not mask.any():continue
+        day=latest_completed_session(anchor,instant)
+        close=get_calendar(calendar).session_close(pd.Timestamp(day))
+        valid &= ~mask | (days.eq(day)&stamps.ge(close))
+    return d.loc[valid].copy()

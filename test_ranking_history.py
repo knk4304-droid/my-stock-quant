@@ -19,7 +19,7 @@ class RankingHistoryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             p = Path(folder)
             now = datetime(2026, 11, 11, 5, 0, tzinfo=timezone.utc)
-            rows = [dict(ticker='AAA',name='Alpha',score=80,return_5d_pct=2,return_20d_pct=5,volatility_annual=.2,scanned_at_utc=now.isoformat(),market='NASDAQ',close=100,asof_price='2026-11-10'),dict(ticker='BBB',name='Beta',score=60,return_5d_pct=1,return_20d_pct=3,volatility_annual=.2,scanned_at_utc=now.isoformat(),market='NASDAQ',close=100,asof_price='2026-11-10')]
+            rows = [dict(ticker='AAA',name='Alpha',score=80,return_5d_pct=2,return_20d_pct=5,volatility_annual=.2,scanned_at_utc=now.isoformat(),market='NASDAQ',close=100,asof_price='2026-11-10',session_history_verified=True),dict(ticker='BBB',name='Beta',score=60,return_5d_pct=1,return_20d_pct=3,volatility_annual=.2,scanned_at_utc=now.isoformat(),market='NASDAQ',close=100,asof_price='2026-11-10',session_history_verified=True)]
             pd.DataFrame(rows).to_csv(p/'scores.csv', index=False)
             self.assertTrue(record_snapshot(p, now=now))
             rows[0]['score']=20
