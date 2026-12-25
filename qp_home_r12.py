@@ -260,6 +260,27 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
         st.info('변경한 투자 조건을 적용하려면 검색을 눌러 주세요.')
         return
     st.caption('권장 기간은 전략 특성에 따른 안내이며 실제 수익률 우위는 검증 중입니다.')
+    from investor_flow_ui import FLOW_MODES, show as show_flow
+    if sort_mode in FLOW_MODES:
+        # Isolated read-only research lane; never fall through to price-only ranking.
+        expected = None
+        sessions = []
+        tickers = []
+        if market in ('전체','한국 주식'):
+            try:
+                from exchange_calendars import get_calendar
+                instant = pd.Timestamp.now(tz='UTC')
+                expected = str(latest_completed_session('^KS11',instant))
+                end = pd.Timestamp(expected)
+                sessions = [str(s.date()) for s in get_calendar('XKRX').sessions_in_range(end-pd.Timedelta(days=100),end)]
+                pool = filtered_candidates(reusable_candidates(fresh,instant),'한국 주식',theme)
+                tickers = pool['ticker'].tolist()
+            except (ValueError, TypeError, KeyError, RuntimeError, ImportError):
+                expected = None
+                sessions = []
+                tickers = []
+        show_flow(st,tickers,expected,sessions,sort_mode,period,market)
+        return
     # R21.1: 전체 적격 후보를 먼저 평가하고 정렬한 후 TOP10으로 제한합니다.
     broad=current_top(fresh,period,market,theme,lambda d,p:rank_fn(d,p).head(len(d)))
     full=valid_prices(broad)
@@ -377,6 +398,8 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
         if not scores.empty:
             st.caption(f'전체 평가 {len(full)}개 · 기술점수 고유값 {scores.nunique()}개 · 범위 {scores.min():.2f}~{scores.max():.2f} · 동일 점수 비율 {(1-scores.nunique()/len(scores)):.1%}')
     st.caption(f'실제 정렬 기준: {sort_mode} · 추천점수는 상대 평가이며 상승 확률이 아닙니다.')
+    if sort_mode=='현재매수유망순':
+        st.caption('진입 상태와 공통 매수관찰점수가 우선이며, 투자기간별 추천점수는 동점 시 적용합니다. 기간별로 별도 검증된 진입전략이 아닙니다.')
     if not full.empty:
         classification=entry_condition(full)
         counts=classification.value_counts()
@@ -388,6 +411,19 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
         from qp_weekly import load
         show_validation(st, load(), '|'.join((period, market, theme)), period)
         return
+    from qp_score_diagnostics import describe as score_diagnostics
+    selected_scores=score_diagnostics(top)
+    if selected_scores:
+        st.caption(f"상위 {selected_scores['count']}개 기술점수: {selected_scores['min']:.2f}~{selected_scores['max']:.2f} · 고유값 {selected_scores['unique']}개")
+        with st.expander('기술점수 차이가 작은 이유와 연구 비교'):
+            st.write('기존 점수는 50점에서 이동평균선 대비 위치 ±12점, 20일선/60일선 관계 ±10점, 20일 수익률 최대 ±15점 및 변동성 감점을 반영합니다. 상승·추세·수익률 점수가 상한에 도달하고 변동성 감점이 없으면 87점으로 같아집니다.')
+            pair=score_diagnostics(common)
+            if pair and pair.get('paired'):
+                x=pair['paired']
+                st.caption(f"동일 입력 {x['count']}개 · 기존점수 고유값 {x['baseline_unique']}개 / 연속점수 연구 {x['challenger_unique']}개")
+                st.caption('연속점수는 구별력 연구 전용입니다. 실제 성과 우위·매수 조건 검증 전 순위나 진입 판단에는 사용하지 않습니다.')
+            else:
+                st.caption('동일 표본 연속점수 연구 자료를 확보하지 못했습니다.')
     top=top.copy().reset_index(drop=True)
     top['순위']=range(1,len(top)+1)
     age=(pd.Timestamp.now(tz='UTC')-pd.to_datetime(top['scanned_at_utc'],utc=True,errors='coerce')).dt.total_seconds()/3600
