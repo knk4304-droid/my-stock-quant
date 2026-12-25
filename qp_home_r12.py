@@ -50,7 +50,7 @@ def filtered_candidates(fresh, market, theme):
 
 def current_top(fresh, period, market, theme, rank_fn):
     view = filtered_candidates(fresh, market, theme)
-    return rank_fn(view, period).head(10) if not view.empty else view
+    return rank_fn(view, period) if not view.empty else view
 
 
 def refresh_pool(saved, catalog, market, theme, now, limit=60):
@@ -245,7 +245,7 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
                 st.markdown(f"[기사 원문 열기]({a['url']})")
         st.caption('뉴스는 약 30분 캐시됩니다. 제목만으로 호재·악재를 단정하지 않습니다.')
 
-    st.subheader('3. 추천종목 TOP10')
+    st.subheader('3. 추천종목 TOP20')
     from qp_strategy_menu import ordered_modes, mode_label
     c1,c2,c3,c4=st.columns([1.4,1,1,2.3])
     period=c1.selectbox('투자 기간',period_options,index=1,key='qp_period_choice')
@@ -260,7 +260,7 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
         reason = '미국 주식과 ETF는 수급 출처와 단위가 확인되지 않았습니다.' if '미국' in market or 'ETF' in market else 'KIS 확정 거래일·금액 단위와 비용 반영 표본외 성과 검증 전입니다. 기술점수로 대체하지 않습니다.'
         st.warning(f'{sort_mode} · 추천 보류 · {reason}')
         return
-    submitted=st.button('🔍 검색 · 추천종목 TOP10',type='primary',width='stretch')
+    submitted=st.button('🔍 검색 · 추천종목 TOP20',type='primary',width='stretch')
     if submitted or 'qp_unified_filters' not in st.session_state:
         st.session_state['qp_unified_filters']=(period,market,theme)
     active=st.session_state['qp_unified_filters']
@@ -268,13 +268,14 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
         st.info('변경한 투자 조건을 적용하려면 검색을 눌러 주세요.')
         return
     st.caption('권장 기간은 전략 특성에 따른 안내이며 실제 수익률 우위는 검증 중입니다.')
-    # R21.1: 전체 적격 후보를 먼저 평가하고 정렬한 후 TOP10으로 제한합니다.
-    broad=current_top(fresh,period,market,theme,lambda d,p:rank_fn(d,p).head(len(d)))
+    # R21.1: 전체 적격 후보를 먼저 평가하고 정렬한 후 TOP20으로 제한합니다.
+    broad=current_top(fresh,period,market,theme,rank_fn)
     full=valid_prices(broad)
     st.caption(f'최근 가격 및 필수 지표 확인 후보: {len(full):,}개 · 가격 기준일 4일 초과 제외(휴장 시 후보 감소 가능)')
     if not full.empty:
         full=shared_rank(full,period,entry=sort_mode=='현재매수유망순')
-    refresh_key=(period,market,theme)
+    from qp_rank_r26 import refresh_priority, option_rank, option_description, DIRECT
+    refresh_key=(period,market,theme,sort_mode)
     # User-requested default: refresh on every explicit search, not an optional second click.
     # Never silently substitute an older saved ranking after a failed live refresh.
     previous=st.session_state.get('qp_live_candidates')
@@ -310,7 +311,9 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
         # Prioritize saved leaders, then rotate across catalog markets.
         missing=stored.loc[~stored.ticker.isin(reuse.get('ticker',[]))] if not stored.empty else stored
         if not missing.empty:
-            missing=missing.assign(_priority=pd.to_numeric(missing.score,errors='coerce')).sort_values('_priority',ascending=False).drop(columns='_priority')
+            current=reusable_candidates(missing,now)
+            leaders=refresh_priority(current,period,sort_mode) if not current.empty else current
+            missing=pd.concat([leaders,missing],ignore_index=True).drop_duplicates('ticker')
         fallback=filtered_candidates(eligible(catalog),market,theme)
         if not fallback.empty:
             fallback=fallback.sort_values('ticker')
@@ -371,15 +374,15 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
     from qp_patterns import MODES, rank_pattern
     pattern_mode=sort_mode in MODES
     research_mode=sort_mode=='추세·위험균형순'
-    if pattern_mode:
-        full=rank_pattern(common,sort_mode)
-        st.caption(f'{sort_mode} · 기술 패턴 조건 충족 {len(full)}개 · 성과 검증 중. 실적·재무 미반영.')
-    elif research_mode:
-        full=comparison_all.copy()
-        st.caption('추세·위험균형 순위 · 실전 추천 성과 우위 미검증. 매매전략은 별도 기술 분석 참고값입니다.')
-    elif sort_mode in ('최근 5일 수익률순','최근 20일 수익률순','낮은 변동성순') and not full.empty:
-        col={'최근 5일 수익률순':'return_5d_pct','최근 20일 수익률순':'return_20d_pct','낮은 변동성순':'volatility_annual'}[sort_mode]
-        full=full.sort_values(col,ascending=sort_mode=='낮은 변동성순',kind='stable')
+    full=option_rank(common,period,sort_mode)
+    metric_label='정렬값 (%)' if sort_mode in DIRECT else '매수관찰점수' if sort_mode=='현재매수유망순' else '추천점수'
+    st.caption(option_description(period,sort_mode))
+    if sort_mode in ('종합점수순','추세·위험균형순','현재매수유망순'):
+        st.caption('기술은 50점에 20일선 상회 여부 ±12, 20·60일선 정배열 여부 ±10, 20일 등락률(±15 제한)을 더하고 연 변동성 0.5 초과분×15를 뺍니다. 최대 87점입니다. 수익률은 % 단위, 연 변동성은 비율(최대 3)입니다.' + ('' if sort_mode=='현재매수유망순' else ' 5일과 20일 수익률은 각각 ±25%, ±40%로 제한합니다.'))
+    if pattern_mode: st.caption('기술 패턴 충족 후보만 표시합니다. 실적과 재무는 미반영입니다.')
+    if sort_mode=='현재매수유망순' and not common.empty:
+        statuses=entry_condition(common)
+        st.caption(f'진입 조건 충족 {len(full)}개 · 추가 관찰 {statuses.eq("추가 관찰 필요").sum()}개 · 보류 {statuses.eq("매수보류").sum()}개 · 재검증 {statuses.eq("재검증 필요").sum()}개. 미충족 후보는 순위에서 제외합니다.')
     if not full.empty and 'score' in full:
         scores=pd.to_numeric(full['score'],errors='coerce').dropna()
         if not scores.empty:
@@ -390,7 +393,11 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
         counts=classification.value_counts()
         st.caption('전체 표시 대상 판정: '+ ' · '.join(f'{label} {int(counts.get(label,0))}개' for label in ('진입 조건 충족','추가 관찰 필요','매수보류','재검증 필요')))
         st.caption('진입 조건 충족은 기존 매수 판단 및 기존 5일 수익률 범위를 함께 충족한 경우이며 매매 지시가 아닙니다.')
-    top=full.head(10)
+    if not full.empty:
+        full=full.copy()
+        full['추천 참고점수']=full['매수관찰점수'] if sort_mode=='현재매수유망순' else full.ranking_score
+        st.caption(f'{metric_label} 고유값 {full["추천 참고점수"].nunique()}개 · 상위 20개 이내 표시값 {full["추천 참고점수"].head(20).round(2).nunique()}종')
+    top=full.head(20)
     if top.empty:
         st.warning('현재 검증된 추천 후보가 없습니다. 조회 상태를 확인하거나 잠시 후 다시 검색해 주세요.')
         from qp_weekly import load
@@ -409,14 +416,13 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
     ret['5일수익률'] = top['return_5d_pct']
     ret['20일수익률'] = top['return_20d_pct']
     table=pd.DataFrame({'순위':top['순위'],'종목':top['name'],'통화':top.ticker.map(lambda t:'KRW' if str(t).endswith(('.KS','.KQ')) else 'USD'),'시장구분':top['market'],'추천점수':top['추천 참고점수'],'기술점수':numeric('score'),'검증 일봉 가격':last,'가격 기준일':top['asof_price'],'분석 완료(KST)':top['업데이트 시각 (KST)']})
+    table['정렬항목']=metric_label
     for col in ret: table[col]=ret[col]
     allowed={'적극매수','분할매수','관망','매수보류'}
     judgments=top.get('entry_judgment',pd.Series(index=top.index,dtype=object))
     table['매수판단']=judgments.map(lambda v:v if isinstance(v,str) and v in allowed else '재검증 필요')
     table['진입상태']=entry_condition(top)
     table.loc[table['진입상태'].eq('재검증 필요'),'매수판단']='재검증 필요'
-    if sort_mode=='현재매수유망순' and not table['진입상태'].eq('진입 조건 충족').any():
-        st.warning('기존 진입 조건과 5일 수익률 조건을 모두 충족한 후보가 없습니다. 관찰·보류 후보만 표시합니다.')
     if table['매수판단'].eq('매수보류').all():
         st.warning('표시 후보 모두 매수보류입니다. 순위는 상대 평가이며 매수 조건 충족을 뜻하지 않습니다. 상세 분석에서 진입 조건과 데이터 기준일을 확인하세요.')
     st.caption('매수판단은 최신 완료 일봉 기반 조건부 기술 판단이며 실시간 매수 지시가 아닙니다. 신규 지표 미확보 시 재검증 필요로 표시합니다.')
@@ -433,7 +439,7 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
     </style>""",unsafe_allow_html=True)
     for i,r in table.iterrows():
         metrics=[]
-        for label,k in [('추천점수','추천점수'),('기술점수','기술점수'),('일봉 가격','검증 일봉 가격'),('오늘 %','오늘수익률'),('전일 %','전일수익률'),('5일 %','5일수익률'),('20일 %','20일수익률')]:
+        for label,k in [(metric_label,'추천점수'),('기술점수','기술점수'),('일봉 가격','검증 일봉 가격'),('오늘 %','오늘수익률'),('전일 %','전일수익률'),('5일 %','5일수익률'),('20일 %','20일수익률')]:
             v=r.get(k)
             value=f'{v:,.2f}' if pd.notna(v) else '—'
             if k=='검증 일봉 가격': value+=' '+str(r['통화'])
@@ -456,7 +462,7 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
         st.subheader(f'📌 {name} · 매매 전략 및 상세 분석')
         selected_row=table.loc[item.name]
         st.markdown('**선택한 추천 결과 (동일 평가 기록)**')
-        st.write(f"{selected_row['가격 기준일']} · 수정주가 {selected_row['검증 일봉 가격']:,.4f} {selected_row['통화']} · 추천점수 {selected_row['추천점수']} · 기술점수 {selected_row['기술점수']} · 매수판단 {selected_row['매수판단']}")
+        st.write(f"{selected_row['가격 기준일']} · 수정주가 {selected_row['검증 일봉 가격']:,.4f} {selected_row['통화']} · {selected_row.get('정렬항목','추천점수')} {selected_row['추천점수']:.2f} · 기술점수 {selected_row['기술점수']} · 매수판단 {selected_row['매수판단']}")
         st.caption('판정 근거: '+(item['entry_reason'] if selected_row['매수판단']!='재검증 필요' else '미확인'))
         if selected_row['매수판단'] in ('매수보류','재검증 필요'):
             st.warning('추천 기준상 '+str(selected_row['매수판단'])+'입니다. 아래 별도 기술평가의 긍정적 의견은 이 판정을 해제하지 않습니다.')

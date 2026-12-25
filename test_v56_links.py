@@ -19,7 +19,7 @@ class V56LinkTests(unittest.TestCase):
         self.assertNotIn("st.column_config.LinkColumn('차트'", HOME)
         self.assertIn("st.link_button('선택 종목 실시간·지연 차트 열기'", HOME)
     def test_sort_and_details_preserved(self):
-        self.assertIn('top=full.head(10)', HOME)
+        self.assertIn('top=full.head(20)', HOME)
         self.assertIn('render_detail(st,name,ticker,report)', HOME)
         self.assertIn('현재매수유망순', HOME)
     def test_live_and_batch_not_falsely_combined(self):

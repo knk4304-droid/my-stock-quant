@@ -68,3 +68,42 @@ def challenger_components(row, period):
     r5=float(np.clip(row['return_5d_pct'],-25,25)); r20=float(np.clip(row['return_20d_pct'],-40,40)); v=float(np.clip(row['volatility_annual'],0,3))
     w=1 if period.startswith('단기') else .6 if period.startswith('스윙') else .25 if period.startswith('중기') else 0
     return {'기술점수':float(row['score']), '상승 가속 기여':w*float(np.clip(r5-r20/4,-10,10)), '변동성 감점':-8*v, '과열 감점':-1.5*max(r5-8,0), '급락 감점':-max(-r5-7,0)}
+
+DIRECT={'최근 5일 수익률순':'return_5d_pct','최근 20일 수익률순':'return_20d_pct','낮은 변동성순':'volatility_annual'}
+ENTRY_MODE='현재매수유망순'
+
+def option_rank(frame,period,mode):
+    """One ordering for refresh priority and the verified display pool."""
+    from qp_patterns import MODES, rank_pattern
+    if frame.empty: return frame.copy()
+    d=rank(frame,period,entry=mode==ENTRY_MODE,challenger=mode=='추세·위험균형순')
+    if mode in MODES:
+        return rank_pattern(d,mode)
+    if mode==ENTRY_MODE:
+        return d.loc[d['진입조건충족']].copy()
+    if mode in DIRECT:
+        col=DIRECT[mode]
+        d=d.sort_values(col,ascending=col=='volatility_annual',kind='stable').copy()
+        d['ranking_score']=d[col]*(100 if col=='volatility_annual' else 1)
+    elif mode not in ('종합점수순','추세·위험균형순'):
+        raise ValueError('unknown ranking mode')
+    return d
+
+def refresh_priority(frame,period,mode):
+    priority=option_rank(frame,period,mode)
+    # Missing indicators can be retried, but never promoted to live results.
+    return pd.concat([priority[['ticker']],frame[['ticker']]]).drop_duplicates('ticker').merge(
+        frame.drop_duplicates('ticker'),on='ticker',how='left',sort=False)
+
+def option_description(period,mode):
+    idx=next((i for i,p in enumerate(('단기','스윙','중기')) if period.startswith(p)),3)
+    if mode in DIRECT: return mode+' · 실제 지표(%) 기준, 변동성은 낮은 순'
+    if mode==ENTRY_MODE:
+        return '진입 조건 충족만 · 기술×0.45 + 5일×0.6 + 20일×0.2 − 변동성×12 − 5일 5% 초과분×1.5 · 수익률 ±20/30% 제한, 동점은 기간별 종합점수순'
+    if mode=='추세·위험균형순':
+        return f'기술 + 가속×{(1,.6,.25,0)[idx]} − 변동성×8 − 과열×1.5 − 급락 · 가속은 5일−20일/4 (±10), 과열 8% 초과, 급락 −7% 미만'
+    if mode=='종합점수순':
+        return ('기술×0.5 + 5일×0.8 − 변동성×12','기술×0.6 + 5일×0.35 + 20일×0.25 − 변동성×10','기술×0.7 + 20일×0.35 − 변동성×10','기술×0.8 + 20일×0.15 − 변동성×18')[idx]
+    return {'반등유망순':'낙폭 20 · 지지 근접 25 · 회복 25 · 거래량 10 · 손익비 20',
+            '눌림목매수유망순':'추세 25 · 이평 근접 20 · 조정 15 · 회복 15 · 거래량 10 · 손익비 15',
+            '추세돌파유망순':'돌파폭 25 · 거래량 20 · 회복 20 · 추세 15 · 저항 근접 10 · 손익비 10'}[mode]
