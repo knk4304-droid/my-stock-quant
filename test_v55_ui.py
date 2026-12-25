@@ -12,7 +12,7 @@ class V55DisplayTests(unittest.TestCase):
         home=Path(__file__).with_name('qp_home_r12.py').read_text(encoding='utf-8')
         self.assertIn('QUANTPILOT Classic',dashboard)
         self.assertIn('show_unified_home(st, fresh',dashboard)
-        self.assertIn('추천종목 TOP10',home)
+        self.assertIn('추천종목 TOP20',home)
         self.assertIn('qp-rank-grid',home)
         self.assertIn('repeat(auto-fit,minmax(90px,1fr))',home)
 

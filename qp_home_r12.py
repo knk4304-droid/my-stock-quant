@@ -47,7 +47,7 @@ def filtered_candidates(fresh, market, theme):
 
 def current_top(fresh, period, market, theme, rank_fn):
     view = filtered_candidates(fresh, market, theme)
-    return rank_fn(view, period).head(10) if not view.empty else view
+    return rank_fn(view, period) if not view.empty else view
 
 
 def refresh_pool(saved, catalog, market, theme, now, limit=60):
@@ -266,7 +266,7 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
         return
     st.caption('권장 기간은 전략 특성에 따른 안내이며 실제 수익률 우위는 검증 중입니다.')
     # R21.1: 전체 적격 후보를 먼저 평가하고 정렬한 후 TOP20으로 제한합니다.
-    broad=current_top(fresh,period,market,theme,lambda d,p:rank_fn(d,p).head(len(d)))
+    broad=current_top(fresh,period,market,theme,rank_fn)
     full=valid_prices(broad)
     st.caption(f'최근 가격 및 필수 지표 확인 후보: {len(full):,}개 · 가격 기준일 4일 초과 제외(휴장 시 후보 감소 가능)')
     if not full.empty:
