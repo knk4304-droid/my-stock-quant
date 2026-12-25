@@ -1,61 +1,7 @@
 ﻿ticker,reason,market,category
-GMIX,insufficient price history,NYSE/OTHER,history_unavailable
-GMMA,insufficient price history,NYSE/OTHER,history_unavailable
-LIS,insufficient price history,NASDAQ,history_unavailable
-0236J0.KS,insufficient price history,KR ETF,history_unavailable
-0238C0.KS,insufficient price history,KR ETF,history_unavailable
-0240J0.KS,insufficient price history,KR ETF,history_unavailable
-0241D0.KS,insufficient price history,KR ETF,history_unavailable
-0241R0.KS,insufficient price history,KR ETF,history_unavailable
-0242S0.KS,insufficient price history,KR ETF,history_unavailable
-0243M0.KS,insufficient price history,KR ETF,history_unavailable
-0246X0.KS,insufficient price history,KR ETF,history_unavailable
-0247S0.KS,insufficient price history,KR ETF,history_unavailable
-0252P0.KS,insufficient price history,KR ETF,history_unavailable
-0252V0.KS,insufficient price history,KR ETF,history_unavailable
-0254C0.KS,insufficient price history,KR ETF,history_unavailable
-0254H0.KS,insufficient price history,KR ETF,history_unavailable
-0254S0.KS,insufficient price history,KR ETF,history_unavailable
-0254W0.KS,insufficient price history,KR ETF,history_unavailable
-0255D0.KS,insufficient price history,KR ETF,history_unavailable
-0255E0.KS,insufficient price history,KR ETF,history_unavailable
-0255G0.KS,insufficient price history,KR ETF,history_unavailable
-0256C0.KS,insufficient price history,KR ETF,history_unavailable
-0256E0.KS,insufficient price history,KR ETF,history_unavailable
-0258B0.KS,insufficient price history,KR ETF,history_unavailable
-0258N0.KS,insufficient price history,KR ETF,history_unavailable
-LOVI,insufficient price history,NASDAQ,history_unavailable
-0259R0.KS,insufficient price history,KR ETF,history_unavailable
-0260F0.KS,insufficient price history,KR ETF,history_unavailable
-0261H0.KS,insufficient price history,KR ETF,history_unavailable
-0262B0.KS,insufficient price history,KR ETF,history_unavailable
-0262Y0.KS,insufficient price history,KR ETF,history_unavailable
-0269L0.KS,insufficient price history,KR ETF,history_unavailable
-0269M0.KS,insufficient price history,KR ETF,history_unavailable
-0269N0.KS,insufficient price history,KR ETF,history_unavailable
-0270V0.KS,insufficient price history,KR ETF,history_unavailable
-0271B0.KS,insufficient price history,KR ETF,history_unavailable
-GQGG,insufficient price history,NYSE/OTHER,history_unavailable
-0272E0.KS,insufficient price history,KR ETF,history_unavailable
-0273G0.KS,insufficient price history,KR ETF,history_unavailable
-0273T0.KS,insufficient price history,KR ETF,history_unavailable
-0277X0.KS,insufficient price history,KR ETF,history_unavailable
-0278H0.KS,insufficient price history,KR ETF,history_unavailable
-0278L0.KS,insufficient price history,KR ETF,history_unavailable
-0279A0.KS,insufficient price history,KR ETF,history_unavailable
-0279G0.KS,insufficient price history,KR ETF,history_unavailable
-0280G0.KS,insufficient price history,KR ETF,history_unavailable
-0281D0.KS,insufficient price history,KR ETF,history_unavailable
-0281M0.KS,insufficient price history,KR ETF,history_unavailable
-0281P0.KS,insufficient price history,KR ETF,history_unavailable
-0282E0.KS,insufficient price history,KR ETF,history_unavailable
-0282Y0.KS,insufficient price history,KR ETF,history_unavailable
-0284X0.KS,insufficient price history,KR ETF,history_unavailable
-0285K0.KS,insufficient price history,KR ETF,history_unavailable
-0286E0.KS,insufficient price history,KR ETF,history_unavailable
-0288A0.KS,insufficient price history,KR ETF,history_unavailable
-0289C0.KS,insufficient price history,KR ETF,history_unavailable
-GSCZ,insufficient price history,NYSE/OTHER,history_unavailable
-GSEF,insufficient price history,NYSE/OTHER,history_unavailable
-GSGF,insufficient price history,NYSE/OTHER,history_unavailable
-LYCA,insufficient price history,NASDAQ,history_unavailable
+IBHF,insufficient price history,NYSE/OTHER,history_unavailable
+NDII,insufficient price history,NASDAQ,history_unavailable
+IBLY,insufficient price history,NYSE/OTHER,history_unavailable
+IBMO,insufficient price history,NYSE/OTHER,history_unavailable
+IBO,insufficient price history,NYSE/OTHER,history_unavailable
+ICOM,insufficient price history,NYSE/OTHER,history_unavailable
