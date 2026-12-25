@@ -13,8 +13,24 @@ def test_actual_archive_rolling_crosses_monday():
     assert rolling_points(records,'unknown','X',pd.Timestamp('2026-11-17 12:00',tz='Asia/Seoul')).empty
 
 def test_chart_links():
-    assert chart_url('186230.KQ').endswith('code=186230')
-    assert chart_url('NVDA').endswith('/NVDA/chart/')
+    assert chart_url('186230.KQ') == 'https://m.stock.naver.com/fchart/domestic/stock/186230'
+    assert chart_url('005930.KS') == 'https://m.stock.naver.com/fchart/domestic/stock/005930'
+    assert chart_url('069500.KS') == 'https://m.stock.naver.com/fchart/domestic/stock/069500'
+    assert chart_url('0132d0.ks') == 'https://m.stock.naver.com/fchart/domestic/stock/0132D0'
+    assert chart_url(' NVDA ') == 'https://finance.yahoo.com/chart/NVDA/'
+    assert chart_url('SPY') == 'https://finance.yahoo.com/chart/SPY/'
+    assert chart_url('BRK-B') == 'https://finance.yahoo.com/chart/BRK-B/'
+    for invalid in (None, '', 5930, '005930', '12345.KS', 'ABCDE0.KS',
+                    '005930.KS/other', 'BRK.B', 'AAPL.US', 'AAPL?x=1',
+                    'AAPL/../', '^GSPC', '<script>'):
+        assert chart_url(invalid) is None
+
+def test_recommendation_name_link_escapes_and_blocks_invalid():
+    from qp_home_r12 import stock_link
+    assert 'href="https://m.stock.naver.com/fchart/domestic/stock/0132D0"' in stock_link('ETF', '0132D0.KS')
+    assert 'href="https://finance.yahoo.com/chart/AAPL/"' in stock_link('Apple', 'AAPL')
+    invalid = stock_link('<script>', '005930')
+    assert 'href=' not in invalid and '&lt;script&gt;' in invalid and '미확인' in invalid
 
 def test_outcome_no_lookahead_and_after_close():
     s={'captured':'2026-11-12T15:00:00+09:00','outcomes':{'A.KS':{}}}

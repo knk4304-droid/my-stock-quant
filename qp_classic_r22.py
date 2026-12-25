@@ -1,14 +1,25 @@
 """Classic-only UI helpers; no fabricated history or trade signals."""
 import math
+import re
 from urllib.parse import quote
 import pandas as pd
 
 
 def chart_url(ticker):
-    t=str(ticker).upper().strip()
-    if t.endswith(('.KS','.KQ')) and t[:-3].isdigit():
-        return 'https://finance.naver.com/item/main.naver?code='+t[:-3]
-    return 'https://finance.yahoo.com/quote/'+quote(t,safe='')+'/chart/'
+    """Direct, symbol-specific chart URL, or None for an unresolved ticker.
+
+    KR codes are the six-character catalog identities, including new ETF
+    codes with letters. US symbols are already normalized by the directory:
+    do not invent an exchange suffix or translate ambiguous punctuation.
+    """
+    if not isinstance(ticker, str):
+        return None
+    t = ticker.strip().upper()
+    if re.fullmatch(r'[0-9][0-9A-Z]{5}\.(?:KS|KQ)', t):
+        return 'https://m.stock.naver.com/fchart/domestic/stock/' + quote(t[:-3], safe='')
+    if re.fullmatch(r'[A-Z][A-Z0-9]{0,14}|[A-Z][A-Z0-9]{0,11}-[A-Z]', t):
+        return 'https://finance.yahoo.com/chart/' + quote(t, safe='') + '/'
+    return None
 
 
 def rolling_points(records,group,ticker,now,days=7):
