@@ -3,7 +3,7 @@ on:
   push:
     branches: [fix/collection-failure-diagnostics]
   pull_request:
-    paths: ['market_batch_v90.py','test_collection_failure_diagnostics.py']
+    paths: ['market_batch_v90.py','test_collection_failure_diagnostics.py','forward_validation_v95.py','test_forward_validation_v95.py']
 permissions:
   contents: read
 jobs:
@@ -15,5 +15,5 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install numpy pandas yfinance requests exchange-calendars
-      - run: python -m unittest test_collection_failure_diagnostics
+      - run: python -m unittest test_collection_failure_diagnostics test_forward_validation_v95
       - run: python -m py_compile market_batch_v90.py
