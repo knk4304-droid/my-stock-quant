@@ -1,0 +1,18 @@
+name: Ranking diagnostics tests
+on:
+  pull_request:
+    paths: ['qp_rank_diagnostics.py', 'test_qp_rank_diagnostics.py', '.github/workflows/rank-diagnostics.yml']
+  push:
+    branches: ['research/ranking-discrimination']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy pandas
+      - run: python -m unittest test_qp_rank_diagnostics
