@@ -193,6 +193,10 @@ RACC,Research Alliance Corporation III - Class A Ordinary Shares,NASDAQ,STOCK
 BEPC,Brookfield Renewable Corporation Brookfield Renewable Corporation Class A Subordinate Voting Shares,NYSE/OTHER,STOCK
 CABO,"Cable One, Inc. Common Stock",NYSE/OTHER,STOCK
 LVWR,"LiveWire Group, Inc. Common Stock",NYSE/OTHER,STOCK
+PULM,"Pulmatrix, Inc. - Common Stock",NASDAQ,STOCK
+UPLD,"Upland Software, Inc. - Common Stock",NASDAQ,STOCK
+CPAC,Cementos Pacasmayo S.A.A. American Depositary Shares (Each representing five Common Shares),NYSE/OTHER,STOCK
+DEEP,Acquirers Small and Micro Deep Value ETF,NYSE/OTHER,ETF
 AAAP,Pacer Barings CLO Market Flex ETF,NASDAQ,ETF
 AACG,"ATA Creativity Global - American Depositary Shares, each representing two common shares",NASDAQ,STOCK
 AACI,Armada Acquisition Corp. III - Class A Ordinary Share,NASDAQ,STOCK
@@ -2922,6 +2926,7 @@ MTRI,"Mentari Therapeutics, Inc. - Common Stock",NASDAQ,STOCK
 MTRX,Matrix Service Company - Common Stock,NASDAQ,STOCK
 MTSI,"MACOM Technology Solutions Holdings, Inc. - Common Stock",NASDAQ,STOCK
 MTVA,MetaVia Inc.  - Common Stock,NASDAQ,STOCK
+MTXL,"Eos SENOLYTIX, Inc.  - Common Stock",NASDAQ,STOCK
 MU,"Micron Technology, Inc. - Common Stock",NASDAQ,STOCK
 MUD,Direxion Daily MU Bear 1X ETF,NASDAQ,ETF
 MUY,YieldMax MU Option Income Strategy ETF,NASDAQ,ETF
@@ -3539,7 +3544,6 @@ PTOR,Praetorian Acquisition Corp. - Class A Ordinary Shares,NASDAQ,STOCK
 PTRN,Pattern Group Inc. - Series A Common Stock,NASDAQ,STOCK
 PUBM,"PubMatic, Inc. - Class A Common Stock",NASDAQ,STOCK
 PUI,Invesco Dorsey Wright Utilities Momentum ETF,NASDAQ,ETF
-PULM,"Pulmatrix, Inc. - Common Stock",NASDAQ,STOCK
 PURR,Hyperliquid Strategies Inc - Common Stock,NASDAQ,STOCK
 PUSA,Powerus Corporation - Common Stock,NASDAQ,STOCK
 PVLA,"Palvella Therapeutics, Inc. - Common Stock",NASDAQ,STOCK
@@ -4439,7 +4443,6 @@ UPB,"Upstream Bio, Inc. - Common Stock",NASDAQ,STOCK
 UPBD,"Upbound Group, Inc. - Common Stock",NASDAQ,STOCK
 UPC,Universe Pharmaceuticals Inc - Class A Ordinary Shares,NASDAQ,STOCK
 UPGR,Xtrackers US Green Infrastructure Select Equity ETF,NASDAQ,ETF
-UPLD,"Upland Software, Inc. - Common Stock",NASDAQ,STOCK
 UPST,"Upstart Holdings, Inc. - Common stock",NASDAQ,STOCK
 UPWK,Upwork Inc. - Common Stock,NASDAQ,STOCK
 UPXI,"Upexi, Inc. - Common Stock",NASDAQ,STOCK
@@ -4758,7 +4761,7 @@ XPU,KICK CPU Index ETF,NASDAQ,ETF
 XQQI,NEOS Boosted Nasdaq-100 High Income ETF,NASDAQ,ETF
 XRAY,DENTSPLY SIRONA Inc. - Common Stock,NASDAQ,STOCK
 XRPC,Canary XRP ETF,NASDAQ,ETF
-XRPI,Volatility Shares Trust XRP ETF,NASDAQ,ETF
+XRPI,XRP ETF,NASDAQ,ETF
 XRPN,Evernorth Holdings Inc. - Class A Ordinary Shares,NASDAQ,STOCK
 XRTX,XORTX Therapeutics Inc. - Common Shares,NASDAQ,STOCK
 XRX,Xerox Holdings Corporation - Common Stock,NASDAQ,STOCK
@@ -5280,7 +5283,7 @@ AWAY,Amplify Travel Tech ETF,NYSE/OTHER,ETF
 AWF,Alliancebernstein Global High Income Fund,NYSE/OTHER,STOCK
 AWI,Armstrong World Industries Inc Common Stock,NYSE/OTHER,STOCK
 AWK,"American Water Works Company, Inc. Common Stock",NYSE/OTHER,STOCK
-AWP,abrdn Global Premier Properties Fund Common Shares of Beneficial Interest,NYSE/OTHER,STOCK
+AWP,Aberdeen World Property Fund Common Shares of Beneficial Interest,NYSE/OTHER,STOCK
 AWR,American States Water Company Common Stock,NYSE/OTHER,STOCK
 AWX,Avalon Holdings Corporation Common Stock,NYSE/OTHER,STOCK
 AX,"Axos Financial, Inc. Common Stock",NYSE/OTHER,STOCK
@@ -5992,7 +5995,6 @@ COUR,"Coursera, Inc. Common Stock",NYSE/OTHER,STOCK
 COWZ,Pacer US Cash Cows 100 ETF,NYSE/OTHER,ETF
 CP,Canadian Pacific Kansas City Limited Common Shares,NYSE/OTHER,STOCK
 CPA,"Copa Holdings, S.A. Class A Common Stock",NYSE/OTHER,STOCK
-CPAC,Cementos Pacasmayo S.A.A. American Depositary Shares (Each representing five Common Shares),NYSE/OTHER,STOCK
 CPAI,Counterpoint Quantitative Equity ETF,NYSE/OTHER,ETF
 CPAY,"Corpay, Inc. Common Stock",NYSE/OTHER,STOCK
 CPER,United States Copper Index Fund ETV,NYSE/OTHER,ETF
@@ -6240,7 +6242,6 @@ DECW,AllianzIM U.S. Large Cap Buffer20 Dec ETF,NYSE/OTHER,ETF
 DECZ,TrueShares Structured Outcome (December) ETF,NYSE/OTHER,ETF
 DEED,First Trust Securitized Plus ETF,NYSE/OTHER,ETF
 DEEF,Xtrackers FTSE Developed ex US Multifactor ETF,NYSE/OTHER,ETF
-DEEP,Acquirers Small and Micro Deep Value ETF,NYSE/OTHER,ETF
 DEFR,Aptus Deferred Income ETF,NYSE/OTHER,ETF
 DEHP,Dimensional Emerging Markets High Profitability ETF,NYSE/OTHER,ETF
 DEI,"Douglas Emmett, Inc. Common Stock",NYSE/OTHER,STOCK
