@@ -1,8 +1,275 @@
 ﻿ticker,reason,market,category
-OGN,insufficient price history,NYSE/OTHER,history_unavailable
-ULTI,insufficient price history,NASDAQ,history_unavailable
-OOOO,insufficient price history,NYSE/OTHER,history_unavailable
-OPAY,insufficient price history,NYSE/OTHER,history_unavailable
-OPTC,insufficient price history,NYSE/OTHER,history_unavailable
-OPTO,insufficient price history,NYSE/OTHER,history_unavailable
-OVQ,insufficient price history,NYSE/OTHER,history_unavailable
+417180.KQ,latest completed session missing,KOSDAQ,stale_session
+0178H0.KS,latest completed session missing,KR ETF,stale_session
+011930.KS,latest completed session missing,KOSPI,stale_session
+138070.KQ,latest completed session missing,KOSDAQ,stale_session
+0180V0.KS,latest completed session missing,KR ETF,stale_session
+013580.KS,latest completed session missing,KOSPI,stale_session
+016360.KS,latest completed session missing,KOSPI,stale_session
+388610.KQ,latest completed session missing,KOSDAQ,stale_session
+0181B0.KS,latest completed session missing,KR ETF,stale_session
+0181L0.KS,latest completed session missing,KR ETF,stale_session
+415380.KQ,latest completed session missing,KOSDAQ,stale_session
+016450.KS,latest completed session missing,KOSPI,stale_session
+359090.KQ,latest completed session missing,KOSDAQ,stale_session
+016590.KS,latest completed session missing,KOSPI,stale_session
+0182R0.KS,latest completed session missing,KR ETF,stale_session
+267790.KQ,latest completed session missing,KOSDAQ,stale_session
+018260.KS,latest completed session missing,KOSPI,stale_session
+0182S0.KS,latest completed session missing,KR ETF,stale_session
+023000.KS,latest completed session missing,KOSPI,stale_session
+198940.KQ,latest completed session missing,KOSDAQ,stale_session
+0183J0.KS,latest completed session missing,KR ETF,stale_session
+192390.KQ,latest completed session missing,KOSDAQ,stale_session
+0183V0.KS,latest completed session missing,KR ETF,stale_session
+028260.KS,latest completed session missing,KOSPI,stale_session
+058110.KQ,latest completed session missing,KOSDAQ,stale_session
+029530.KS,latest completed session missing,KOSPI,stale_session
+0184E0.KS,latest completed session missing,KR ETF,stale_session
+208350.KQ,latest completed session missing,KOSDAQ,stale_session
+0184L0.KS,latest completed session missing,KR ETF,stale_session
+029780.KS,latest completed session missing,KOSPI,stale_session
+290090.KQ,latest completed session missing,KOSDAQ,stale_session
+0184N0.KS,latest completed session missing,KR ETF,stale_session
+031430.KS,latest completed session missing,KOSPI,stale_session
+032830.KS,latest completed session missing,KOSPI,stale_session
+464280.KQ,latest completed session missing,KOSDAQ,stale_session
+0184V0.KS,latest completed session missing,KR ETF,stale_session
+204610.KQ,latest completed session missing,KOSDAQ,stale_session
+0185L0.KS,latest completed session missing,KR ETF,stale_session
+035150.KS,latest completed session missing,KOSPI,stale_session
+057680.KQ,latest completed session missing,KOSDAQ,stale_session
+0186L0.KS,latest completed session missing,KR ETF,stale_session
+035510.KS,latest completed session missing,KOSPI,stale_session
+039570.KS,latest completed session missing,KOSPI,stale_session
+033830.KQ,latest completed session missing,KOSDAQ,stale_session
+0186S0.KS,latest completed session missing,KR ETF,stale_session
+YBST,insufficient price history,NASDAQ,history_unavailable
+0189B0.KS,latest completed session missing,KR ETF,stale_session
+053210.KS,latest completed session missing,KOSPI,stale_session
+131290.KQ,latest completed session missing,KOSDAQ,stale_session
+425040.KQ,latest completed session missing,KOSDAQ,stale_session
+YBTY,insufficient price history,NASDAQ,history_unavailable
+0189Z0.KS,latest completed session missing,KR ETF,stale_session
+053690.KS,latest completed session missing,KOSPI,stale_session
+241790.KQ,latest completed session missing,KOSDAQ,stale_session
+068290.KS,latest completed session missing,KOSPI,stale_session
+0190C0.KS,latest completed session missing,KR ETF,stale_session
+104480.KQ,latest completed session missing,KOSDAQ,stale_session
+0190G0.KS,latest completed session missing,KR ETF,stale_session
+088260.KS,latest completed session missing,KOSPI,stale_session
+081150.KQ,latest completed session missing,KOSDAQ,stale_session
+089860.KS,latest completed session missing,KOSPI,stale_session
+0190M0.KS,latest completed session missing,KR ETF,stale_session
+YFOR,insufficient price history,NASDAQ,history_unavailable
+440110.KQ,latest completed session missing,KOSDAQ,stale_session
+095570.KS,latest completed session missing,KOSPI,stale_session
+0190Y0.KS,latest completed session missing,KR ETF,stale_session
+0191B0.KS,latest completed session missing,KR ETF,stale_session
+100250.KS,latest completed session missing,KOSPI,stale_session
+388870.KQ,latest completed session missing,KOSDAQ,stale_session
+177830.KQ,latest completed session missing,KOSDAQ,stale_session
+0236J0.KS,insufficient price history,KR ETF,history_unavailable
+102260.KS,latest completed session missing,KOSPI,stale_session
+102460.KS,latest completed session missing,KOSPI,stale_session
+387570.KQ,latest completed session missing,KOSDAQ,stale_session
+0241D0.KS,insufficient price history,KR ETF,history_unavailable
+0243M0.KS,insufficient price history,KR ETF,history_unavailable
+441270.KQ,latest completed session missing,KOSDAQ,stale_session
+104700.KS,latest completed session missing,KOSPI,stale_session
+483350.KQ,latest completed session missing,KOSDAQ,stale_session
+0246X0.KS,insufficient price history,KR ETF,history_unavailable
+105840.KS,latest completed session missing,KOSPI,stale_session
+117580.KS,latest completed session missing,KOSPI,stale_session
+188040.KQ,latest completed session missing,KOSDAQ,stale_session
+0247S0.KS,insufficient price history,KR ETF,history_unavailable
+0252P0.KS,insufficient price history,KR ETF,history_unavailable
+128820.KS,latest completed session missing,KOSPI,stale_session
+311390.KQ,latest completed session missing,KOSDAQ,stale_session
+226330.KQ,latest completed session missing,KOSDAQ,stale_session
+0252V0.KS,insufficient price history,KR ETF,history_unavailable
+145990.KS,latest completed session missing,KOSPI,stale_session
+145995.KS,latest completed session missing,KOSPI,stale_session
+047080.KQ,latest completed session missing,KOSDAQ,stale_session
+0254C0.KS,insufficient price history,KR ETF,history_unavailable
+0254H0.KS,insufficient price history,KR ETF,history_unavailable
+115480.KQ,latest completed session missing,KOSDAQ,stale_session
+234080.KS,latest completed session missing,KOSPI,stale_session
+179530.KQ,latest completed session missing,KOSDAQ,stale_session
+0254S0.KS,insufficient price history,KR ETF,history_unavailable
+272550.KS,latest completed session missing,KOSPI,stale_session
+301300.KQ,latest completed session missing,KOSDAQ,stale_session
+294870.KS,latest completed session missing,KOSPI,stale_session
+0254W0.KS,insufficient price history,KR ETF,history_unavailable
+0255D0.KS,insufficient price history,KR ETF,history_unavailable
+123750.KQ,latest completed session missing,KOSDAQ,stale_session
+298690.KS,latest completed session missing,KOSPI,stale_session
+457600.KQ,latest completed session missing,KOSDAQ,stale_session
+0255E0.KS,insufficient price history,KR ETF,history_unavailable
+432320.KS,latest completed session missing,KOSPI,stale_session
+448730.KS,latest completed session missing,KOSPI,stale_session
+389680.KQ,latest completed session missing,KOSDAQ,stale_session
+0255G0.KS,insufficient price history,KR ETF,history_unavailable
+487570.KS,latest completed session missing,KOSPI,stale_session
+236810.KQ,latest completed session missing,KOSDAQ,stale_session
+0256C0.KS,insufficient price history,KR ETF,history_unavailable
+406820.KQ,latest completed session missing,KOSDAQ,stale_session
+0256E0.KS,insufficient price history,KR ETF,history_unavailable
+480370.KS,latest completed session missing,KOSPI,stale_session
+000270.KS,latest completed session missing,KOSPI,stale_session
+079000.KQ,latest completed session missing,KOSDAQ,stale_session
+0258B0.KS,insufficient price history,KR ETF,history_unavailable
+YSKH,insufficient price history,NASDAQ,history_unavailable
+0258N0.KS,insufficient price history,KR ETF,history_unavailable
+000660.KS,latest completed session missing,KOSPI,stale_session
+222980.KQ,latest completed session missing,KOSDAQ,stale_session
+900310.KQ,latest completed session missing,KOSDAQ,stale_session
+0259R0.KS,insufficient price history,KR ETF,history_unavailable
+001360.KS,latest completed session missing,KOSPI,stale_session
+469750.KQ,latest completed session missing,KOSDAQ,stale_session
+001780.KS,latest completed session missing,KOSPI,stale_session
+0260F0.KS,insufficient price history,KR ETF,history_unavailable
+0261H0.KS,insufficient price history,KR ETF,history_unavailable
+017000.KQ,latest completed session missing,KOSDAQ,stale_session
+002030.KS,latest completed session missing,KOSPI,stale_session
+057030.KQ,latest completed session missing,KOSDAQ,stale_session
+0262B0.KS,insufficient price history,KR ETF,history_unavailable
+002310.KS,latest completed session missing,KOSPI,stale_session
+289220.KQ,latest completed session missing,KOSDAQ,stale_session
+002390.KS,latest completed session missing,KOSPI,stale_session
+0262Y0.KS,insufficient price history,KR ETF,history_unavailable
+0269L0.KS,insufficient price history,KR ETF,history_unavailable
+043340.KQ,latest completed session missing,KOSDAQ,stale_session
+002700.KS,latest completed session missing,KOSPI,stale_session
+146060.KQ,latest completed session missing,KOSDAQ,stale_session
+0269M0.KS,insufficient price history,KR ETF,history_unavailable
+002790.KS,latest completed session missing,KOSPI,stale_session
+398120.KQ,latest completed session missing,KOSDAQ,stale_session
+002795.KS,latest completed session missing,KOSPI,stale_session
+0269N0.KS,insufficient price history,KR ETF,history_unavailable
+254120.KQ,latest completed session missing,KOSDAQ,stale_session
+0270V0.KS,insufficient price history,KR ETF,history_unavailable
+002870.KS,latest completed session missing,KOSPI,stale_session
+080530.KQ,latest completed session missing,KOSDAQ,stale_session
+0271B0.KS,insufficient price history,KR ETF,history_unavailable
+003550.KS,latest completed session missing,KOSPI,stale_session
+076080.KQ,latest completed session missing,KOSDAQ,stale_session
+003720.KS,latest completed session missing,KOSPI,stale_session
+0272E0.KS,insufficient price history,KR ETF,history_unavailable
+0273G0.KS,insufficient price history,KR ETF,history_unavailable
+004080.KS,latest completed session missing,KOSPI,stale_session
+101400.KQ,latest completed session missing,KOSDAQ,stale_session
+096630.KQ,latest completed session missing,KOSDAQ,stale_session
+0273T0.KS,insufficient price history,KR ETF,history_unavailable
+004100.KS,latest completed session missing,KOSPI,stale_session
+368970.KQ,latest completed session missing,KOSDAQ,stale_session
+004150.KS,latest completed session missing,KOSPI,stale_session
+0277X0.KS,insufficient price history,KR ETF,history_unavailable
+033050.KQ,latest completed session missing,KOSDAQ,stale_session
+0278H0.KS,insufficient price history,KR ETF,history_unavailable
+004770.KS,latest completed session missing,KOSPI,stale_session
+090150.KQ,latest completed session missing,KOSDAQ,stale_session
+004920.KS,latest completed session missing,KOSPI,stale_session
+0278L0.KS,insufficient price history,KR ETF,history_unavailable
+352940.KQ,latest completed session missing,KOSDAQ,stale_session
+004960.KS,latest completed session missing,KOSPI,stale_session
+0279A0.KS,insufficient price history,KR ETF,history_unavailable
+043590.KQ,latest completed session missing,KOSDAQ,stale_session
+0279G0.KS,insufficient price history,KR ETF,history_unavailable
+005380.KS,latest completed session missing,KOSPI,stale_session
+303530.KQ,latest completed session missing,KOSDAQ,stale_session
+0280G0.KS,insufficient price history,KR ETF,history_unavailable
+005430.KS,latest completed session missing,KOSPI,stale_session
+351330.KQ,latest completed session missing,KOSDAQ,stale_session
+005930.KS,latest completed session missing,KOSPI,stale_session
+0281D0.KS,insufficient price history,KR ETF,history_unavailable
+0281M0.KS,insufficient price history,KR ETF,history_unavailable
+006400.KS,latest completed session missing,KOSPI,stale_session
+288620.KQ,latest completed session missing,KOSDAQ,stale_session
+199800.KQ,latest completed session missing,KOSDAQ,stale_session
+007570.KS,latest completed session missing,KOSPI,stale_session
+0281P0.KS,insufficient price history,KR ETF,history_unavailable
+417790.KQ,latest completed session missing,KOSDAQ,stale_session
+009270.KS,latest completed session missing,KOSPI,stale_session
+0282E0.KS,insufficient price history,KR ETF,history_unavailable
+0282Y0.KS,insufficient price history,KR ETF,history_unavailable
+009320.KS,latest completed session missing,KOSPI,stale_session
+026150.KQ,latest completed session missing,KOSDAQ,stale_session
+117730.KQ,latest completed session missing,KOSDAQ,stale_session
+0284X0.KS,insufficient price history,KR ETF,history_unavailable
+009540.KS,latest completed session missing,KOSPI,stale_session
+009830.KS,latest completed session missing,KOSPI,stale_session
+277880.KQ,latest completed session missing,KOSDAQ,stale_session
+0285K0.KS,insufficient price history,KR ETF,history_unavailable
+425420.KQ,latest completed session missing,KOSDAQ,stale_session
+0286E0.KS,insufficient price history,KR ETF,history_unavailable
+010120.KS,latest completed session missing,KOSPI,stale_session
+131100.KQ,latest completed session missing,KOSDAQ,stale_session
+0288A0.KS,insufficient price history,KR ETF,history_unavailable
+010660.KS,latest completed session missing,KOSPI,stale_session
+010780.KS,latest completed session missing,KOSPI,stale_session
+356860.KQ,latest completed session missing,KOSDAQ,stale_session
+0289C0.KS,insufficient price history,KR ETF,history_unavailable
+084730.KQ,latest completed session missing,KOSDAQ,stale_session
+0191M0.KS,latest completed session missing,KR ETF,stale_session
+011785.KS,latest completed session missing,KOSPI,stale_session
+130740.KQ,latest completed session missing,KOSDAQ,stale_session
+0191S0.KS,latest completed session missing,KR ETF,stale_session
+012170.KS,latest completed session missing,KOSPI,stale_session
+290560.KQ,latest completed session missing,KOSDAQ,stale_session
+012330.KS,latest completed session missing,KOSPI,stale_session
+0192S0.KS,latest completed session missing,KR ETF,stale_session
+0192T0.KS,latest completed session missing,KR ETF,stale_session
+012450.KS,latest completed session missing,KOSPI,stale_session
+033540.KQ,latest completed session missing,KOSDAQ,stale_session
+043200.KQ,latest completed session missing,KOSDAQ,stale_session
+012610.KS,latest completed session missing,KOSPI,stale_session
+0192Z0.KS,latest completed session missing,KR ETF,stale_session
+150900.KQ,latest completed session missing,KOSDAQ,stale_session
+014280.KS,latest completed session missing,KOSPI,stale_session
+0193G0.KS,latest completed session missing,KR ETF,stale_session
+037030.KQ,latest completed session missing,KOSDAQ,stale_session
+015590.KS,latest completed session missing,KOSPI,stale_session
+0193M0.KS,latest completed session missing,KR ETF,stale_session
+047310.KQ,latest completed session missing,KOSDAQ,stale_session
+0198A0.KS,latest completed session missing,KR ETF,stale_session
+015760.KS,latest completed session missing,KOSPI,stale_session
+900100.KQ,latest completed session missing,KOSDAQ,stale_session
+016740.KS,latest completed session missing,KOSPI,stale_session
+0199C0.KS,latest completed session missing,KR ETF,stale_session
+0203D0.KS,latest completed session missing,KR ETF,stale_session
+016880.KS,latest completed session missing,KOSPI,stale_session
+089150.KQ,latest completed session missing,KOSDAQ,stale_session
+049120.KQ,latest completed session missing,KOSDAQ,stale_session
+0203S0.KS,latest completed session missing,KR ETF,stale_session
+017670.KS,latest completed session missing,KOSPI,stale_session
+018250.KS,latest completed session missing,KOSPI,stale_session
+038950.KQ,latest completed session missing,KOSDAQ,stale_session
+0204D0.KS,latest completed session missing,KR ETF,stale_session
+018470.KS,latest completed session missing,KOSPI,stale_session
+0204S0.KS,latest completed session missing,KR ETF,stale_session
+106240.KQ,latest completed session missing,KOSDAQ,stale_session
+065690.KQ,latest completed session missing,KOSDAQ,stale_session
+0206G0.KS,latest completed session missing,KR ETF,stale_session
+019170.KS,latest completed session missing,KOSPI,stale_session
+019175.KS,latest completed session missing,KOSPI,stale_session
+091700.KQ,latest completed session missing,KOSDAQ,stale_session
+0207G0.KS,latest completed session missing,KR ETF,stale_session
+0207Z0.KS,latest completed session missing,KR ETF,stale_session
+032800.KQ,latest completed session missing,KOSDAQ,stale_session
+030200.KS,latest completed session missing,KOSPI,stale_session
+318010.KQ,latest completed session missing,KOSDAQ,stale_session
+0208N0.KS,latest completed session missing,KR ETF,stale_session
+031820.KS,latest completed session missing,KOSPI,stale_session
+054300.KQ,latest completed session missing,KOSDAQ,stale_session
+034020.KS,latest completed session missing,KOSPI,stale_session
+0209D0.KS,latest completed session missing,KR ETF,stale_session
+0209Z0.KS,latest completed session missing,KR ETF,stale_session
+068050.KQ,latest completed session missing,KOSDAQ,stale_session
+034590.KS,latest completed session missing,KOSPI,stale_session
+271830.KQ,latest completed session missing,KOSDAQ,stale_session
+0210A0.KS,latest completed session missing,KR ETF,stale_session
+034730.KS,latest completed session missing,KOSPI,stale_session
+222110.KQ,latest completed session missing,KOSDAQ,stale_session
+035420.KS,latest completed session missing,KOSPI,stale_session
+0210E0.KS,latest completed session missing,KR ETF,stale_session
