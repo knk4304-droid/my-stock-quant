@@ -1,6 +1,15 @@
 ﻿ticker,reason,market,category
-RTAI,insufficient price history,NYSE/OTHER,history_unavailable
-AYTU,insufficient price history,NASDAQ,history_unavailable
-337120.KS,latest completed session missing,KR ETF,stale_session
-BBYY,insufficient price history,NASDAQ,history_unavailable
-BCCQ,insufficient price history,NASDAQ,history_unavailable
+CCHH,latest completed session missing,NASDAQ,stale_session
+SMRZ,insufficient price history,NYSE/OTHER,history_unavailable
+SMTJ,insufficient price history,NYSE/OTHER,history_unavailable
+472920.KS,latest completed session missing,KR ETF,stale_session
+348370.KQ,latest completed session missing,KOSDAQ,stale_session
+393970.KQ,latest completed session missing,KOSDAQ,stale_session
+SONN,insufficient price history,NYSE/OTHER,history_unavailable
+418250.KQ,latest completed session missing,KOSDAQ,stale_session
+482520.KQ,latest completed session missing,KOSDAQ,stale_session
+SOS,insufficient price history,NYSE/OTHER,history_unavailable
+482680.KQ,latest completed session missing,KOSDAQ,stale_session
+487720.KQ,latest completed session missing,KOSDAQ,stale_session
+SOVF,insufficient price history,NYSE/OTHER,history_unavailable
+SPDI,insufficient price history,NYSE/OTHER,history_unavailable
