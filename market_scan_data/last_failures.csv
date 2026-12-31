@@ -1,42 +1,13 @@
 ﻿ticker,reason,market,category
-THNR,insufficient price history,NYSE/OTHER,history_unavailable
-HMYY,insufficient price history,NASDAQ,history_unavailable
-THRU,insufficient price history,NYSE/OTHER,history_unavailable
-HOWL,insufficient price history,NASDAQ,history_unavailable
-HQGO,insufficient price history,NASDAQ,history_unavailable
-TIPE,insufficient price history,NYSE/OTHER,history_unavailable
-TIPF,insufficient price history,NYSE/OTHER,history_unavailable
-TIPG,insufficient price history,NYSE/OTHER,history_unavailable
-TIPH,insufficient price history,NYSE/OTHER,history_unavailable
-HTCO,insufficient price history,NASDAQ,history_unavailable
-TLDR,insufficient price history,NYSE/OTHER,history_unavailable
-TLIE,insufficient price history,NYSE/OTHER,history_unavailable
-0236J0.KS,insufficient price history,KR ETF,history_unavailable
-0241D0.KS,insufficient price history,KR ETF,history_unavailable
-0243M0.KS,insufficient price history,KR ETF,history_unavailable
-0246X0.KS,insufficient price history,KR ETF,history_unavailable
-0247S0.KS,insufficient price history,KR ETF,history_unavailable
-0252P0.KS,insufficient price history,KR ETF,history_unavailable
-0252V0.KS,insufficient price history,KR ETF,history_unavailable
-0254C0.KS,insufficient price history,KR ETF,history_unavailable
-0254H0.KS,insufficient price history,KR ETF,history_unavailable
-0254S0.KS,insufficient price history,KR ETF,history_unavailable
-0254W0.KS,insufficient price history,KR ETF,history_unavailable
-TMKR,insufficient price history,NYSE/OTHER,history_unavailable
-0255D0.KS,insufficient price history,KR ETF,history_unavailable
-0255E0.KS,insufficient price history,KR ETF,history_unavailable
-0255G0.KS,insufficient price history,KR ETF,history_unavailable
-0256C0.KS,insufficient price history,KR ETF,history_unavailable
-0256E0.KS,insufficient price history,KR ETF,history_unavailable
-TMQQ,insufficient price history,NYSE/OTHER,history_unavailable
-0258B0.KS,insufficient price history,KR ETF,history_unavailable
-TMSD,insufficient price history,NYSE/OTHER,history_unavailable
-0258N0.KS,insufficient price history,KR ETF,history_unavailable
-TMUN,insufficient price history,NYSE/OTHER,history_unavailable
-0259R0.KS,insufficient price history,KR ETF,history_unavailable
-0260F0.KS,insufficient price history,KR ETF,history_unavailable
-0261H0.KS,insufficient price history,KR ETF,history_unavailable
-0262B0.KS,insufficient price history,KR ETF,history_unavailable
-0262Y0.KS,insufficient price history,KR ETF,history_unavailable
-0269L0.KS,insufficient price history,KR ETF,history_unavailable
-0269M0.KS,insufficient price history,KR ETF,history_unavailable
+VAL,insufficient price history,NYSE/OTHER,history_unavailable
+DHCNL,insufficient price history,NASDAQ,history_unavailable
+DIRT,insufficient price history,NASDAQ,history_unavailable
+VEMB,insufficient price history,NYSE/OTHER,history_unavailable
+VEN,insufficient price history,NYSE/OTHER,history_unavailable
+DRAC,insufficient price history,NASDAQ,history_unavailable
+DRMA,insufficient price history,NASDAQ,history_unavailable
+DRTG,insufficient price history,NASDAQ,history_unavailable
+DRTU,insufficient price history,NASDAQ,history_unavailable
+DRTW,insufficient price history,NASDAQ,history_unavailable
+VGTX,insufficient price history,NYSE/OTHER,history_unavailable
+DSGR,insufficient price history,NASDAQ,history_unavailable
