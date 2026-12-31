@@ -7,6 +7,8 @@ on:
     paths:
       - '.github/workflows/daily-quality.yml'
       - 'daily_quality.py'
+      - 'daily_outcomes.py'
+      - 'test_daily_outcomes.py'
       - 'test_daily_quality.py'
 permissions:
   contents: read
@@ -34,7 +36,12 @@ jobs:
           gh run list --branch main --workflow market_scan_v90.yml --event schedule --limit 5 --json databaseId,status,conclusion,createdAt > runs.json
           last=$(gh run list --branch main --workflow daily-quality.yml --event schedule --status completed --limit 1 --json databaseId --jq '.[0].databaseId // empty')
           if [ -n "$last" ]; then gh run download "$last" -n daily-quality -D previous || echo "이전 결과 없음"; fi
+      - name: 추천 이력 중복 및 성과 점검
+        run: |
+          python -m unittest test_daily_outcomes
+          python daily_outcomes.py
       - name: 비게시 회귀와 진단
+        if: always()
         run: |
           python -m unittest test_daily_quality test_flow_rank_integrity test_investor_flow_release test_option_ranking
           python daily_quality.py
@@ -42,6 +49,8 @@ jobs:
         if: always()
         with:
           name: daily-quality
-          path: quality.json
+          path: |
+            quality.json
+            outcomes.json
           retention-days: 14
           if-no-files-found: error
