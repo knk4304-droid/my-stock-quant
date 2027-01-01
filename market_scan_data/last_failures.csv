@@ -1,13 +1,15 @@
 ﻿ticker,reason,market,category
-VAL,insufficient price history,NYSE/OTHER,history_unavailable
-DHCNL,insufficient price history,NASDAQ,history_unavailable
-DIRT,insufficient price history,NASDAQ,history_unavailable
-VEMB,insufficient price history,NYSE/OTHER,history_unavailable
-VEN,insufficient price history,NYSE/OTHER,history_unavailable
-DRAC,insufficient price history,NASDAQ,history_unavailable
-DRMA,insufficient price history,NASDAQ,history_unavailable
-DRTG,insufficient price history,NASDAQ,history_unavailable
-DRTU,insufficient price history,NASDAQ,history_unavailable
-DRTW,insufficient price history,NASDAQ,history_unavailable
-VGTX,insufficient price history,NYSE/OTHER,history_unavailable
-DSGR,insufficient price history,NASDAQ,history_unavailable
+FFM,insufficient price history,NASDAQ,history_unavailable
+XLEM,insufficient price history,NYSE/OTHER,history_unavailable
+XLKM,insufficient price history,NYSE/OTHER,history_unavailable
+XLPM,insufficient price history,NYSE/OTHER,history_unavailable
+FIBT,insufficient price history,NASDAQ,history_unavailable
+XLYM,insufficient price history,NYSE/OTHER,history_unavailable
+FIGXW,insufficient price history,NASDAQ,history_unavailable
+FII,insufficient price history,NASDAQ,history_unavailable
+FINY,insufficient price history,NASDAQ,history_unavailable
+FIYY,insufficient price history,NASDAQ,history_unavailable
+FLSC,insufficient price history,NASDAQ,history_unavailable
+FMED,insufficient price history,NASDAQ,history_unavailable
+FMET,insufficient price history,NASDAQ,history_unavailable
+XVAI,insufficient price history,NYSE/OTHER,history_unavailable
