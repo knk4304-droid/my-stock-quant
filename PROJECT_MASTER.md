@@ -240,3 +240,13 @@ quality.json 오류 목록 비어 있음. 실제 화면·체결·수정주가·�
 낮은 변동성순은 각 기간 2종이다. 19개는 저장 변동성과 5일·20일 수익률 모두 0, 기술 28점, 진입 판단 미확인이다. 거래정지나 원시 가격 오류는 확정할 수 없어 거래량·완료 일봉 검증 전 매수 근거로 쓰지 않는다. 수급 6종은 별도 보류 유지.
 
 기존 테스트 34개 통과. 캐시로 36개 조합의 카드와 첫 상세 표시를 모의 대조하고 로컬 Streamlit app.py에서 한국 주식 스윙 종합순 20개 표시값 20종을 확인했다. 운영 실시간 재조회는 35초 제한과 후보 교차 선정으로 결과가 달라질 수 있다. 운영 브라우저·독립 비용 반영 성과 우위 미확인. 점수·전략·소스 변경 없음.
+
+## 2027-01-01 국내 저변동성순 검증 및 보류 처리
+
+[12/30 캐시](https://github.com/knk4304-droid/my-stock-quant/blob/c200483dab59f5d236fbf99dcf41d412b0e17ac8/market_scan_data/scores.csv) 상위 20개 중 19개는 [저장 관측치](https://github.com/knk4304-droid/my-stock-quant/blob/c200483dab59f5d236fbf99dcf41d412b0e17ac8/market_scan_data/observations.csv) 193건에서 종목별 9~12일 모두 종가가 같았다. Yahoo chart 일봉을 각 1회 조회했다. 12/30까지 각 65개 고유 거래일이 XKRX와 일치했고 OHLCV 결측은 0건이었다. 종가 계산 전 결측을 제거하는 기존 코드에서 이 표본에 0을 대입한 증거는 없었다. 공급자 측 가격 이월과 거래소 공식 정지·주식 종류는 독립 확인 전이다.
+
+거래량 양수 0일·종가 한 종류인 17개는 000300, 001470, 001570, 008600, 009310, 009440, 011000, 015020, 017040, 019490, 020760, 069460, 074610, 119650, 143210, 145210, 348950이다. 001770 SHD는 2일 거래·종가 3종, 044380 주연테크는 1일 거래·종가 1종이다. 기존 19개는 명칭상 스팩·우선주 표기가 없고 리츠 1개를 포함한다. 저장된 60일 연환산 변동성과 5·20일 수익률은 모두 0, 기술 28점, 진입 근거 미확인이다.
+
+[#31](https://github.com/knk4304-droid/my-stock-quant/pull/31) [main 반영](https://github.com/knk4304-droid/my-stock-quant/commit/c5665b5fd0ce7edaf13b29dd6a4f9602841107ec). 국내 주식의 세 지표가 모두 0이고 기존 진입 판정이 재검증 필요일 때만 낮은 변동성순에서 보류하고 사유를 표시한다. 거래량을 실시간 판정하는 기능은 아니다. 원본·재조회·다른 옵션·점수와 매수 기준 유지. 로컬 35개 테스트와 [Recommendation entry and detail regression](https://github.com/knk4304-droid/my-stock-quant/actions/runs/53069115040) · [Korean index fallback regression](https://github.com/knk4304-droid/my-stock-quant/actions/runs/53069115033) · [Personal refresh regression](https://github.com/knk4304-droid/my-stock-quant/actions/runs/53069115049) 통과, 병합 후 세 파일 일치.
+
+Streamlit AppTest 한국 주식 스윙 저변동성순은 2,244개 중 19개 보류. 카드 20개 정렬값 2.37~3.68%, 첫 상세 2.37%·기술 72.48·관망 일치. 새 상위 20개는 모두 명칭상 스팩이며 추가 관찰 19개·매수보류 1개다. 저변동성을 저위험으로 해석할 수 없다. 운영 스캔·게시 없이 검증했고 운영 화면 자동 반영은 미확인이다.
