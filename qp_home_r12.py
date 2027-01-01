@@ -377,6 +377,8 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
     full=option_rank(common,period,sort_mode)
     metric_label='정렬값 (%)' if sort_mode in DIRECT else '매수관찰점수' if sort_mode=='현재매수유망순' else '추천점수'
     st.caption(option_description(period,sort_mode))
+    if sort_mode=='낮은 변동성순' and full.attrs.get('flat_unverified_count',0):
+        st.warning(f"국내 주식 {full.attrs['flat_unverified_count']}개 순위 보류 · 변동성과 5일·20일 수익률이 모두 0이고 진입 판정 근거가 불완전합니다. 거래량과 가격 갱신을 확인해야 합니다.")
     if sort_mode in ('종합점수순','추세·위험균형순','현재매수유망순'):
         st.caption('기술은 50점에 20일선 상회 여부 ±12, 20·60일선 정배열 여부 ±10, 20일 등락률(±15 제한)을 더하고 연 변동성 0.5 초과분×15를 뺍니다. 최대 87점입니다. 수익률은 % 단위, 연 변동성은 비율(최대 3)입니다.' + ('' if sort_mode=='현재매수유망순' else ' 5일과 20일 수익률은 각각 ±25%, ±40%로 제한합니다.'))
     if pattern_mode: st.caption('기술 패턴 충족 후보만 표시합니다. 실적과 재무는 미반영입니다.')

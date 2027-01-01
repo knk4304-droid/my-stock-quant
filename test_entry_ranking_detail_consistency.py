@@ -83,5 +83,30 @@ class SelectedDetailUITests(unittest.TestCase):
         self.assertTrue(any(e[0]=='warning' and '판정을 해제하지' in e[1] for e in before))
         self.assertTrue(any(e[0]=='markdown' and '별도 기술평가 의견' in e[1] and '80/100' in e[1] for e in events))
 
+
+
+class FlatPriceTests(unittest.TestCase):
+    def test_flat_unverified_only(self):
+        from qp_rank_r26 import option_rank, refresh_priority
+        mode='낮은 변동성순'
+        base=dict(market='KOSPI',asset_type='STOCK',score=28,volatility_annual=0,
+                  return_5d_pct=0,return_20d_pct=0,close=3925)
+        f=pd.DataFrame([dict(base,ticker='flat'+str(i)) for i in range(19)]+[
+            dict(base,ticker='checked',entry_judgment='관망',entry_reason='회복 확인'),
+            dict(base,ticker='moving',return_5d_pct=1),
+            dict(base,ticker='normal',volatility_annual=.0237),
+            dict(base,ticker='fund',asset_type='ETF'),
+            dict(base,ticker='us',market='NASDAQ')])
+        original=f.copy()
+        for period in ('단기','스윙','중기','장기'):
+            result=option_rank(f,period,mode)
+            self.assertEqual(result.attrs['flat_unverified_count'],19)
+            self.assertEqual(set(result.ticker),{'normal','checked','moving','fund','us'})
+            self.assertAlmostEqual(result.iloc[-1].ranking_score,2.37)
+            self.assertEqual(len(option_rank(f.iloc[:19],period,mode)),0)
+            self.assertEqual(len(option_rank(f,period,'종합점수순')),len(f))
+            self.assertEqual(set(refresh_priority(f,period,mode).ticker),set(f.ticker))
+        pd.testing.assert_frame_equal(f,original)
+
 if __name__=='__main__':
     unittest.main()
