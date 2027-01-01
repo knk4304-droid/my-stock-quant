@@ -1,15 +1,31 @@
 ﻿ticker,reason,market,category
-FFM,insufficient price history,NASDAQ,history_unavailable
-XLEM,insufficient price history,NYSE/OTHER,history_unavailable
-XLKM,insufficient price history,NYSE/OTHER,history_unavailable
-XLPM,insufficient price history,NYSE/OTHER,history_unavailable
-FIBT,insufficient price history,NASDAQ,history_unavailable
-XLYM,insufficient price history,NYSE/OTHER,history_unavailable
-FIGXW,insufficient price history,NASDAQ,history_unavailable
-FII,insufficient price history,NASDAQ,history_unavailable
-FINY,insufficient price history,NASDAQ,history_unavailable
-FIYY,insufficient price history,NASDAQ,history_unavailable
-FLSC,insufficient price history,NASDAQ,history_unavailable
-FMED,insufficient price history,NASDAQ,history_unavailable
-FMET,insufficient price history,NASDAQ,history_unavailable
-XVAI,insufficient price history,NYSE/OTHER,history_unavailable
+0236J0.KS,insufficient price history,KR ETF,history_unavailable
+0241D0.KS,insufficient price history,KR ETF,history_unavailable
+0243M0.KS,insufficient price history,KR ETF,history_unavailable
+0246X0.KS,insufficient price history,KR ETF,history_unavailable
+0247S0.KS,insufficient price history,KR ETF,history_unavailable
+0252P0.KS,insufficient price history,KR ETF,history_unavailable
+0252V0.KS,insufficient price history,KR ETF,history_unavailable
+0254C0.KS,insufficient price history,KR ETF,history_unavailable
+0254H0.KS,insufficient price history,KR ETF,history_unavailable
+0254S0.KS,insufficient price history,KR ETF,history_unavailable
+0254W0.KS,insufficient price history,KR ETF,history_unavailable
+0255D0.KS,insufficient price history,KR ETF,history_unavailable
+0255E0.KS,insufficient price history,KR ETF,history_unavailable
+0255G0.KS,insufficient price history,KR ETF,history_unavailable
+0256C0.KS,insufficient price history,KR ETF,history_unavailable
+0256E0.KS,insufficient price history,KR ETF,history_unavailable
+0258B0.KS,insufficient price history,KR ETF,history_unavailable
+0258N0.KS,insufficient price history,KR ETF,history_unavailable
+0259R0.KS,insufficient price history,KR ETF,history_unavailable
+0260F0.KS,insufficient price history,KR ETF,history_unavailable
+0261H0.KS,insufficient price history,KR ETF,history_unavailable
+0262B0.KS,insufficient price history,KR ETF,history_unavailable
+0262Y0.KS,insufficient price history,KR ETF,history_unavailable
+0269L0.KS,insufficient price history,KR ETF,history_unavailable
+0269M0.KS,insufficient price history,KR ETF,history_unavailable
+ARKB,insufficient price history,NYSE/OTHER,history_unavailable
+INJC,insufficient price history,NASDAQ,history_unavailable
+INK,insufficient price history,NASDAQ,history_unavailable
+INV,insufficient price history,NASDAQ,history_unavailable
+IPFX,insufficient price history,NASDAQ,history_unavailable
