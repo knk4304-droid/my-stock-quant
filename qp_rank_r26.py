@@ -83,6 +83,14 @@ def option_rank(frame,period,mode):
         return d.loc[d['진입조건충족']].copy()
     if mode in DIRECT:
         col=DIRECT[mode]
+        if col=='volatility_annual' and {'market','asset_type'} <= set(d):
+            # Flat stored prices without the OHLCV-dependent assessment cannot
+            # establish low volatility. Keep such rows available for refresh.
+            domestic=d.market.isin(['KOSPI','KOSDAQ']) & d.asset_type.eq('STOCK')
+            flat=d[['volatility_annual','return_5d_pct','return_20d_pct']].eq(0).all(axis=1)
+            held=domestic & flat & entry_condition(d).eq('재검증 필요')
+            d=d.loc[~held].copy()
+            d.attrs['flat_unverified_count']=int(held.sum())
         d=d.sort_values(col,ascending=col=='volatility_annual',kind='stable').copy()
         d['ranking_score']=d[col]*(100 if col=='volatility_annual' else 1)
     elif mode not in ('종합점수순','추세·위험균형순'):
