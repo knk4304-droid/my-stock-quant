@@ -14,6 +14,21 @@ def catalog():
                         columns=batch.COLS)
 
 
+class VolumeEvidenceTests(unittest.TestCase):
+    def test_volume_is_not_imputed(self):
+        import numpy as np
+        import pandas as pd
+        from market_batch_v90 import technical_score
+        c=np.r_[np.repeat(8200.,10),np.repeat(8200.4189,55)]
+        f=pd.DataFrame(dict(High=c,Low=c,Close=c,Volume=0.),index=pd.bdate_range(end='2026-12-30',periods=65))
+        self.assertEqual(technical_score(f)['volume_positive_bars_20'],0)
+        f.iloc[-1,-1]=10
+        self.assertEqual(technical_score(f)['volume_positive_bars_20'],1)
+        f.iloc[-1,-1]=np.nan
+        self.assertNotIn('volume_positive_bars_20',technical_score(f))
+        self.assertNotIn('volume_positive_bars_20',technical_score(f.drop(columns='Volume')))
+
+
 class ScannerRecovery(unittest.TestCase):
     def test_attempted_failure_rotates_and_does_not_change_success_timestamp(self):
         cat=catalog()

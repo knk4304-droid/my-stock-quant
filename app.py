@@ -304,6 +304,9 @@ def cached_chart_history(symbol, period):
 # ==========================================
 st.set_page_config(page_title="QUANTPILOT AI · 간편 추천", layout="wide")
 from simple_dashboard import show as show_simple_dashboard
+import qp_rank_r26
+if getattr(qp_rank_r26, 'LOW_VOL_GUARD', None) != 'LV2':
+    st.warning('저변동성 검증 모듈의 버전이 일치하지 않습니다. 낮은 변동성순 결과는 사용을 보류해 주세요.')
 show_simple_dashboard(st)
 st.divider()
 advanced = st.toggle('관리자 메뉴 열기', value=False, help='관리자 인증 후 운영 상태와 고급 도구를 확인합니다.')
