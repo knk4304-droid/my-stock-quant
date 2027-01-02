@@ -69,6 +69,7 @@ def challenger_components(row, period):
     w=1 if period.startswith('단기') else .6 if period.startswith('스윙') else .25 if period.startswith('중기') else 0
     return {'기술점수':float(row['score']), '상승 가속 기여':w*float(np.clip(r5-r20/4,-10,10)), '변동성 감점':-8*v, '과열 감점':-1.5*max(r5-8,0), '급락 감점':-max(-r5-7,0)}
 
+LOW_VOL_GUARD = 'LV2'
 DIRECT={'최근 5일 수익률순':'return_5d_pct','최근 20일 수익률순':'return_20d_pct','낮은 변동성순':'volatility_annual'}
 ENTRY_MODE='현재매수유망순'
 
@@ -89,8 +90,11 @@ def option_rank(frame,period,mode):
             domestic=d.market.isin(['KOSPI','KOSDAQ']) & d.asset_type.eq('STOCK')
             flat=d[['volatility_annual','return_5d_pct','return_20d_pct']].eq(0).all(axis=1)
             held=domestic & flat & entry_condition(d).eq('재검증 필요')
-            d=d.loc[~held].copy()
-            d.attrs['flat_unverified_count']=int(held.sum())
+            activity=pd.to_numeric(d.get('volume_positive_bars_20',pd.Series(index=d.index,dtype=float)),errors='coerce')
+            inactive=domestic & activity.eq(0).fillna(False)
+            d=d.loc[~(held | inactive)].copy()
+            d.attrs['flat_unverified_count']=int((held & ~inactive).sum())
+            d.attrs['inactive_count']=int(inactive.sum())
         d=d.sort_values(col,ascending=col=='volatility_annual',kind='stable').copy()
         d['ranking_score']=d[col]*(100 if col=='volatility_annual' else 1)
     elif mode not in ('종합점수순','추세·위험균형순'):

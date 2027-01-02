@@ -86,6 +86,19 @@ class SelectedDetailUITests(unittest.TestCase):
 
 
 class FlatPriceTests(unittest.TestCase):
+    def test_zero_volume_with_price_adjustment(self):
+        from qp_rank_r26 import option_rank
+        base=dict(market='KOSDAQ',asset_type='STOCK',score=48,volatility_annual=.0062,
+                  return_5d_pct=0,return_20d_pct=0,close=8200.4189)
+        f=pd.DataFrame([dict(base,ticker='quiet',volume_positive_bars_20=0),
+                        dict(base,ticker='active',volume_positive_bars_20=19),
+                        dict(base,ticker='legacy'),
+                        dict(base,ticker='ETF',asset_type='ETF',volume_positive_bars_20=0)])
+        v=option_rank(f,'스윙','낮은 변동성순')
+        self.assertEqual(v.attrs['inactive_count'],1)
+        self.assertEqual(set(v.ticker),{'active','legacy','ETF'})
+        self.assertEqual(len(option_rank(f,'스윙','종합점수순')),4)
+
     def test_flat_unverified_only(self):
         from qp_rank_r26 import option_rank, refresh_priority
         mode='낮은 변동성순'

@@ -377,6 +377,10 @@ def show(st, fresh, period_options, rank_fn, resolve_symbol, score_guide, glossa
     full=option_rank(common,period,sort_mode)
     metric_label='정렬값 (%)' if sort_mode in DIRECT else '매수관찰점수' if sort_mode=='현재매수유망순' else '추천점수'
     st.caption(option_description(period,sort_mode))
+    if sort_mode=='낮은 변동성순':
+        st.caption('거래량 검증 LV2 · 가격 변동이 작아도 거래가 어려울 수 있습니다. 과거 저장분은 거래량 확인이 불완전할 수 있습니다.')
+        if full.attrs.get('inactive_count',0):
+            st.warning(f"국내 주식 {full.attrs['inactive_count']}개 순위 보류 · 최근 일봉 20개 모두 거래량이 0입니다. 거래정지 여부는 별도 확인이 필요합니다.")
     if sort_mode=='낮은 변동성순' and full.attrs.get('flat_unverified_count',0):
         st.warning(f"국내 주식 {full.attrs['flat_unverified_count']}개 순위 보류 · 변동성과 5일·20일 수익률이 모두 0이고 진입 판정 근거가 불완전합니다. 거래량과 가격 갱신을 확인해야 합니다.")
     if sort_mode in ('종합점수순','추세·위험균형순','현재매수유망순'):

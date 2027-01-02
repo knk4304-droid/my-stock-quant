@@ -310,7 +310,16 @@ def technical_score(history):
     gap20=last/ma20-1; gap60=ma20/ma60-1
     continuous=float(np.clip(50+12*np.tanh(gap20/.04)+10*np.tanh(gap60/.06)+15*np.tanh(ret20/.15)-max(0,vol-.5)*15,0,100))
     from qp_patterns import features
-    return {**features(history),'continuous_score_challenger':round(continuous,4),'close':round(last,4),'score':round(score,2),'return_5d_pct':round(ret5*100,2),'return_20d_pct':round(ret20*100,2),'volatility_annual':round(vol,4),'asof_price':str(close.index[-1].date())}
+    # Never turn absent or invalid volume into evidence of inactivity.
+    activity = {}
+    if 'Volume' in history:
+        recent = history.tail(20)
+        volume = pd.to_numeric(recent['Volume'], errors='coerce')
+        if (recent.index.is_unique and recent.index.is_monotonic_increasing
+                and recent.index[-1] == close.index[-1] and volume.notna().all() and np.isfinite(volume).all()
+                and volume.ge(0).all()):
+            activity['volume_positive_bars_20'] = int(volume.gt(0).sum())
+    return {**features(history),**activity,'continuous_score_challenger':round(continuous,4),'close':round(last,4),'score':round(score,2),'return_5d_pct':round(ret5*100,2),'return_20d_pct':round(ret20*100,2),'volatility_annual':round(vol,4),'asof_price':str(close.index[-1].date())}
 
 def scan_one(ticker, *, completed_at=None):
     # Explicit exclusive end avoids provider-specific period handling. Preserve

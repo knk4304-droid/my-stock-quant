@@ -31,7 +31,7 @@ def refresh_candidates(frame, fetch, limit=20, now=None):
             if not 0 <= float(result['score']) <= 100 or float(result['close']) <= 0 or float(result['volatility_annual']) < 0: return None, 'invalid_or_empty'
             if not has_current_price(row['ticker'], result['asof_price'], now): return None, 'stale_session'
             # Never inherit a previous pattern or entry assessment from the catalog row.
-            pattern_fields=('rebound','pullback','breakout','entry_judgment','entry_reason','entry_rsi','entry_risk_pct','entry_rr')
+            pattern_fields=('volume_positive_bars_20','rebound','pullback','breakout','entry_judgment','entry_reason','entry_rsi','entry_risk_pct','entry_rr')
             return {**row,**dict.fromkeys(pattern_fields,float('nan')),**result,'scanned_at_utc':now}, None
         except Exception as exc: return None, failure_category(f'{type(exc).__name__}: {exc}')
     failures={}
